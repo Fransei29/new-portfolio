@@ -71,8 +71,9 @@
 .screen {
   position: relative;
   width: 68%;
-  // 16:9 y no 16:10: las capturas son apaisadas y así se recortan menos.
-  aspect-ratio: 16 / 9;
+  // Misma proporción que las capturas de /img/vitrina (960x461): con 16:9 se
+  // cortaba el lado derecho del sitio.
+  aspect-ratio: 960 / 461;
   background: #14121c;
   border: 5px solid #14121c;
   border-bottom-width: 7px;
@@ -84,8 +85,7 @@
 
 .screenImage {
   object-fit: cover;
-  // Arriba a la izquierda: ahí suelen estar el logo y el titular del sitio.
-  object-position: left top;
+  object-position: center top;
   border-radius: 3px;
   transition: transform 0.5s ease;
 
