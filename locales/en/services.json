@@ -1,7 +1,7 @@
 {
   "services": {
-    "title": "Services",
-    "subtitle": "Custom development services to enhance | your online presence.",
+    "title": "Software built around your business.",
+    "subtitle": "From custom platforms to AI-powered systems, we design and build software | that helps businesses operate, grow and scale.",
     "cta": "Learn More",
     "featuredLabel": "Featured",
     "seeCaseStudies": "See case studies",
@@ -16,25 +16,25 @@
     "webDevelopment": {
       "title": "Software Development",
       "titleAccent": "",
-      "description": "Platforms that grow with your business. Robust, scalable, and maintainable code that adapts to your needs.",
+      "description": "Internal platforms, client portals and SaaS products designed around your operations and requirements.",
       "slug": "Build"
     },
     "webApplications": {
       "title": "Web Applications",
       "titleAccent": "",
-      "description": "Modern apps your users love. Fast, intuitive and optimized to convert visitors into customers.",
+      "description": "High-performance websites and interactive experiences built to communicate your value and engage your audience.",
       "slug": "Apps"
     },
     "ecommerceSolutions": {
-      "title": "Complete E-commerce",
+      "title": "E-commerce & Payments",
       "titleAccent": "",
-      "description": "Online stores that sell. From setup to conversion optimization, everything to grow your business online.",
+      "description": "E-commerce platforms, custom checkouts and subscription systems integrated with Stripe and Mercado Pago.",
       "slug": "Commerce"
     },
     "aiIntegration": {
       "title": "AI Strategy",
       "titleAccent": "& Integration",
-      "description": "Turn AI into a growth engine. We define the strategy and ship integrations that increase sales, improve margins, and unlock scalable operations.",
+      "description": "Intelligent assistants, agents and automated workflows integrated into your existing systems and business processes.",
       "tags": [
         "LLM OPS",
         "RAG",
@@ -45,7 +45,7 @@
     "businessAutomation": {
       "title": "Business Automation",
       "titleAccent": "",
-      "description": "Processes that work for you. Repetitive tasks and full workflows automated so your team focuses on what generates value.",
+      "description": "Connected systems that eliminate repetitive tasks, reduce manual work and keep your business processes running smoothly.",
       "slug": "Workflows"
     },
     "scalableArchitecture": {
