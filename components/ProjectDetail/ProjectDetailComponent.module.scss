@@ -1618,3 +1618,60 @@
   }
 }
 
+
+// Crédito al equipo: pastilla oscura bajo el encabezado, distinta de la
+// ubicación (blanca) para que se lea como un dato propio.
+.creditBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  max-width: 100%;
+  margin: -0.35rem 0 0;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+  background: var(--lila-profundo, #2e294e);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(46, 41, 78, 0.12);
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  :global(html.dark) & {
+    color: #1b1730;
+    background: #c9bdf7;
+  }
+
+  // En mobile el texto ocupa dos líneas: una pastilla oscura de ese alto pesa
+  // más que el título. Va en lila claro y con esquinas menos redondas.
+  @media (max-width: 768px) {
+    align-items: flex-start;
+    margin-top: -0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: var(--lila-profundo, #2e294e);
+    background: #ebe6fb;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(46, 41, 78, 0.1);
+
+    svg {
+      margin-top: 0.1rem;
+      color: #6f5bd3;
+    }
+
+    :global(html.dark) & {
+      color: #ece8f7;
+      background: rgba(201, 189, 247, 0.14);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+      svg {
+        color: #c9bdf7;
+      }
+    }
+  }
+}

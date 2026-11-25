@@ -22,6 +22,8 @@ export interface Project {
   // Case study — ver CASE_STUDIES.md
   role?: string;
   engagement?: string;
+  /** Crédito al equipo con el que se hizo. Badge bajo el título. */
+  credit?: string;
   duration?: string;
   client?: string;
   industry?: string;
@@ -732,7 +734,8 @@ Bellum solves both sides: associations get a clear, segmented service catalog wi
   {
     slug: 'comply-dq',
     role: 'Full-stack Engineer',
-    engagement: 'Team Collaboration',
+    engagement: 'Partner project',
+    credit: 'Built in partnership with a Canadian studio',
     industry: 'Transportation • Compliance SaaS',
     locations: [
       { flag: '🇨🇦', label: 'Ontario, Canada' },
@@ -912,7 +915,8 @@ The platform was developed alongside a senior team based in Canada, combining th
   {
     slug: 'globaly',
     role: 'Full-stack Engineer',
-    engagement: 'Team Collaboration',
+    engagement: 'Partner project',
+    credit: 'Built in partnership with a Canadian studio',
     industry: 'Immersive Collaboration • Virtual Workspace SaaS',
     locations: [
       { flag: '🇨🇦', label: 'Ontario, Canada' },
@@ -1093,7 +1097,8 @@ It was built custom rather than on a site builder because half the value sits in
   {
     slug: 'red-lizard-studioz',
     role: 'Full-stack Engineer',
-    engagement: 'Team Collaboration',
+    engagement: 'Partner project',
+    credit: 'Built in partnership with a Canadian studio',
     industry: 'Marketing Technology • Agency SaaS',
     locations: [
       { flag: '🇨🇦', label: 'Ontario, Canada' },
@@ -1285,7 +1290,8 @@ The custom build is justified by exactly the parts an off-the-shelf tool cannot 
   {
     slug: 'comply-dq-site',
     role: 'Full-stack Engineer',
-    engagement: 'Team Collaboration',
+    engagement: 'Partner project',
+    credit: 'Built in partnership with a Canadian studio',
     industry: 'Transportation • Compliance SaaS',
     locations: [
       { flag: '🇺🇸', label: 'Kansas, United States' },
@@ -1596,7 +1602,8 @@ Before the redesign, a design exploration produced eight distinct directions plu
   {
     slug: 'royal-parking-services',
     role: 'Full-stack Engineer',
-    engagement: 'Team Collaboration',
+    engagement: 'Partner project',
+    credit: 'Built in partnership with a Canadian studio',
     industry: 'Parking Management • Property Services',
     locations: [
       { flag: '🇨🇦', label: 'British Columbia, Canada' },
@@ -1798,7 +1805,8 @@ Buying this off the shelf was not viable because the notice lifecycle is the com
   {
     slug: 'sophie-callander',
     role: 'Full-stack Engineer',
-    engagement: 'Team Collaboration',
+    engagement: 'Partner project',
+    credit: 'Built in partnership with a Canadian studio',
     industry: 'Professional Services • Mediation',
     locations: [
       { flag: '🇨🇦', label: 'British Columbia, Canada' },

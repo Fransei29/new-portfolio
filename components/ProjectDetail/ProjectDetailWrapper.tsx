@@ -31,7 +31,7 @@ export default function ProjectDetailWrapper({ slug }: ProjectDetailWrapperProps
 
   // Get translated content - if translation doesn't exist, fall back to original
   const getTranslatedField = (
-    field: 'title' | 'subtitle' | 'summary' | 'whatIs' | 'problemSolved' | 'role' | 'engagement' | 'industry' | 'duration' | 'client' | 'location'
+    field: 'title' | 'subtitle' | 'summary' | 'whatIs' | 'problemSolved' | 'role' | 'engagement' | 'credit' | 'industry' | 'duration' | 'client' | 'location'
   ): string => {
     const key = `projects.items.${slug}.${field}`;
     const translated = t(key);
@@ -125,6 +125,7 @@ export default function ProjectDetailWrapper({ slug }: ProjectDetailWrapperProps
       // del archivo de datos.
       role={getTranslatedField('role') || project.role}
       engagement={getTranslatedField('engagement') || project.engagement}
+      credit={getTranslatedField('credit') || project.credit}
       duration={getTranslatedField('duration') || project.duration}
       client={getTranslatedField('client') || project.client}
       industry={getTranslatedField('industry') || project.industry}

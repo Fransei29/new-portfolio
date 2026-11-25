@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './ProjectDetailComponent.module.scss';
-import { Github, ExternalLink, ChevronLeft, ChevronRight, Lock, X, FileText, Target, Code2, GraduationCap, Link2, MapPin, Layers, Server, Briefcase, Building2, Clock, Check } from 'lucide-react';
+import { Github, ExternalLink, ChevronLeft, ChevronRight, Lock, X, FileText, Target, Code2, GraduationCap, Link2, MapPin, Layers, Server, Briefcase, Building2, Clock, Check, Handshake } from 'lucide-react';
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useLanguage, useLocalePath } from '../../contexts/LanguageContext';
 import CaseStudyMeta from './CaseStudyMeta';
@@ -50,6 +50,7 @@ interface ProjectProps {
   // Campos de case study — opcionales, ver app/data/caseStudy.ts
   role?: string;
   engagement?: string;
+  credit?: string;
   duration?: string;
   client?: string;
   industry?: string;
@@ -155,6 +156,7 @@ export default function ProjectDetailComponent({
   liveDemoLink,
   role,
   engagement,
+  credit,
   duration,
   client,
   industry,
@@ -663,6 +665,13 @@ export default function ProjectDetailComponent({
                 </div>
                 )}
               </div>
+                {/* Crédito al equipo con el que se hizo el proyecto. */}
+                {credit && (
+                  <div className={styles.creditBadge}>
+                    <Handshake size={15} aria-hidden />
+                    {credit}
+                  </div>
+                )}
                 {summary && <p className={styles.titleSummary}>{summary}</p>}
                 {metaItems.length > 0 && (
                   <dl className={styles.metaGrid}>
