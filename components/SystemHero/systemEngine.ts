@@ -114,8 +114,8 @@ const PANDA_SCALE = { desktop: 0.8, lite: 0.8 };
 // De frente, el dashboard se corre a la derecha para dejarle lugar al panda.
 // En el celu el stage ocupa todo el ancho: hay que alejarse más para que el
 // panda no quede cortado por el borde de la pantalla.
-const FACE_SHIFT = { desktop: 0.26, lite: 0.5 };
-const FACE_DIST = { desktop: 7.6, lite: 8.9 };
+const FACE_SHIFT = { desktop: 0.26, lite: 0.5, phone: 0.38 };
+const FACE_DIST = { desktop: 7.6, lite: 8.9, phone: 6.4 };
 // Abierto en el celu: más lejos y corrido a la derecha, para que las etiquetas
 // (a la izquierda) no pisen las capas.
 const OPEN_LITE = { dist: 13.6, shift: 0.85 };
@@ -286,8 +286,9 @@ export function createSystemEngine(
   const rightS = new THREE.Vector3().crossVectors(upS, toCam);
   const qPanda = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(rightS, upS, toCam));
   const pandaScale = opts.lite ? PANDA_SCALE.lite : PANDA_SCALE.desktop;
-  const faceShift = opts.lite ? FACE_SHIFT.lite : FACE_SHIFT.desktop;
-  const faceDist = opts.lite ? FACE_DIST.lite : FACE_DIST.desktop;
+  const faceShift = !opts.lite ? FACE_SHIFT.desktop : opts.screenEl ? FACE_SHIFT.lite : FACE_SHIFT.phone;
+  // En el celu (sin pantalla HTML) se acerca más: sobraba aire a los costados.
+  const faceDist = !opts.lite ? FACE_DIST.desktop : opts.screenEl ? FACE_DIST.lite : FACE_DIST.phone;
   const PANDA_H = PANDA_HEIGHT * pandaScale;
   let rig: PandaRig | null = null;
   let dark = false;

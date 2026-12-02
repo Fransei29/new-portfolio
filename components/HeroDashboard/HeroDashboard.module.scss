@@ -667,9 +667,13 @@
 // Tarjeta con sombra suave dentro de la ventana: integrada, no pegada al borde.
 .shot {
   position: relative;
-  flex: 1;
+  // Con la proporción de las capturas (960×461): antes ocupaba todo el alto
+  // libre y el cover las recortaba a los costados. El aire que sobra queda
+  // arriba, entre la bajada y la captura.
+  flex: 0 1 auto;
+  aspect-ratio: 960 / 461;
   min-height: 0;
-  margin: 0 0.95rem 0.95rem;
+  margin: auto 0.95rem 0.95rem;
   border-radius: 10px;
   overflow: hidden;
   background: #f6f5f9;
