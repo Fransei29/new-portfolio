@@ -168,7 +168,11 @@
   }
 
   @media (max-width: 768px) {
-    --bw: 3.2rem;
+    --bw: 2.9rem;
+    // Con el 3D más grande la cabeza queda cerca del borde: el globito no se
+    // pasa de la pantalla (el stage arranca 16px adentro) y sube un poco.
+    left: max(-10px, calc(var(--hx, 20%) - var(--bw) * 1.045 + 10px));
+    top: calc(var(--hy, 20%) - var(--bw) * 0.555 - 6px);
   }
 
   @media (prefers-reduced-motion: reduce) {
