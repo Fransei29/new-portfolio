@@ -44,9 +44,6 @@ const LABELS = [
 // las etiquetas a la vista.
 const OPEN_AT = 0.4;
 const OPEN_MS = 1300;
-// Sin interacción, el sistema se abre solo: después de que el panda se asoma
-// y el globito tuvo su rato.
-const AUTO_OPEN_MS = 7000;
 const CLOSE_MS = 1050;
 
 function webglAvailable() {
@@ -87,9 +84,8 @@ export default function SystemHero() {
   };
   // El globito del panda invita a abrir: al tocarlo, el panda salta y se abre.
   const pokeRef = useRef<(() => void) | null>(null);
-  const openFromPanda = (e: React.MouseEvent) => {
+  const openFromPanda = () => {
     pokeRef.current?.();
-    toggle(e);
   };
 
   // La pantalla del dashboard es el HeroDashboard de verdad (HTML vivo y
@@ -144,7 +140,6 @@ export default function SystemHero() {
     let t0 = 0;
     let dur = 1;
     let loaded = false;
-    let autoOpen = 0;
     const update = () => {
       engine?.setProgress(p);
       // El póster (la captura) sólo mientras carga el 3D.
@@ -175,8 +170,6 @@ export default function SystemHero() {
     const onPointer = (e: PointerEvent) => {
       const [x, y] = local(e);
       engine?.setPointer(x, y);
-      // Todo el stage es clickeable (abre/cierra); el panda, además, salta.
-      if (Math.abs(x) <= 1 && Math.abs(y) <= 1) stage.style.cursor = 'pointer';
     };
     // En el celu no hay mouse: el panda mira hacia donde tocás (y un rato
     // después vuelve a mirar solo), sigue la inclinación del teléfono si el
@@ -293,14 +286,8 @@ export default function SystemHero() {
           loaded = true;
           update();
           setLive(true);
-          // Si nadie lo toca, a los pocos segundos se abre solo, una vez.
-          autoOpen = window.setTimeout(() => {
-            if (touchedRef.current || openRef.current) return;
-            touchedRef.current = true;
-            openRef.current = true;
-            setOpen(true);
-            toggleRef.current?.(true);
-          }, AUTO_OPEN_MS);
+          // El dashboard queda armado: ya no se desarma solo (2026-12-02),
+          // así se ven los casos que muestra.
         })
         .catch(() => {
           // Si el modelo no carga, queda el póster.
@@ -332,7 +319,6 @@ export default function SystemHero() {
       document.addEventListener('click', onDocClick);
       cleanups.push(() => {
         document.removeEventListener('click', onDocClick);
-        window.clearTimeout(autoOpen);
         ro.disconnect();
         io.disconnect();
         window.removeEventListener('pointerdown', onTap);
@@ -361,8 +347,8 @@ export default function SystemHero() {
     const r = (canvasRef.current ?? e.currentTarget).getBoundingClientRect();
     const x = ((e.clientX - r.left) / r.width) * 2 - 1;
     const y = ((e.clientY - r.top) / r.height) * 2 - 1;
-    if (hitRef.current?.(x, y)) return;
-    toggle(e);
+    // Ya no se desarma al hacer clic: sólo el panda reacciona (en onTap).
+    void hitRef.current?.(x, y);
   };
 
   return (
@@ -411,8 +397,8 @@ export default function SystemHero() {
                   type="button"
                   className={styles.pandaBubble}
                   onClick={openFromPanda}
-                  aria-label={lang === 'es' ? 'Ver cómo está hecho' : 'See how it is built'}
-                  title={lang === 'es' ? 'Ver cómo está hecho' : 'See how it is built'}
+                  aria-label={lang === 'es' ? 'Saludar al panda' : 'Say hi to the panda'}
+                  title={lang === 'es' ? 'Saludar al panda' : 'Say hi to the panda'}
                 >
                   {/* Alto 140 y no 113: con 113 el borde inferior del globo caía justo
                       en el límite del viewBox y en mobile se perdía la última
