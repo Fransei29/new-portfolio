@@ -43,11 +43,17 @@ p.greeting {
      Principal para dar sensación de negocio más serio, sin perder vida. */
   color: var(--lila-corporativo, #6d5dd3);
   font-family: var(--font-heading), 'Bricolage Grotesque', sans-serif;
-  font-size: 4.15rem;
+  font-size: 5.1rem;
   letter-spacing: var(--h1-highlight-letter-spacing);
   margin: 0;
   padding: 0;
   font-weight: var(--h1-highlight-font-weight);
+
+  /* La línea del medio es más grande que el h1: con el line-height heredado
+     abría más aire arriba y abajo que entre las otras dos. */
+  @media (min-width: 769px) {
+    line-height: 1;
+  }
 
   @media (max-width: 768px) {
     font-size: 2.45rem;
@@ -55,10 +61,11 @@ p.greeting {
 }
 
 .mainTitle {
-  font-size: 3.5rem;
+  font-size: 4.05rem;
   font-weight: 600;
   margin: 0 0 1.25rem 0;
-  line-height: 1.12;
+  /* 2026-12-02: más apretado (antes 1.12); las tres líneas se leen como una frase. */
+  line-height: 1.03;
   max-width: 900px;
   letter-spacing: -0.015em;
   /* Lila profundo de marca (#2e294e) en vez del casi-negro. */
@@ -94,18 +101,56 @@ p.greeting {
    el salto forzado dejaba la primera línea a medias y la frase ocupaba 4
    renglones en vez de 3. */
 .descBreak {
-  @media (max-width: 768px) {
+  /* Hasta 1300 la columna es angosta: el corte forzado más el corte natural
+     dejaban "software," solo en un renglón. */
+  @media (max-width: 1300px) {
     display: none;
   }
 }
 
+/* 769–1200: columna angosta; con el tamaño de 1440 "digital product" se
+   partía en dos renglones. */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .mainTitle {
+    font-size: 3.5rem;
+  }
+
+  .highlight {
+    font-size: 4.2rem;
+  }
+}
+
 .subTitle {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: var(--h2-font-weight);
+  /* 2026-12-02: desktop con más peso y un gris más oscuro, para que se lea mejor. */
+  @media (min-width: 769px) {
+    font-weight: 500;
+    color: #5f5c72 !important;
+
+    :global(html.dark) & {
+      color: rgba(255, 255, 255, 0.78) !important;
+    }
+  }
   /* 680 y no 640: en ingles la frase entra en dos renglones, pero el castellano
      es mas largo y su segunda linea pide 667px, asi que con 640 caia a un
      tercer renglon. */
   max-width: 680px;
+  /* Castellano: la frase es más larga y la columna (48%, ~676px a 1440) la
+     partía en cuatro renglones. Con ancho propio de 760px —se mete un poco en
+     el aire entre columnas, debajo del panda— quedan los dos del corte. */
+  @media (min-width: 769px) {
+    :global(html[lang='es']) & {
+      font-size: 1.22rem;
+    }
+  }
+
+  @media (min-width: 1301px) {
+    :global(html[lang='es']) & {
+      width: 760px;
+      max-width: none;
+    }
+  }
   color: var(--text-color-light);
   margin: 0 0 1.5rem 0;
   width: 100%;
@@ -190,13 +235,19 @@ p.greeting {
      el contraste era brusco. Se acerca a ese registro sin igualarlo del todo:
      conserva un apoyo mínimo, que es lo que lo sigue marcando como la acción
      principal. */
-  box-shadow: 0 2px 8px rgba(46, 41, 78, 0.12);
+  /* 2026-12-02: más presencia. Dos capas: un apoyo corto y nítido + una
+     sombra larga y difusa del mismo lila, que lo despega sin verse pesado. */
+  box-shadow:
+    0 1px 2px rgba(46, 41, 78, 0.14),
+    0 8px 20px -6px rgba(46, 41, 78, 0.38);
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 
   &:hover {
     background-color: var(--primary-colorA);
     border-color: var(--primary-colorA);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    box-shadow:
+      0 2px 4px rgba(46, 41, 78, 0.16),
+      0 12px 26px -6px rgba(46, 41, 78, 0.42);
 
     // Los CTA del hero ya no llevan flecha sino iconos con forma propia
     // (estrella y lupa): girarlos -45° no significaría nada. Crecen apenas.
@@ -215,13 +266,17 @@ p.greeting {
   border-radius: 999px;
   padding: 0 1.85rem;
   // Sombra apenas perceptible, más suave que la del primario.
-  box-shadow: 0 2px 6px rgba(46, 41, 78, 0.07);
+  box-shadow:
+    0 1px 2px rgba(46, 41, 78, 0.06),
+    0 6px 18px -6px rgba(46, 41, 78, 0.2);
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
     background-color: #ffffff;
     border-color: rgba(0, 0, 0, 0.18);
-    box-shadow: 0 3px 10px rgba(46, 41, 78, 0.1);
+    box-shadow:
+      0 2px 4px rgba(46, 41, 78, 0.08),
+      0 10px 24px -6px rgba(46, 41, 78, 0.26);
 
     // Los CTA del hero ya no llevan flecha sino iconos con forma propia
     // (estrella y lupa): girarlos -45° no significaría nada. Crecen apenas.
@@ -551,27 +606,27 @@ p.greeting {
      más grande que las otras dos. Se escala junto al título y en el mismo
      tramo 1600–1899. */
   .highlight {
-    font-size: 3.5rem;
+    font-size: 4.3rem;
   }
 
   .mainTitle {
     /* Sólo afecta el tramo 1600–1899: de 1900 para arriba manda el bloque de
        más abajo, que mantiene 3.9rem. Se achica acá y no allá para no tocar
        los monitores de 1920+. */
-    font-size: 3.5rem;
+    font-size: 4.05rem;
     /* Más APRETADO que en pantalla chica, no más suelto: el interlineado es un
        múltiplo del tamaño de fuente, así que a 68px un 1.16 abre un hueco de
        ~11px entre renglones y las tres líneas del título se leen como tres
        bloques sueltos en vez de como una frase. Los títulos grandes piden menos
        line-height, no más — pero 1.02 se pasaba para el otro lado y las tres
        líneas quedaban encimadas. */
-    line-height: 1.1;
+    line-height: 1.03;
     margin-bottom: 1.75rem;
     max-width: 100%;
   }
 
   .subTitle {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
     line-height: 1.6;
     /* Acompaña el ancho nuevo de la columna: con 680px clavado, la frase
        cortaba mucho antes que el título y el bloque quedaba escalonado. */
@@ -615,15 +670,15 @@ p.greeting {
   /* Vuelve al tamaño del título de este tramo: sin esto heredaría el 3.25rem
      del bloque de 1600 y la línea del medio quedaría más chica que las otras. */
   .highlight {
-    font-size: 3.9rem;
+    font-size: 4.75rem;
   }
 
   .mainTitle {
-    font-size: 3.9rem;
+    font-size: 4.45rem;
     /* Un punto menos todavía que en 1600: a 76px el mismo múltiplo abre más
        hueco en px, así que el interlineado se vuelve a apretar para que la
        frase siga leyéndose de corrido. */
-    line-height: 1.07;
+    line-height: 1.03;
     margin-bottom: 2rem;
   }
 
@@ -636,7 +691,7 @@ p.greeting {
   }
 
   .subTitle {
-    font-size: 1.22rem;
+    font-size: 1.32rem;
     max-width: 860px;
     margin-bottom: 2.5rem;
   }
@@ -645,5 +700,7 @@ p.greeting {
     margin-top: 2.25rem;
   }
 }
+
+
 
 

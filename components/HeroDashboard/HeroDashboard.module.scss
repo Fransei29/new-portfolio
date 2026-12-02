@@ -204,6 +204,16 @@
   transform: none;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
   z-index: 1;
+  // Proporción fija = la de la pantalla del modelo 3D (screen.webp, 1500×1317).
+  // El hero 3D calza este HTML sobre esa pantalla con un quad-a-quad: si el
+  // alto dependiera del contenido, la ventana se estiraría. En 2D da el mismo
+  // tamaño que tenía el dashboard anterior (~485×425 en desktop).
+  aspect-ratio: 1500 / 1317;
+  // El borde va adentro: sin esto la ventana medía 502px y se salía 2px del
+  // contenedor que el hero 3D calza sobre la pantalla del modelo.
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
 
   :global(html.dark) & {
     background: var(--grafito-elevado, #2e2a3a);
@@ -265,64 +275,6 @@
   }
 }
 
-// Ruta discreta y centrada (sin efecto typing, más calmo)
-.urlPath {
-  color: rgba(0, 0, 0, 0.4);
-  letter-spacing: 0.01em;
-
-  :global(html.dark) & {
-    color: rgba(255, 255, 255, 0.45);
-  }
-}
-
-// ---- Typed URL effect ----
-.urlTyped {
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
-  white-space: nowrap;
-}
-
-.urlTypedSegment {
-  display: inline-block;
-  white-space: nowrap;
-  overflow: hidden;
-  vertical-align: bottom;
-  /* max-width animado y no `width`: el `width: 30ch` fijo estaba calculado
-     para la URL vieja, y con una mas corta sobraba un hueco entre el final del
-     texto y el caret. Con max-width el segmento no pasa de su ancho natural,
-     asi que el caret queda pegado a la ultima letra en los dos idiomas (que
-     ademas no miden lo mismo). */
-  max-width: 0;
-  animation: urlType 3.2s steps(30, end) 0.4s forwards;
-}
-
-@keyframes urlType {
-  from { max-width: 0; }
-  to   { max-width: 100%; }
-}
-
-.urlCaret {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin-left: 1px;
-  background: var(--primary-color);
-  vertical-align: -2px;
-  flex-shrink: 0;
-  /* Sin glow y con un parpadeo lento que nunca llega a apagarse del todo: el
-     `steps(2)` de 0.7s prendia y apagaba de golpe y tiraba del ojo justo donde
-     no hay nada para leer. Ahora solo insinua que la barra esta viva. */
-  opacity: 0.35;
-  animation: caretBlink 2.8s ease-in-out infinite;
-}
-
-@keyframes caretBlink {
-  0%, 100% { opacity: 0.35; }
-  50%      { opacity: 0.12; }
-}
-
-
 .urlLight {
   color: rgba(0, 0, 0, 0.42);
 
@@ -336,24 +288,6 @@
   /* Sin peso propio: en negrita el placeholder competia con la marca del
      dashboard. El color ya alcanza para distinguirlo del resto de la URL. */
   font-weight: 400;
-}
-
-// ---------- Content ----------
-.content {
-  /* Mas ancho y mas bajo: el recorte va en el eje vertical (padding y gap),
-     el horizontal se mantiene porque ahora sobra ancho. */
-  padding: 0.75rem 1.1rem 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-
-  // Dashboard más bajo en mobile: el recorte va en el eje vertical (padding y
-  // gap entre bloques), no en el horizontal, que ahora tiene ancho de sobra.
-  @media (max-width: 768px) {
-    padding: 0.5rem 0.8rem 0.6rem;
-    gap: 0.3rem;
-    font-size: 0.85rem;
-  }
 }
 
 // ---------- Top row ----------
@@ -371,123 +305,6 @@
   min-width: 0;
 }
 
-.projectTitle {
-  position: relative;
-  display: inline-block;
-  font-size: 0.95rem;
-  font-weight: 500;
-  // Menos negro: no roba atención al rotar entre proyectos.
-  color: rgba(0, 0, 0, 0.55);
-  line-height: 1.1;
-  transition: opacity 0.35s ease, transform 0.35s ease, color 0.5s ease;
-
-  :global(html.dark) & {
-    color: rgba(255, 255, 255, 0.62);
-  }
-}
-
-.taskText {
-  display: inline-block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.88rem;
-  // Una sola línea siempre. En mobile un slug largo se partía en dos renglones
-  // y el tachado quedaba cruzando el vacío del segundo. Si algún slug futuro no
-  // entra, se recorta — pero la fila no cambia de alto.
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  @media (max-width: 768px) {
-    font-size: 0.8rem;
-  }
-}
-
-// Línea de tachado, en voz baja.
-//
-// Antes: 1.5px a opacity .55 barriendo en 0.9s con una curva que aceleraba
-// fuerte en el medio. En una fila chica eso leía como un latigazo y se llevaba
-// la vista por encima del resto del panel. Ahora es más fina, más tenue y
-// barre parejo: sigue comunicando "tachado" sin ser lo primero que se mira.
-.strikeLine {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: currentColor;
-  transform-origin: left center;
-  transform: scaleX(0);
-  opacity: 0.3;
-  pointer-events: none;
-}
-
-// Phase: enter — task just appeared, full color, no strike
-.task_enter {
-  opacity: 0;
-  transform: translateY(3px);
-  animation: taskEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes taskEnter {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-// Phase: striking — the line is drawing
-.task_striking .strikeLine {
-  // ease-out parejo en vez de la curva con acelerón al medio.
-  animation: strikeGrow 1.2s cubic-bezier(0.33, 1, 0.68, 1) forwards;
-}
-
-@keyframes strikeGrow {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-
-// Phase: done — strike completed, text fades
-.task_done {
-  color: rgba(0, 0, 0, 0.42);
-
-  :global(html.dark) & {
-    color: rgba(255, 255, 255, 0.45);
-  }
-
-  .strikeLine {
-    transform: scaleX(1);
-    opacity: 0.3;
-  }
-}
-
-// Phase: leave — fade out to make space for next
-.task_leave {
-  color: rgba(0, 0, 0, 0.42);
-  opacity: 0;
-  transform: translateY(-3px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-
-  .strikeLine {
-    transform: scaleX(1);
-    opacity: 0.2;
-  }
-
-  :global(html.dark) & {
-    color: rgba(255, 255, 255, 0.45);
-  }
-}
-
-.projectSubline {
-  font-size: 0.72rem;
-  color: rgba(0, 0, 0, 0.5);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  :global(html.dark) & {
-    color: rgba(255, 255, 255, 0.55);
-  }
-}
-
-// Columna derecha del topRow: el badge de plazas arriba, LIVE abajo. En
-// columna y no en fila porque en fila los dos badges compiten por el mismo
-// renglón y en mobile el título del proyecto se queda sin ancho.
 .topRowRight {
   display: flex;
   flex-direction: column;
@@ -500,174 +317,13 @@
 // sin borde y sin pulso. LIVE es un estado que tiene que saltar; esto es un
 // dato de contexto que se lee cuando el ojo pasa. Si los dos gritan, el hero
 // deja de estar calmo.
-.marketBadge {
-  display: flex;
-  flex-direction: column;
-  // `stretch` y no `flex-end`: .marketPlace es la grilla que sostiene la
-  // ranura de la ciudad, y si el badge la encoge a su contenido esa ranura
-  // queda en 0 y el texto desaparece bajo su propio overflow.
-  align-items: stretch;
-  justify-content: center;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  line-height: 1.15;
-  // Ancho estable: la ciudad más larga (Buenos Aires) no debe empujar el
-  // layout al rotar, y ahora rota cada 3s.
-  min-width: 7.5rem;
-}
-
-// Alto fijo: el contenido de adentro se cruza en el fade (el saliente aún no
-// se fue cuando entra el nuevo), así que sin esto la fila daría un salto de
-// un renglón en cada cambio.
-//
-// Además fija la bandera. Antes bandera y ciudad eran un solo inline-flex
-// alineado a la derecha: al rotar, una ciudad más larga empujaba la bandera
-// hacia la izquierda y el emoji parecía moverse solo. Ahora es una grilla de
-// dos columnas — la ciudad crece hacia la izquierda dentro de su ranura y la
-// bandera se queda clavada en la derecha.
-.marketPlace {
-  position: relative;
-  display: grid;
-  // La ciudad ocupa el resto de la fila y la bandera su ancho natural: el
-  // emoji queda clavado a la derecha pase lo que pase con el texto.
-  grid-template-columns: minmax(0, 1fr) auto;
-  // Fila única explícita. La bandera va primero en el DOM pero ocupa la
-  // columna 2, y el auto-placement mandaba la ciudad a una segunda fila en vez
-  // de volver a la columna 1: quedaban una arriba de la otra.
-  grid-template-rows: 1fr;
-  grid-auto-flow: dense;
-  align-items: center;
-  gap: 0.28rem;
-  height: 1.05rem;
-  width: 100%;
-}
-
-// Ranura de la ciudad: ancho fijo y recorte propio. El texto entrante y el
-// saliente se superponen durante el fade, así que se apilan acá adentro en vez
-// de empujarse en el flujo.
-.marketCityViewport {
-  position: relative;
-  // Columna 1 explícita: la bandera va primero en el DOM, así que sin esto se
-  // quedaba ella con el 1fr y la ranura colapsaba a 0 (ciudad invisible).
-  grid-column: 1;
-  display: block;
-  height: 1.05rem;
-  overflow: hidden;
-  min-width: 0;
-}
-
-// Relevo de plazas.
-//
-// La entrante sube desde abajo mientras la saliente se va hacia arriba: las dos
-// capas se cruzan en el medio, así que la ranura nunca queda vacía y el cambio
-// se lee como una lista que avanza, no como un texto que se reemplaza.
-//
-// El recorrido es corto (5px) y la curva sale suave y frena suave — sin
-// rebote, que a este tamaño se vería nervioso. El blur de 1.5px sólo aparece
-// en el tramo de viaje: da la sensación de movimiento real y desaparece antes
-// de que el texto se detenga, así que nunca se lee borroso.
-.marketPlaceInner {
-  position: absolute;
-  right: 0;
-  top: 0;
-  display: inline-flex;
-  align-items: center;
-  height: 1.05rem;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: rgba(46, 41, 78, 0.82);
-  white-space: nowrap;
-  animation: marketIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
-  // El texto rota en su lugar: sin esto, la sub-pixel del blur lo hace bailar.
-  will-change: transform, opacity, filter;
-
-  :global(html.dark) & {
-    color: rgba(255, 255, 255, 0.76);
-  }
-}
-
-// Capa saliente: mismo tempo, en espejo. Se va un poco más rápido de lo que
-// entra la nueva, para que el ojo aterrice en la ciudad nueva y no en la vieja.
-.marketOut {
-  animation: marketOut 0.5s cubic-bezier(0.4, 0, 1, 1) both;
-  pointer-events: none;
-}
-
-// Columna 2, ancho natural: no se mueve aunque cambie el largo de la ciudad.
-.marketFlag {
-  grid-column: 2;
-  justify-self: end;
-  font-size: 0.8rem;
-  line-height: 1;
-  // Centro propio: el pestañeo escala desde el medio del glifo, no desde el
-  // borde de la celda.
-  transform-origin: center center;
-  // Las banderas emoji traen su propio color y sobresalen del gris del badge;
-  // bajarlas un punto las devuelve al mismo plano que el texto.
-  opacity: 0.9;
-}
-
-@keyframes marketIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-    filter: blur(1.5px);
-  }
-  60% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes marketOut {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-5px);
-    filter: blur(1.5px);
-  }
-}
-
-// Micro-gesto de la bandera: sólo cuando el emoji cambia de verdad.
-//
-// Sólo opacidad, deliberadamente. Un `scale` acá parece inofensivo pero
-// modifica la caja del elemento, y medido en el navegador la bandera pasaba a
-// ocupar 12 posiciones distintas en vez de una: rompía el "icono fijo" que es
-// todo el punto de esta ranura. Un atenuado breve alcanza para acusar el
-// cambio sin mover nada.
-@keyframes marketFlagSwap {
-  0%   { opacity: 0.9; }
-  45%  { opacity: 0.32; }
-  100% { opacity: 0.9; }
-}
-
-.marketFlagSwap {
-  animation: marketFlagSwap 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-// Sin movimiento: la plaza igual rota (el intervalo se apaga en JS, así que en
-// la práctica queda fija en la primera), pero si algo la cambia no se desliza.
-// El punto del LIVE también deja de respirar: queda encendido y fijo.
+// Sin movimiento: el punto del LIVE deja de respirar y nada se anima.
 @media (prefers-reduced-motion: reduce) {
-  .marketPlaceInner,
-  .marketFlagSwap,
-  .liveDot {
+  .liveDot,
+  .stepFill,
+  .caption,
+  .sceneCard {
     animation: none;
-  }
-
-  // La capa saliente no se anima, así que se esconde: sin esto quedaría
-  // pisada sobre la entrante.
-  .marketOut {
-    animation: none;
-    display: none;
   }
 }
 
@@ -749,464 +405,176 @@
   50% { opacity: 0.55; transform: scale(0.85); }
 }
 
-// ---------- Stats ----------
-.statsRow {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.6rem;
-}
-
-.statCard {
-  // Fondo más clarito para no ensuciar la vista.
-  background: rgba(46, 41, 78, 0.015);
-  border: 1px solid rgba(46, 41, 78, 0.06);
-  border-radius: 8px;
-  padding: 0.45rem 0.75rem;
+// ---------- Caso: cuerpo ----------
+// Encabezado del proyecto, pasos, frase y captura. La captura toma todo el
+// alto que sobra (flex: 1), así el bloque llena la ventana sin huecos.
+.caseBody {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  padding-top: 0.8rem;
+
+  .topRow,
+  .steps,
+  .caption {
+    padding-inline: 0.95rem;
+  }
+
+  // Desktop: un poco más de margen lateral, porque la mano del panda 3D se
+  // apoya sobre el borde izquierdo de la ventana y tapaba "The problem".
+  @media (min-width: 769px) {
+    .topRow,
+    .steps,
+    .caption {
+      padding-inline: 1.35rem;
+    }
+
+    .shot {
+      margin-inline: 1.35rem;
+    }
+  }
 
   @media (max-width: 768px) {
-    padding: 0.4rem 0.6rem;
-    gap: 0.15rem;
-  }
+    padding-top: 0.6rem;
 
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-  will-change: transform;
-
-  &:hover {
-    transform: translateY(-1px);
-    background: rgba(46, 41, 78, 0.035);
-    border-color: rgba(46, 41, 78, 0.12);
-    box-shadow: 0 6px 14px -8px rgba(46, 41, 78, 0.22);
-  }
-
-  :global(html.dark) & {
-    background: rgba(255, 255, 255, 0.03);
-    border-color: rgba(255, 255, 255, 0.06);
-  }
-
-  :global(html.dark) &:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.14);
-    box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+    .topRow,
+    .steps,
+    .caption {
+      padding-inline: 0.75rem;
+    }
   }
 }
 
-.statValue {
-  // Más finitos y un cachín más chicos: informan sin gritar.
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-
-  // En mobile la cifra pesaba de más: tres tarjetas angostas en fila y el
-  // número era lo único grande del panel. Bajarlo lo devuelve al nivel del
-  // resto sin perder legibilidad.
-  @media (max-width: 768px) {
-    font-size: 0.88rem;
-  }
-  // Cifras de ancho fijo: al contar, el número no se ensancha ni corre a la
-  // etiqueta de al lado. Es la diferencia entre "anima" y "tiembla".
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum';
-  color: rgba(0, 0, 0, 0.82);
-  line-height: 1;
-  transition: color 0.3s ease;
-
-  :global(html.dark) & {
-    color: rgba(255, 255, 255, 0.9);
-  }
-}
-
-.statUnit {
-  color: var(--primary-color);
-  font-weight: 500;
-  font-size: 0.78rem;
-  margin-left: 0.08rem;
-
-  // Acompaña a .statValue: si la cifra baja y la unidad no, el % queda
-  // desproporcionado al lado del número.
-  @media (max-width: 768px) {
-    font-size: 0.66rem;
-  }
-}
-
-.statLabel {
-  font-size: 0.62rem;
+.caseName {
+  font-size: 0.98rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  color: rgba(0, 0, 0, 0.5);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: -0.01em;
+  color: #2e294e;
+  line-height: 1.2;
+
+  :global(html.dark) & {
+    color: rgba(255, 255, 255, 0.92);
+  }
+}
+
+.caseTag {
+  font-size: 0.74rem;
+  color: #6b6b6b;
 
   :global(html.dark) & {
     color: rgba(255, 255, 255, 0.55);
   }
 }
 
-// ---------- Chart ----------
-.chartCard {
-  // Fondo más clarito, igual que las stat cards.
-  background: rgba(46, 41, 78, 0.015);
-  border: 1px solid rgba(46, 41, 78, 0.04);
-  border-radius: 8px;
-  padding: 0.6rem 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-
-  @media (max-width: 768px) {
-    padding: 0.45rem 0.7rem;
-    gap: 0.25rem;
-  }
-
-  transition: background 0.3s ease, border-color 0.3s ease;
-
-  &:hover {
-    background: rgba(46, 41, 78, 0.035);
-    border-color: rgba(46, 41, 78, 0.12);
-  }
-
-  :global(html.dark) & {
-    background: rgba(255, 255, 255, 0.03);
-    border-color: rgba(255, 255, 255, 0.06);
-  }
-
-  :global(html.dark) &:hover {
-    background: rgba(255, 255, 255, 0.055);
-    border-color: rgba(255, 255, 255, 0.12);
-  }
-}
-
-.chartLabel {
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: rgba(0, 0, 0, 0.55);
+// Bandera y lugar: dato de contexto, callado como el badge de plazas de antes.
+.casePlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  color: rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
 
   :global(html.dark) & {
     color: rgba(255, 255, 255, 0.6);
   }
 }
 
-.chartLabelLight {
-  color: rgba(0, 0, 0, 0.35);
-
-  :global(html.dark) & {
-    color: rgba(255, 255, 255, 0.4);
-  }
+.caseFlags {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  line-height: 1;
 }
 
-.chartSvg {
-  width: 100%;
-  height: auto;
-  display: block;
-  // Deja respirar el punto final para que su halo no se recorte.
-  overflow: visible;
+// Mientras se muestra el problema el proyecto todavía no está "en vivo".
+.liveBadgeOff {
+  color: #b5b3c0;
+  background: transparent;
+  border-color: rgba(46, 41, 78, 0.1);
 
-  // El viewBox es 400x58 (relación ~7:1), así que a ancho completo de mobile el
-  // gráfico queda en 40-48px de alto. No necesita techo propio: no es el bloque
-  // que estira el dashboard.
-}
-
-// Grilla de fondo muy tenue: da cuerpo al gráfico sin ensuciar.
-.chartGrid {
-  opacity: 0;
-  animation: chartGridIn 1s ease 0.3s forwards;
-
-  line {
-    opacity: 0.08;
-  }
-
-  :global(html.dark) & line {
-    opacity: 0.12;
-  }
-}
-
-@keyframes chartGridIn {
-  to { opacity: 1; }
-}
-
-// Área bajo la curva — degradado suave que aparece tras dibujarse la línea.
-.chartFill {
-  opacity: 0;
-  animation: chartFadeIn 0.9s ease 0.75s forwards;
-  // Acompaña a .chartLine: el área se deforma junto con la curva.
-  transition: d 0.9s cubic-bezier(0.33, 1, 0.68, 1);
-}
-
-// La curva se traza una sola vez, al entrar.
-//
-// Antes el <path> se remontaba en cada cambio de tarea (cada 8s) y volvía a
-// dibujarse de cero: un barrido de 1.4s repitiéndose sin parar, que es
-// exactamente lo que se siente molesto. Ahora el trazado es de bienvenida y
-// los cambios de serie se resuelven interpolando el atributo `d`, que se lee
-// como el dato actualizándose en vez de como el gráfico rearmándose.
-.chartLine {
-  /* 1200 cubre la curva más larga que puede generar seriesToPath; si queda
-     corto la línea aparece cortada al final del trazado. */
-  stroke-dasharray: 1200;
-  stroke-dashoffset: 1200;
-  animation: chartDraw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
-  transition: filter 0.35s ease, d 0.9s cubic-bezier(0.33, 1, 0.68, 1);
-}
-
-.chartDot {
-  opacity: 0;
-  animation: chartDotIn 0.4s ease 1.5s forwards;
-  // Se desliza hasta el nuevo extremo de la serie en lugar de saltar.
-  transition: filter 0.35s ease, cx 0.9s cubic-bezier(0.33, 1, 0.68, 1),
-    cy 0.9s cubic-bezier(0.33, 1, 0.68, 1);
-  /* Antes era `392px 11px`, la posición fija del dot viejo. Ahora el dot se
-     mueve con la serie, así que el origen se toma del propio círculo. */
-  transform-origin: center;
-  transform-box: fill-box;
-  transition: filter 0.35s ease;
-}
-
-// Halo del punto final: quieto.
-//
-// Antes se expandía a 2.4x cada 2.4s, infinito. Sumado al trazado que se
-// repetía, el gráfico nunca terminaba de asentarse. Ahora aparece una vez y se
-// queda; el movimiento del chart pasa sólo cuando cambia el dato.
-.chartDotOuter {
-  opacity: 0;
-  transform-origin: center;
-  transform-box: fill-box;
-  animation: chartFadeInHalo 0.6s ease 1.5s forwards;
-  transition: cx 0.9s cubic-bezier(0.33, 1, 0.68, 1),
-    cy 0.9s cubic-bezier(0.33, 1, 0.68, 1);
-}
-
-@keyframes chartFadeInHalo {
-  to { opacity: 0.18; }
-}
-
-@keyframes chartDraw {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes chartFadeIn {
-  to { opacity: 1; }
-}
-
-@keyframes chartDotIn {
-  from { opacity: 0; transform: scale(0); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-// ---------- Stack rows ----------
-.stackRows {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-
-  @media (max-width: 768px) {
-    gap: 0.25rem;
-  }
-}
-
-.stackRow {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.4rem 0.7rem;
-  background: rgba(0, 0, 0, 0.025);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  border-radius: 8px;
-
-  // Filas más bajas: el recorte va en el padding vertical. El horizontal se
-  // mantiene, que ahora hay ancho de sobra.
-  @media (max-width: 768px) {
-    padding: 0.35rem 0.7rem;
-  }
-
-  /* En mobile queda una sola fila de stack: con tres, el panel crecía en alto
-     justo donde el espacio vertical es el recurso escaso. Se van Frontend & UI
-     y Backend & APIs — las dos marcan 100% fijo — y queda Infra & DevOps, que
-     es la única con movimiento real (el % contando y los checks).
-
-     Va anidada dentro de .stackRow (→ `.stackRow.hideOnMobile`, dos clases) y
-     NO como `.hideOnMobile` suelta: el elemento lleva ambas clases, así que a
-     igual especificidad ganaba `.stackRow { display: flex }` y la fila seguía
-     visible. */
-  &.hideOnMobile {
-    @media (max-width: 768px) {
-      display: none;
-    }
-  }
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.3s ease,
-    border-color 0.3s ease;
-
-  &:hover {
-    transform: translateX(2px);
-    background: rgba(0, 0, 0, 0.04);
-    border-color: rgba(0, 0, 0, 0.09);
-
-    .stackIcon { transform: rotate(-3deg); }
-    .stackTitle { color: rgba(0, 0, 0, 1); }
+  .liveDot,
+  .liveDot::before {
+    background: #d6d5dc;
+    animation: none;
   }
 
   :global(html.dark) & {
-    background: rgba(255, 255, 255, 0.03);
-    border-color: rgba(255, 255, 255, 0.06);
-  }
-
-  :global(html.dark) &:hover {
-    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.35);
+    background: transparent;
     border-color: rgba(255, 255, 255, 0.12);
-
-    .stackTitle { color: #fff; }
   }
 }
 
-.stackIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  // Antes era blanco sobre un grafito saturado: tres bloques oscuros que se
-  // llevaban la mirada antes que los datos. Ahora el glifo va en gris medio
-  // sobre un fondo apenas insinuado.
-  color: rgba(110, 94, 190, 0.55);
-  flex-shrink: 0;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  :global(html.dark) & {
-    color: rgba(181, 156, 248, 0.6);
-  }
+// ---------- Pasos: 1 El problema → 2 Lo que construimos ----------
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.8rem;
 }
 
-// Tres íconos con el MISMO gradiente delicado neutro — parejos, sin abrumar.
-.stackIconFrontend {
-  // Lila de marca muy diluido: aporta identidad sin volver a pesar.
-  background: rgba(142, 122, 230, 0.1);
-
-  :global(html.dark) & {
-    background: rgba(181, 156, 248, 0.12);
-  }
-}
-
-.stackIconBackend {
-  // Lila de marca muy diluido: aporta identidad sin volver a pesar.
-  background: rgba(142, 122, 230, 0.1);
-
-  :global(html.dark) & {
-    background: rgba(181, 156, 248, 0.12);
-  }
-}
-
-.stackIconInfra {
-  // Mismo gradiente delicado que Backend — parejo, sin abrumar.
-  // Lila de marca muy diluido: aporta identidad sin volver a pesar.
-  background: rgba(142, 122, 230, 0.1);
-
-  :global(html.dark) & {
-    background: rgba(181, 156, 248, 0.12);
-  }
-}
-
-.stackInfo {
-  flex: 1;
-  min-width: 0;
+.step {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
-}
-
-.stackTitleRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.25rem;
-}
-
-.stackTitle {
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: rgba(0, 0, 0, 0.85);
-  line-height: 1.15;
+  gap: 0.45rem;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  transition: color 0.3s ease;
-
-  :global(html.dark) & {
-    color: rgba(255, 255, 255, 0.88);
-  }
 }
 
-.stackChecks {
-  margin-left: 0.45rem;
-  font-size: 0.65rem;
-  font-weight: 400;
-  color: rgba(0, 0, 0, 0.45);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  :global(html.dark) & {
-    color: rgba(255, 255, 255, 0.5);
-  }
-}
-
-.stackChecksCount {
-  color: #10b981;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  // Antes tenía un parpadeo infinito. Era movimiento sin dato detrás: el
-  // número ya cambia cuando cambia la tarea, no hace falta llamar la atención.
-}
-
-.stackPercent {
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: rgba(0, 0, 0, 0.45);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  flex-shrink: 0;
-  letter-spacing: 0.02em;
-
-  :global(html.dark) & {
-    color: rgba(255, 255, 255, 0.5);
-  }
-}
-
-.stackPercentLive {
+.stepLabel {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  // Lila, no verde: el verde vive sólo en el badge LIVE.
-  color: var(--primary-color);
-  text-transform: uppercase;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #b3b1bc;
+  white-space: nowrap;
+  transition: color 0.4s ease;
 
-  :global(html.dark) & {
-    color: var(--lila-suave, #b59cf8);
+  .stepActive & {
+    color: #2e294e;
+
+    :global(html.dark) & {
+      color: rgba(255, 255, 255, 0.9);
+    }
   }
 }
 
-.pulseDot {
-  width: 5px;
-  height: 5px;
+// Número en círculo de trazo fino, sin relleno.
+.stepNum {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
   border-radius: 50%;
-  background: var(--primary-color);
-  box-shadow: 0 0 0 2px rgba(46, 41, 78, 0.18);
-  animation: livePulse 1.6s ease-in-out infinite;
+  border: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.58rem;
+  font-weight: 400;
+  color: #c9c6d4;
+  transition: color 0.4s ease;
 }
 
-.progressBar {
-  position: relative;
-  width: 100%;
-  height: 3px;
-  background: rgba(0, 0, 0, 0.06);
+.stepActive .stepNumProblem {
+  color: #d0663f;
+}
+
+.stepDone .stepNumProblem {
+  color: #b3b1bc;
+}
+
+.stepActive .stepNumBuilt {
+  color: #3a9e64;
+}
+
+.stepTrack {
+  display: block;
+  height: 2px;
   border-radius: 2px;
+  background: #efedf4;
   overflow: hidden;
 
   :global(html.dark) & {
@@ -1214,136 +582,256 @@
   }
 }
 
-.progressFill {
+.stepFill {
   display: block;
   height: 100%;
-  width: 0;
-  border-radius: 2px;
-  transition: width 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  transform-origin: left;
 }
 
-// Desktop progress with CSS var target (used by Frontend / Backend bars)
-.progressFill[style*="--w"] {
-  animation: progressGrow 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.8s forwards;
-  transition: none;
-}
+.stepFillProblem {
+  background: #d0663f;
+  animation: stepFill 3s linear both;
 
-.progressDone {
-  // Clarito a la izquierda → más oscuro a la derecha. Atenuado: el lila a
-  // plena saturacion competia con los iconos ya calmados y con el grafico.
-  background: linear-gradient(90deg, rgba(181, 156, 248, 0.38) 0%, rgba(142, 122, 230, 0.48) 100%);
-
-  :global(html.dark) & {
-    background: linear-gradient(90deg, rgba(181, 156, 248, 0.34) 0%, rgba(142, 122, 230, 0.44) 100%);
-  }
-}
-
-.progressLive {
-  // Clarito a la izquierda → más oscuro a la derecha. El verde queda sólo al badge LIVE.
-  background: linear-gradient(90deg, rgba(181, 156, 248, 0.38) 0%, rgba(142, 122, 230, 0.48) 100%);
-  position: relative;
-
-  :global(html.dark) & {
-    background: linear-gradient(90deg, rgba(181, 156, 248, 0.34) 0%, rgba(142, 122, 230, 0.44) 100%);
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -40%;
-    height: 100%;
-    width: 40%;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.55) 50%,
-      transparent 100%
-    );
-    animation: progressShimmer 2s ease-in-out infinite;
-  }
-}
-
-@keyframes progressGrow {
-  from { width: 0; }
-  to   { width: var(--w, 100%); }
-}
-
-@keyframes progressShimmer {
-  0%   { left: -40%; }
-  100% { left: 100%; }
-}
-
-// ---------- Floating pills (break the frame) ----------
-.floatingPill {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  z-index: 5;
-  box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.2),
-    0 2px 6px rgba(0, 0, 0, 0.12);
-}
-
-// Metric pill (top-left) — en lila profundo de marca, no negro
-.metricPill {
-  top: 4%;
-  left: -6%;
-  padding: 0.55rem 0.85rem;
-  background: var(--lila-profundo, #2e294e);
-  color: #ffffff;
-  border-radius: 10px;
-  border: 1px solid rgba(181, 156, 248, 0.22);
-  box-shadow:
-    0 6px 18px rgba(46, 41, 78, 0.28),
-    0 2px 6px rgba(46, 41, 78, 0.16);
-  transform: rotate(-3deg);
-  animation: metricFloat 7s ease-in-out infinite;
-  transition: box-shadow 0.35s ease, border-color 0.35s ease;
-
-  &:hover {
-    border-color: rgba(181, 156, 248, 0.4);
-    box-shadow: 0 8px 20px rgba(46, 41, 78, 0.32);
-  }
-
-  @media (max-width: 768px) {
-    left: 0%;
-    padding: 0.45rem 0.7rem;
-    transform: rotate(-3deg);
+  .stepDone & {
     animation: none;
+    background: #d9d6e2;
   }
 }
 
-@keyframes metricFloat {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50%      { transform: translateY(-3px) rotate(-3deg); }
+.stepFillBuilt {
+  background: #3a9e64;
+  animation: stepFill 4.5s linear both;
 }
 
-.metricValue {
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1;
+@keyframes stepFill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+// ---------- Frase del paso ----------
+// Mismo aire arriba (hasta los pasos) y abajo (hasta la captura).
+.caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  font-weight: 400;
+  animation: captionIn 0.45s ease both;
 
   @media (max-width: 768px) {
-    font-size: 1rem;
+    margin: 0.55rem 0;
+    font-size: 0.74rem;
   }
 }
 
-.metricLabel {
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  line-height: 1.15;
-  color: rgba(255, 255, 255, 0.85);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+.captionDot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.45em;
+  border-radius: 50%;
+}
+
+.captionProblem {
+  color: #6b6b6b;
+
+  .captionDot {
+    background: #d0663f;
+  }
+
+  :global(html.dark) & {
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.captionBuilt {
+  color: #2e294e;
+
+  .captionDot {
+    background: #3a9e64;
+  }
+
+  :global(html.dark) & {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+@keyframes captionIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+// ---------- Captura ----------
+// Tarjeta con sombra suave dentro de la ventana: integrada, no pegada al borde.
+.shot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 0.95rem 0.95rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f6f5f9;
+  border: 1px solid rgba(46, 41, 78, 0.08);
+  box-shadow:
+    0 10px 24px rgba(46, 41, 78, 0.1),
+    0 1px 3px rgba(46, 41, 78, 0.06);
+
+  @media (max-width: 768px) {
+    margin: 0 0.75rem 0.75rem;
+    border-radius: 8px;
+  }
+
+  :global(html.dark) & {
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.shotImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  transition: opacity 0.6s ease, filter 0.7s ease, transform 0.7s ease;
+}
+
+.shotImgOn {
+  opacity: 1;
+}
+
+// Paso 1: la captura queda de fondo, en gris, detrás del problema.
+.shotImgDim {
+  opacity: 0.4;
+  filter: grayscale(1) blur(2.5px);
+  transform: scale(1.03);
+}
+
+// ---------- Escena del problema ----------
+.sceneCard {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 9%;
+  bottom: 9%;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e4e2ea;
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(46, 41, 78, 0.18);
+  color: #1c1a2e;
+  animation: captionIn 0.45s ease both;
 }
 
-.metricLabelSub {
-  color: var(--primary-color);
-  font-weight: 700;
+.sceneHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.6rem;
+  background: #fafafc;
+  border-bottom: 1px solid #ecebf1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  color: #6b6b6b;
+}
+
+.scene {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.55rem;
+}
+
+.sceneItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #ecebf1;
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.66rem;
+}
+
+.sceneUnread {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e0794f;
+}
+
+.sceneFileIcon {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  color: #8a8896;
+}
+
+.sceneText {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sceneMono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 400;
+  font-size: 0.62rem;
+}
+
+.sceneTime {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  color: #8a8896;
+}
+
+.sceneWarn {
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: #c2563a;
+}
+
+.sceneBubble {
+  align-self: flex-start;
+  max-width: 80%;
+  background: #ffffff;
+  border: 1px solid #ecebf1;
+  border-radius: 10px 10px 10px 2px;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.64rem;
+}
+
+.sceneBubbleOut {
+  align-self: flex-end;
+  background: #e9f6e3;
+  border-color: transparent;
+  border-radius: 10px 10px 2px 10px;
+}
+
+.sceneSheetRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  padding: 0.22rem 0.35rem;
+  border-bottom: 1px solid #ecebf1;
+}
+
+.sceneSheetHead {
+  background: #f1f0f4;
+  color: #6b6b6b;
 }
 

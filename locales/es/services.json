@@ -1,7 +1,7 @@
 {
   "services": {
-    "title": "Servicios",
-    "subtitle": "Servicios de desarrollo personalizados | para potenciar tu presencia en línea.",
+    "title": "Software diseñado para tu negocio.",
+    "subtitle": "Desde plataformas a medida hasta sistemas con inteligencia artificial, | desarrollamos soluciones que ayudan a las empresas a operar, crecer y escalar.",
     "cta": "Consultar",
     "featuredLabel": "Destacado",
     "seeCaseStudies": "Ver casos de estudio",
@@ -16,25 +16,25 @@
     "webDevelopment": {
       "title": "Desarrollo de Software",
       "titleAccent": "",
-      "description": "Plataformas que crecen con tu negocio. Código robusto, escalable y mantenible que se adapta a tus necesidades.",
+      "description": "Plataformas internas, portales de clientes y productos SaaS diseñados según tu operación y tus requerimientos.",
       "slug": "Build"
     },
     "webApplications": {
       "title": "Aplicaciones Web",
       "titleAccent": "",
-      "description": "Apps modernas que tus usuarios aman. Rápidas, intuitivas y optimizadas para convertir visitantes en clientes.",
+      "description": "Sitios de alto rendimiento y experiencias interactivas pensados para comunicar tu valor y captar a tu audiencia.",
       "slug": "Apps"
     },
     "ecommerceSolutions": {
-      "title": "E-commerce Completo",
+      "title": "E-commerce y Pagos",
       "titleAccent": "",
-      "description": "Tiendas online que venden. Desde el setup hasta la optimización de conversión, todo para que tu negocio crezca online.",
+      "description": "Tiendas online, checkouts a medida y sistemas de suscripción integrados con Stripe y Mercado Pago.",
       "slug": "Commerce"
     },
     "aiIntegration": {
       "title": "Estrategia",
       "titleAccent": "e Integración de IA",
-      "description": "Convertí la IA en un motor de crecimiento. Definimos la estrategia e integramos soluciones que aumentan las ventas, mejoran el margen y habilitan operaciones escalables.",
+      "description": "Asistentes inteligentes, agentes y flujos automatizados integrados a tus sistemas y procesos de negocio.",
       "tags": [
         "LLM OPS",
         "RAG",
@@ -43,9 +43,9 @@
       "slug": "IA"
     },
     "businessAutomation": {
-      "title": "Automatización de Negocio",
+      "title": "Automatización de Procesos",
       "titleAccent": "",
-      "description": "Procesos que trabajan por vos. Tareas repetitivas y flujos completos automatizados para que tu equipo se enfoque en lo que genera valor.",
+      "description": "Sistemas conectados que eliminan tareas repetitivas, reducen el trabajo manual y mantienen tus procesos funcionando sin fricción.",
       "tags": [],
       "slug": "Workflows"
     },
