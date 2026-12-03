@@ -19,6 +19,103 @@
   .browser {
     border-color: rgba(46, 41, 78, 0.42);
   }
+
+  // Celu: la ventana va dentro de la pantalla 3D (ancho fijo, ver .cssScreen
+  // del SystemHero), así que no aplican los ajustes de mobile del 2D. La letra
+  // sube para que el problema y lo construido se lean al tamaño del teléfono.
+  @media (max-width: 768px) {
+    max-width: none;
+    margin: 0;
+
+    .caseBody {
+      padding-top: 0.6rem;
+
+      .topRow,
+      .steps,
+      .caption {
+        padding-inline: 0.7rem;
+      }
+    }
+
+    .browserChrome {
+      padding: 0.45rem 0.6rem;
+    }
+
+    .urlBar {
+      padding: 0.25rem 0.6rem;
+      font-size: 0.7rem;
+    }
+
+    .caseName {
+      font-size: 0.95rem;
+    }
+
+    .caseTag {
+      font-size: 0.72rem;
+    }
+
+    .steps {
+      margin-top: 0.55rem;
+      gap: 0.6rem;
+    }
+
+    .stepLabel {
+      font-size: 0.72rem;
+    }
+
+    .caption {
+      margin: 0.5rem 0;
+      font-size: 0.85rem;
+      line-height: 1.35;
+    }
+
+    .shot {
+      margin: auto 0.7rem 0.7rem;
+      border-radius: 8px;
+    }
+
+    // La escena del problema ocupa casi toda la captura y muestra tres filas
+    // más grandes en vez de cuatro chicas.
+    .sceneCard {
+      left: 5%;
+      right: 5%;
+      top: 7%;
+      bottom: 7%;
+    }
+
+    .sceneHeader {
+      font-size: 0.7rem;
+      padding: 0.3rem 0.55rem;
+    }
+
+    .scene {
+      justify-content: flex-start;
+      gap: 0.25rem;
+      padding: 0.4rem;
+
+      > :nth-child(n + 4) {
+        display: none;
+      }
+
+    }
+
+    .sceneItem,
+    .sceneBubble {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .sceneMono,
+    .sceneTime,
+    .sceneWarn,
+    .sceneSheetRow {
+      font-size: 0.7rem;
+    }
+
+    .sceneSheetRow {
+      padding: 0.3rem 0.4rem;
+    }
+  }
 }
 
 .wrapper {

@@ -237,6 +237,8 @@ export function createSystemEngine(
   canvas: HTMLCanvasElement,
   opts: {
     lite: boolean;
+    /** Celu (≤768px): encuadre más cerca y mirada del panda acotada. */
+    phone?: boolean;
     still: boolean;
     paws: boolean;
     /**
@@ -286,9 +288,9 @@ export function createSystemEngine(
   const rightS = new THREE.Vector3().crossVectors(upS, toCam);
   const qPanda = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(rightS, upS, toCam));
   const pandaScale = opts.lite ? PANDA_SCALE.lite : PANDA_SCALE.desktop;
-  const faceShift = !opts.lite ? FACE_SHIFT.desktop : opts.screenEl ? FACE_SHIFT.lite : FACE_SHIFT.phone;
-  // En el celu (sin pantalla HTML) se acerca más: sobraba aire a los costados.
-  const faceDist = !opts.lite ? FACE_DIST.desktop : opts.screenEl ? FACE_DIST.lite : FACE_DIST.phone;
+  const faceShift = !opts.lite ? FACE_SHIFT.desktop : opts.phone ? FACE_SHIFT.phone : FACE_SHIFT.lite;
+  // En el celu se acerca más: sobraba aire a los costados.
+  const faceDist = !opts.lite ? FACE_DIST.desktop : opts.phone ? FACE_DIST.phone : FACE_DIST.lite;
   const PANDA_H = PANDA_HEIGHT * pandaScale;
   let rig: PandaRig | null = null;
   let dark = false;
@@ -399,7 +401,7 @@ export function createSystemEngine(
         scale: pandaScale,
         still: opts.still,
         gltf: assets.panda,
-        ...(html ? {} : { maxDown: MOBILE_MAX_DOWN }),
+        ...(opts.phone ? { maxDown: MOBILE_MAX_DOWN } : {}),
       }),
     ]);
     screenTex.colorSpace = THREE.SRGBColorSpace;

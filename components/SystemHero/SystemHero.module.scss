@@ -92,6 +92,11 @@
   left: 0;
   top: 0;
   width: 500px;
+  // Celu: más angosta, así queda casi a escala 1 en la pantalla 3D y el texto
+  // se lee al tamaño real (a 500px se achicaba a la mitad).
+  @media (max-width: 768px) {
+    width: 330px;
+  }
   transform-origin: 0 0;
   visibility: hidden;
   // Recibe el mouse (la capa no): los hovers del dashboard andan como en el 2D.
