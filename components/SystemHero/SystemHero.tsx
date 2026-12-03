@@ -96,10 +96,10 @@ export default function SystemHero() {
   const [noHtml, setNoHtml] = useState(false);
   useEffect(() => {
     const layer = cssLayerRef.current;
-    // En el celu el HeroDashboard cambia de diseño (sus media queries miran la
-    // ventana, no el contenedor) y calzado en 3D queda estirado: ahí va la
-    // captura como textura.
-    if (!layer || window.matchMedia('(max-width: 768px)').matches) {
+    // También en el celu va el HTML vivo (antes era una captura fija y no
+    // rotaban los casos): en modo bare el HeroDashboard ignora sus media
+    // queries de mobile y usa letra más grande (ver .bare en su SCSS).
+    if (!layer) {
       setScreenEl(null);
       setNoHtml(true);
       return;
@@ -233,6 +233,7 @@ export default function SystemHero() {
       const paws = new URLSearchParams(window.location.search).get('patitas') !== '0';
       const e = createSystemEngine(canvas, {
         lite,
+        phone: mobile,
         still: false,
         paws,
         screenEl: screenEl ?? undefined,
