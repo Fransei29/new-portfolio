@@ -841,7 +841,7 @@
 
     // Más angostas: la siguiente asoma bien e invita a deslizar.
     > .card {
-      flex: 0 0 64%;
+      flex: 0 0 68%;
       scroll-snap-align: start;
       align-content: start;
     }
@@ -894,5 +894,39 @@
 @media (max-width: 768px) {
   .services {
     padding-bottom: 1.25rem;
+  }
+}
+
+// "e Integración de IA" con el mismo estilo que "Estrategia" (celu y desktop).
+.titleAccent {
+  font-style: normal;
+  font-weight: inherit;
+  color: inherit;
+}
+
+// Desktop (2026-12-04): título y texto de las tarjetas más grandes.
+@media (min-width: 1025px) {
+  .cardTitle,
+  .featuredTitle {
+    font-size: 1.2rem;
+  }
+
+  .cardDescription,
+  .featuredDescription {
+    font-size: 1rem;
+  }
+}
+
+// Celu (2026-12-04): el texto de las tarjetas se leía lavado (#6b6b6b, 14px).
+// Más oscuro, del violeta de la marca, y un punto más grande.
+@media (max-width: 768px) {
+  .grid > .card .cardDescription,
+  .grid > .card .featuredDescription {
+    color: #4a4660;
+    font-size: 0.95rem;
+
+    :global(html.dark) & {
+      color: rgba(240, 238, 250, 0.85);
+    }
   }
 }

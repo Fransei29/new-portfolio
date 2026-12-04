@@ -25,6 +25,33 @@ type Project = ProjectCardData & {
   featured?: boolean;
 };
 
+// 2026-12-04: la home muestra solo estos, en este orden (por impacto en el
+// negocio del cliente) y con el resultado en vez del rubro. Yellow no tiene
+// case study, así que en desktop su lugar lo ocupa Ateevo. El resto sigue en
+// /projects con su subtítulo de siempre.
+const HOME_PICKS: { slug: string; es: string; en: string }[] = [
+  {
+    slug: 'arventa',
+    es: 'Cada cliente atrasado recibe su llamada y seguimiento, sin intervención de tu equipo.',
+    en: 'Every overdue customer gets a call and a follow-up, with no work from your team.',
+  },
+  {
+    slug: 'acer0',
+    es: 'Tus clientes configuran su mueble a medida y lo compran online.',
+    en: 'Your customers configure their custom furniture and buy it online.',
+  },
+  {
+    slug: 'comply-dq',
+    es: 'Toda la documentación de tus choferes, organizada y al día en un solo lugar.',
+    en: "All your drivers' paperwork, organized and up to date in one place.",
+  },
+  {
+    slug: 'ateevo-wholesale',
+    es: 'Catálogos, pedidos de retailers y contratos en una sola plataforma.',
+    en: 'Catalogs, retailer orders and contracts in a single platform.',
+  },
+];
+
 const ROTATION_INTERVAL_MS = 7000;
 const SLIDE_DURATION_MS = 900;
 const PEEK_PERCENT_DESKTOP = 7;
@@ -42,7 +69,13 @@ const RecentProjects = () => {
         // Con el idioma: la vitrina mobile muestra el subtítulo traducido.
         const res = await fetch(`/api/projects?lang=${language}`);
         const data: Project[] = await res.json();
-        setFeatured(data.filter((p) => p.featured));
+        const lang = language === 'es' ? 'es' : 'en';
+        setFeatured(
+          HOME_PICKS.flatMap((pick) => {
+            const p = data.find((d) => d.slug === pick.slug);
+            return p ? [{ ...p, subtitle: pick[lang] }] : [];
+          }),
+        );
       } catch (error) {
         console.error('Error fetching projects:', error);
       }

@@ -482,12 +482,13 @@ export function createSystemEngine(
     columnMat.opacity = open * 0.9;
 
     // Parado de frente ↔ acostado, más una inclinación mínima con el mouse.
-    pointer.sx += (pointer.x - pointer.sx) * 0.08;
-    pointer.sy += (pointer.y - pointer.sy) * 0.08;
-    eTilt.set(pointer.sy * 0.06, pointer.sx * 0.1, 0);
+    // 2026-12-04: inclinación y vaivén bajados a ~1/3 (se movía demasiado).
+    pointer.sx += (pointer.x - pointer.sx) * 0.05;
+    pointer.sy += (pointer.y - pointer.sy) * 0.05;
+    eTilt.set(pointer.sy * 0.02, pointer.sx * 0.035, 0);
     qTilt.setFromEuler(eTilt);
     pivot.quaternion.slerpQuaternions(qFlat, qFace, face).premultiply(qTilt);
-    pivot.position.y = TARGET_Y.assembled + (opts.still ? 0 : Math.sin(time * 1.1) * 0.03);
+    pivot.position.y = TARGET_Y.assembled + (opts.still ? 0 : Math.sin(time * 0.8) * 0.01);
     (shadow.material as THREE.MeshBasicMaterial).opacity = (1 - face) * 0.9;
     faceShadowMat.opacity = face * face;
 

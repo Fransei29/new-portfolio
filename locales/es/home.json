@@ -14,7 +14,7 @@
     "description": "Ayudamos a empresas a convertir necesidades complejas en software a medida, | desde sistemas internos y automatización hasta productos digitales completos.",
     "cta": {
       "projects": "Explorá nuestro trabajo",
-      "contact": "Empezá tu proyecto",
+      "contact": "Agendá una llamada",
       "bootcamp": "Ve a nuestra academia",
       "youtube": "YouTube"
     },
@@ -125,7 +125,7 @@
     "askButton": "Hablemos"
   },
   "behindStudio": {
-    "title": "Quiénes construyen tu producto",
+    "title": "Quiénes construyen | tu producto",
     "quote": "Cada proyecto tiene nuestra atención directa, desde las primeras decisiones hasta la puesta en producción.",
     "name": "Franco Seiler",
     "role": "Fundador · Córdoba, Argentina",

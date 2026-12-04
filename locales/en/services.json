@@ -1,7 +1,7 @@
 {
   "services": {
-    "title": "Software built around your business.",
-    "subtitle": "From custom platforms to AI-powered systems, | we design and build software that helps businesses operate, grow and scale.",
+    "title": "Software built around | your business.",
+    "subtitle": "From websites to business systems, we design and build custom digital solutions.",
     "cta": "Learn More",
     "featuredLabel": "Featured",
     "seeCaseStudies": "See case studies",
@@ -16,25 +16,25 @@
     "webDevelopment": {
       "title": "Software Development",
       "titleAccent": "",
-      "description": "Internal platforms, client portals and SaaS products designed around your operations and requirements.",
+      "description": "Manage customers, teams and operations from a system built around how your business works.",
       "slug": "Build"
     },
     "webApplications": {
       "title": "Web Applications",
       "titleAccent": "",
-      "description": "High-performance websites and interactive experiences built to communicate your value and engage your audience.",
+      "description": "Take your business online with custom applications, platforms and digital experiences.",
       "slug": "Apps"
     },
     "ecommerceSolutions": {
       "title": "E-commerce & Payments",
       "titleAccent": "",
-      "description": "E-commerce platforms, custom checkouts and subscription systems integrated with Stripe and Mercado Pago.",
+      "description": "Sell online, get paid in local currency or dollars and take orders at any hour.",
       "slug": "Commerce"
     },
     "aiIntegration": {
       "title": "AI Strategy",
       "titleAccent": "& Integration",
-      "description": "Intelligent assistants, agents and automated workflows integrated into your existing systems and business processes.",
+      "description": "Handle inquiries, answer your customers and offer smart assistance around the clock.",
       "tags": [
         "LLM OPS",
         "RAG",
@@ -45,7 +45,7 @@
     "businessAutomation": {
       "title": "Business Automation",
       "titleAccent": "",
-      "description": "Connected systems that eliminate repetitive tasks, reduce manual work and keep your business processes running smoothly.",
+      "description": "Connect your systems and remove manual tasks so your operation runs without constant hands-on work.",
       "slug": "Workflows"
     },
     "scalableArchitecture": {

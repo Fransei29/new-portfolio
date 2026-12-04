@@ -352,22 +352,78 @@
   }
 }
 
-// Academia destacada entre los links (solo celu).
+// Academia y YouTube destacados entre los links (celu y desktop).
 .academyLink {
-  display: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  padding: 0.35rem 0.75rem !important;
+  border-radius: 999px;
+  background: rgba(142, 122, 230, 0.16);
+  border: 1px solid rgba(174, 156, 245, 0.3);
+  color: var(--lila-suave) !important;
+  font-weight: 600;
+
+  &::after {
+    display: none;
+  }
+
+  &:hover {
+    background: rgba(142, 122, 230, 0.26);
+  }
 }
 
+// Ícono de cada línea de Contacto (mail y redes).
+.contactLink {
+  gap: 0.6rem;
+}
+
+.contactIcon {
+  flex: none;
+  font-size: 1.1rem;
+  color: var(--lila-suave);
+}
+
+// Celu: el wordmark más fundido y metido detrás del copyright, así el footer
+// no queda tan alto abajo de todo.
 @media (max-width: 768px) {
-  .academyLink {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 0.4rem;
-    align-self: flex-start;
-    padding: 0.35rem 0.75rem;
-    border-radius: 999px;
-    background: rgba(142, 122, 230, 0.16);
-    border: 1px solid rgba(174, 156, 245, 0.3);
-    color: var(--lila-suave) !important;
-    font-weight: 600;
+  .footer {
+    padding-bottom: 2.5rem;
+  }
+
+  .footerWordmark {
+    opacity: 0.015;
+    bottom: -0.5rem;
+  }
+}
+
+// Los íconos de Contacto del mismo color que su texto (celu y desktop).
+.contactIcon {
+  color: inherit !important;
+}
+
+// Celu: un poco menos de aire entre la frase de la marca y "Navegación".
+@media (max-width: 768px) {
+  .brandTagline {
+    margin-bottom: 0;
+  }
+
+  .brandSection {
+    margin-bottom: -0.5rem;
+  }
+}
+
+// Desktop (2026-12-04): el wordmark más arriba (detrás del copyright) y más
+// tenue; el footer ya no reserva la franja alta de abajo.
+@media (min-width: 769px) {
+  .footer {
+    padding-bottom: 6.5rem;
+  }
+
+  .footerWordmark {
+    width: 70%;
+    opacity: 0.018;
+    bottom: -3.5rem;
   }
 }

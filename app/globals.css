@@ -198,8 +198,8 @@
   --h2-letter-spacing: 0.01em;
   
   /* H3 - Título de sección */
-  --h3-font-size: 2rem;
-  --h3-font-size-mobile: 1.28rem;
+  --h3-font-size: 2.2rem;
+  --h3-font-size-mobile: 1.56rem;
   --h3-font-weight: 450;
   --h3-color: var(--text-color);
   --h3-spacing: 0.5rem;
@@ -212,8 +212,8 @@
      del contenido. Antes cada sección repetía 1.25rem a mano. */
   --subtitle-spacing-top: 0.5rem;
   --subtitle-spacing-top-mobile: 0.35rem;
-  --subtitle-font-size: 1.125rem;
-  --subtitle-font-size-mobile: 0.875rem;
+  --subtitle-font-size: 1.2rem;
+  --subtitle-font-size-mobile: 0.98rem;
   --subtitle-font-weight: 400;
   --subtitle-color: #4a4a4a;
   --subtitle-line-height: 1.6;
@@ -1796,5 +1796,64 @@ html.hydrated .hero-section .home-textB   { animation-delay: 0.35s; }
   /* Misma distancia (16px) entre la última pieza de la FAQ y el CTA. */
   .cta-host .ctaWrap {
     margin-top: 1rem;
+  }
+}
+
+/* Celu (2026-12-04): mismo aire en todas las secciones de la home.
+   Título → subtítulo 8px y subtítulo → contenido 18px. Sin subtítulo
+   (Quiénes), título → contenido 18px. Los márgenes se ponen en cero y el aire
+   lo da solo el subtítulo, para que no se sumen reglas de cada módulo. */
+@media (max-width: 768px) {
+  :root {
+    --m-title-sub: 8px;
+    --m-sub-content: 18px;
+  }
+
+  [class*='ServicesComponent_container'] > .highlight,
+  [class*='ProjectsSection_projectsSection'] > .highlight,
+  [class*='HowWeWork_container'] .highlight,
+  [class*='TestimonialsComponent_titleWrapper'] > .highlight,
+  [class*='FaqSection_title'] {
+    margin-bottom: 0 !important;
+  }
+
+  [class*='ServicesComponent_subtitle'],
+  [class*='ProjectsSection_subtitle'],
+  [class*='HowWeWork_subtitle'],
+  [class*='TestimonialsComponent_subtitle'],
+  [class*='FaqSection_subtitle'] {
+    margin-top: var(--m-title-sub) !important;
+    margin-bottom: var(--m-sub-content) !important;
+  }
+
+  [class*='BehindStudio_inner'] > .highlight {
+    margin-bottom: 0 !important;
+  }
+
+  [class*='BehindStudio_inner'] > [class*='BehindStudio_mobile'] {
+    margin-top: var(--m-sub-content) !important;
+  }
+}
+
+/* Correcciones: el contenido de estas secciones ya trae su propio aire arriba
+   (grilla de Servicios 12px, carrusel de Casos 20px). */
+@media (max-width: 768px) {
+  [class*='ServicesComponent_subtitle'] {
+    margin-bottom: calc(var(--m-sub-content) - 12px) !important;
+  }
+
+  [class*='ProjectsSection_subtitle'] {
+    margin-bottom: calc(var(--m-sub-content) - 20px) !important;
+  }
+}
+
+/* <br> que solo corta en el celu (títulos con `|` en el locale). */
+.br-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .br-mobile {
+    display: inline;
   }
 }

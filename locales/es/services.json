@@ -1,7 +1,7 @@
 {
   "services": {
-    "title": "Software diseñado para tu negocio.",
-    "subtitle": "Desde plataformas a medida hasta sistemas con IA, | desarrollamos soluciones que ayudan a las empresas a operar, crecer y escalar.",
+    "title": "Software diseñado para | tu negocio.",
+    "subtitle": "Desde sitios web hasta sistemas empresariales, diseñamos y desarrollamos soluciones digitales a medida.",
     "cta": "Consultar",
     "featuredLabel": "Destacado",
     "seeCaseStudies": "Ver casos de estudio",
@@ -16,25 +16,25 @@
     "webDevelopment": {
       "title": "Desarrollo de Software",
       "titleAccent": "",
-      "description": "Plataformas internas, portales de clientes y productos SaaS diseñados según tu operación y tus requerimientos.",
+      "description": "Gestioná clientes, equipos y operaciones desde un sistema diseñado a la medida de tu negocio.",
       "slug": "Build"
     },
     "webApplications": {
       "title": "Aplicaciones Web",
       "titleAccent": "",
-      "description": "Sitios de alto rendimiento y experiencias interactivas pensados para comunicar tu valor y captar a tu audiencia.",
+      "description": "Llevá tu negocio online con aplicaciones, plataformas y experiencias digitales hechas a medida.",
       "slug": "Apps"
     },
     "ecommerceSolutions": {
       "title": "E-commerce y Pagos",
       "titleAccent": "",
-      "description": "Tiendas online, checkouts a medida y sistemas de suscripción integrados con Stripe y Mercado Pago.",
+      "description": "Vendé online, recibí pagos en pesos o dólares y aceptá pedidos a cualquier hora.",
       "slug": "Commerce"
     },
     "aiIntegration": {
       "title": "Estrategia",
       "titleAccent": "e Integración de IA",
-      "description": "Asistentes inteligentes, agentes y flujos automatizados integrados a tus sistemas y procesos de negocio.",
+      "description": "Atendé consultas, respondé a tus clientes y ofrecé asistencia inteligente las 24 horas.",
       "tags": [
         "LLM OPS",
         "RAG",
@@ -45,7 +45,7 @@
     "businessAutomation": {
       "title": "Automatización de Procesos",
       "titleAccent": "",
-      "description": "Sistemas conectados que eliminan tareas repetitivas, reducen el trabajo manual y mantienen tus procesos funcionando sin fricción.",
+      "description": "Conectá tus sistemas y eliminá tareas manuales para que tu operación funcione sin depender de intervenciones constantes.",
       "tags": [],
       "slug": "Workflows"
     },
