@@ -17,6 +17,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import HomeText from '../HomeText/HomeText';
 import HeroDashboard from '../HeroDashboard/HeroDashboard';
+import HeroPhone from '../MobileHome/HeroPhone';
 import { useLanguage } from '../../contexts/LanguageContext';
 import styles from './SystemHero.module.scss';
 import type { HeadPos, LabelPos, SystemEngine } from './systemEngine';
@@ -124,6 +125,8 @@ export default function SystemHero() {
       return;
     }
     const mobile = window.matchMedia('(max-width: 768px)').matches;
+    // En el celu no va el 3D (2026-12-03): lo reemplaza el HeroPhone.
+    if (mobile) return;
     const lite = mobile || window.matchMedia('(pointer: coarse)').matches;
 
     let engine: SystemEngine | null = null;
@@ -360,6 +363,9 @@ export default function SystemHero() {
             <HomeText />
           </div>
           <div className="home-textB">
+            <div className={styles.mobileHero}>
+              <HeroPhone />
+            </div>
             {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- el botón de abajo es la versión accesible */}
             <div ref={stageRef} className={`${styles.stage} ${live ? styles.live : ''}`} onClick={onStageClick}>
               {/* Póster: el dashboard plano donde cae el primer cuadro 3D. El panda no:

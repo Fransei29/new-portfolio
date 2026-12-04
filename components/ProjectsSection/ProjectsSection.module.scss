@@ -95,3 +95,11 @@
     padding-top: 0.5rem;
   }
 }
+
+.mobileBreak {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: inline;
+  }
+}

@@ -6,6 +6,7 @@ import { Star, Sparkles } from "lucide-react";
 import Image from 'next/image';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useRef, useEffect, useState } from 'react';
+import { useDrift } from '../../hooks/useDrift';
 import { motion, useMotionValue, animate } from 'framer-motion';
 
 
@@ -23,9 +24,7 @@ export default function Testimonials() {
   const { t } = useLanguage();
   const carouselRef = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
-  const x2 = useMotionValue(0); // Segunda fila para mobile
   const animationRef = useRef<any>(null);
-  const animationRef2 = useRef<any>(null); // Animación para segunda fila
 
   const testimonials: Testimonial[] = [
     // Clientes que nos contrataron un proyecto: van primero y llevan el badge.
@@ -95,12 +94,9 @@ export default function Testimonials() {
   const duplicatedTestimonials = [...testimonials, ...testimonials, ...testimonials, ...testimonials];
 
   // Detectar si es mobile - inicializar correctamente desde el inicio
-  const [isMobile, setIsMobile] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return window.innerWidth <= 768;
-    }
-    return false;
-  });
+  // Arranca en false igual que en el servidor (leer window acá rompía la
+  // hidratación); el efecto de abajo lo corrige apenas monta.
+  const [isMobile, setIsMobile] = useState(false);
   
   useEffect(() => {
     const checkMobile = () => {
@@ -121,9 +117,6 @@ export default function Testimonials() {
     // Detener cualquier animación previa
     if (animationRef.current) {
       animationRef.current.stop();
-    }
-    if (animationRef2.current) {
-      animationRef2.current.stop();
     }
     
     // Obtener la posición actual y asegurar que estamos dentro de los límites
@@ -160,59 +153,24 @@ export default function Testimonials() {
     animateLoop();
   };
 
-  const startAutoScroll2 = () => {
-    // Detener cualquier animación previa
-    if (animationRef2.current) {
-      animationRef2.current.stop();
-    }
-    
-    // Iniciar desde una posición que ya muestre contenido visible
-    // Usamos un offset negativo para que el contenido esté visible desde el inicio
-    // pero se mueva hacia la derecha (valores positivos)
-    const initialOffset = -totalWidth;
-    x2.set(initialOffset);
-    
-    // Animación para la segunda fila (dirección opuesta - hacia la derecha)
-    const animateLoop2 = () => {
-      const targetX2 = 0; // Mover desde negativo hacia 0 (hacia la derecha)
-      const animationDuration2 = 65;
-      
-      animationRef2.current = animate(x2, targetX2, {
-        duration: animationDuration2,
-        ease: "linear",
-        onComplete: () => {
-          // Cuando llegamos a 0, resetear a -totalWidth instantáneamente
-          // Como tenemos contenido duplicado 4 veces, el reset es imperceptible
-          // porque el contenido se repite exactamente
-          x2.set(-totalWidth);
-          // Llamar recursivamente para continuar el loop
-          animateLoop2();
-        }
-      });
-    };
-    
-    // Iniciar el loop inmediatamente
-    animateLoop2();
-  };
+  // Celu: la fila se desliza sola y se puede mover a mano (ver useDrift).
+  const swipeViewportRef = useRef<HTMLDivElement>(null);
+  const swipeRef = useRef<HTMLUListElement>(null);
+  useDrift(swipeViewportRef, swipeRef, { enabled: isMobile });
 
   // Iniciar la animación automática al montar
   useEffect(() => {
     // Esperar un momento para asegurar que todo esté montado
+    // En el celu no hay cinta automática: se desliza con el dedo (ver .swipe).
+    if (isMobile) return;
     const timer = setTimeout(() => {
       startAutoScroll();
-      if (isMobile) {
-        // Iniciar la segunda fila inmediatamente en mobile
-        startAutoScroll2();
-      }
     }, 100);
     
     return () => {
       clearTimeout(timer);
       if (animationRef.current) {
         animationRef.current.stop();
-      }
-      if (animationRef2.current) {
-        animationRef2.current.stop();
       }
     };
   }, [totalWidth, isMobile]);
@@ -305,18 +263,19 @@ export default function Testimonials() {
                 renderCard(testimonial, `row1-${index}`)
               )}
             </motion.div>
-            {/* Segunda fila solo en mobile */}
-            {isMobile && (
-              <motion.div
-                className={styles.carouselInner}
-                style={{ x: x2 }}
-              >
-                {duplicatedTestimonials.map((testimonial, index) =>
-                  renderCard(testimonial, `row2-${index}`)
-                )}
-              </motion.div>
-            )}
           </div>
+        </div>
+        {/* Celu (2026-12-03): una sola fila que se desliza con el dedo, cada
+            testimonio una vez. Antes eran dos cintas con los mismos 7 y se
+            leían repetidos. */}
+        <div ref={swipeViewportRef} className={`${styles.swipeViewport} piece-u piece-delay-2`}>
+        <ul ref={swipeRef} className={styles.swipe}>
+          {[...testimonials, ...testimonials].map((testimonial, i) => (
+            <li key={`${testimonial.name}-${i}`} aria-hidden={i >= testimonials.length}>
+              {renderCard(testimonial, `${testimonial.name}-${i}`)}
+            </li>
+          ))}
+        </ul>
         </div>
       </section>
     </div>

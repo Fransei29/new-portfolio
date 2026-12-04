@@ -704,3 +704,21 @@ p.greeting {
 
 
 
+
+/* Mobile 2026-12-03: el subtítulo más grande y con más peso, para que se lea. */
+@media (max-width: 768px) {
+  .subTitle {
+    font-size: 1.04rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #5f5c72 !important;
+    /* Un poco más ancho que la columna: un renglón menos. */
+    width: calc(100% + 1.2rem) !important;
+    max-width: none !important;
+    margin-inline: -0.6rem !important;
+
+    :global(html.dark) & {
+      color: rgba(255, 255, 255, 0.88) !important;
+    }
+  }
+}

@@ -8,7 +8,8 @@ $dur: 0.75s;
 .showcase {
   display: none;
 
-  @media (max-width: 1024px) {
+  /* Desde 2026-12-03 en el celu va PhoneCarousel; esta lista queda en tablet. */
+  @media (min-width: 769px) and (max-width: 1024px) {
     display: flex;
     flex-direction: column;
     gap: 0.6rem;

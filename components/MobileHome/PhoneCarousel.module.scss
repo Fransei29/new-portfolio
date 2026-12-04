@@ -1,0 +1,188 @@
+.carousel {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0 0.25rem;
+  }
+}
+
+.viewport {
+  overflow: hidden;
+  padding: 0.25rem 0 0.75rem 1.25rem;
+  // El scroll vertical de la página sigue siendo del navegador; el
+  // horizontal lo maneja useDrift.
+  touch-action: pan-y;
+  user-select: none;
+}
+
+// Sin gap: cada tarjeta lleva su margen a la derecha, así la mitad de la
+// fila mide exactamente una vuelta y el loop no salta.
+.track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+/* La tarjeta ocupa 82% del ancho: la siguiente asoma e invita a deslizar. */
+.card {
+  flex: none;
+  width: calc((100vw - 1.25rem) * 0.82);
+  margin-right: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--card-bg, #fff);
+  border: 1px solid rgba(46, 41, 78, 0.08);
+  box-shadow: 0 2px 8px -4px rgba(46, 41, 78, 0.12);
+}
+
+/* Fondo con el color de cada proyecto, en versión suave: un degradé apenas
+   marcado y un halo detrás del teléfono. */
+.media {
+  --c1: #f3f1f8;
+  --c2: #e6e1f3;
+  --halo: rgba(142, 122, 230, 0.35);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 1.6rem 0 0;
+  height: 17.5rem;
+  overflow: hidden;
+  background: linear-gradient(165deg, var(--c1) 0%, var(--c2) 100%);
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    width: 15rem;
+    height: 15rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--halo) 0%, transparent 65%);
+    z-index: -1;
+  }
+
+  :global(html.dark) & {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  }
+}
+
+.yellow .media {
+  --c1: #fdf8e6;
+  --c2: #f8ebbd;
+  --halo: rgba(250, 204, 21, 0.45);
+}
+
+.acer0 .media {
+  --c1: #f5f4f2;
+  --c2: #e6e2dc;
+  --halo: rgba(120, 110, 100, 0.22);
+}
+
+.tecnomar .media {
+  --c1: #eef2f9;
+  --c2: #d6dff0;
+  --halo: rgba(37, 78, 160, 0.3);
+}
+
+.bellum .media {
+  --c1: #edf5f0;
+  --c2: #d3e8dc;
+  --halo: rgba(31, 138, 95, 0.3);
+}
+
+/* El teléfono se corta abajo: se ve la parte de arriba de la web, que es lo que vende. */
+.phone {
+  width: 58%;
+  flex: none;
+  align-self: flex-start;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.1rem 1.05rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading), 'Bricolage Grotesque', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  color: var(--lila-profundo, #2e294e);
+
+  :global(html.dark) & {
+    color: #fff;
+  }
+}
+
+.subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: var(--text-color-light);
+}
+
+.go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--lila-profundo, #2e294e);
+  font-size: 0.85rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 1.4rem 0;
+}
+
+.counter {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--text-color-light);
+  font-variant-numeric: tabular-nums;
+
+  b {
+    color: var(--lila-profundo, #2e294e);
+
+    :global(html.dark) & {
+      color: #fff;
+    }
+  }
+}
+
+.dots {
+  display: flex;
+  gap: 0.35rem;
+
+  button {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(109, 93, 211, 0.25);
+    transition: width 0.35s ease, background 0.35s ease;
+  }
+
+  .dotOn {
+    width: 20px;
+    background: var(--lila-corporativo, #6d5dd3);
+  }
+}

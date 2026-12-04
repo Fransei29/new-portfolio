@@ -1445,9 +1445,10 @@ html.hydrated .hero-section .hero-piece-3 { animation-delay: 0.25s; }
 html.hydrated .hero-section .home-textB   { animation-delay: 0.35s; }
 
 @media (max-width: 768px) {
-  .hero-section .hero-piece-1 { --hp-x: -16px; --hp-y: 10px; }
-  .hero-section .hero-piece-2 { --hp-x: 16px; --hp-y: 10px; }
-  .hero-section .hero-piece-3 { --hp-x: -14px; --hp-y: 12px; }
+  /* 2026-12-03: en el celu el hero entra subiendo, sin ir de costado. */
+  .hero-section .hero-piece-1 { --hp-x: 0px; --hp-y: 14px; }
+  .hero-section .hero-piece-2 { --hp-x: 0px; --hp-y: 14px; }
+  .hero-section .hero-piece-3 { --hp-x: 0px; --hp-y: 14px; }
   .hero-section .home-textB   { --hp-x: 0; --hp-y: 20px; }
 }
 
@@ -1621,3 +1622,179 @@ html.hydrated .hero-section .home-textB   { animation-delay: 0.35s; }
   }
 }
 
+
+/* ── Celu (2026-12-04): animaciones y largo de la home ──────────────────────
+   Prueba "foco + barrido" (la anterior: copia en el scratchpad de la sesión).
+   - Títulos: suben apenas y se revelan de izquierda a derecha con un borde
+     suave (máscara que barre), como si se escribieran.
+   - Resto (subtítulos, tarjetas, bloques): entran desenfocados y se enfocan
+     mientras suben un poco, en cascada.
+   Solo mobile; desktop no cambia. */
+@media (max-width: 768px) {
+  .piece-l,
+  .piece-r,
+  .piece-u,
+  .piece-d,
+  .piece-pop,
+  .assemble .assemble-stagger > *,
+  .assemble-stagger.stagger-alt > *:nth-child(odd),
+  .assemble-stagger.stagger-alt > *:nth-child(even) {
+    /* Sin desenfoque (2026-12-04: "el difuminado está medio raro"). */
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Títulos de sección: barrido de izquierda a derecha, sin desenfoque. */
+  .highlight.piece-l,
+  .highlight.piece-r,
+  .highlight.piece-u {
+    filter: none;
+    opacity: 1;
+    transform: translate3d(0, 0.35em, 0);
+    -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 260% 100%;
+    mask-size: 260% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    transition:
+      transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+      -webkit-mask-position 1.3s cubic-bezier(0.33, 1, 0.68, 1),
+      mask-position 1.3s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .assemble.visible .piece-l,
+  .assemble.visible .piece-r,
+  .assemble.visible .piece-u,
+  .assemble.visible .piece-d,
+  .assemble.visible .piece-pop,
+  .assemble.visible .assemble-stagger > *,
+  .piece-l.visible,
+  .piece-r.visible,
+  .piece-u.visible,
+  .piece-d.visible,
+  .piece-pop.visible {
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+
+  .assemble.visible .highlight.piece-l,
+  .assemble.visible .highlight.piece-r,
+  .assemble.visible .highlight.piece-u,
+  .highlight.piece-l.visible {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+
+  /* Orden: título → subtítulo → contenido. */
+  .assemble.visible .piece-delay-0 { transition-delay: 0s; }
+  .assemble.visible .piece-delay-1 { transition-delay: 0.25s; }
+  .assemble.visible .piece-delay-2 { transition-delay: 0.4s; }
+  .assemble.visible .piece-delay-3 { transition-delay: 0.52s; }
+  .assemble.visible .piece-delay-4 { transition-delay: 0.62s; }
+  .assemble.visible .piece-delay-5 { transition-delay: 0.7s; }
+
+  .assemble.visible .assemble-stagger > *:nth-child(1) { transition-delay: 0.4s; }
+  .assemble.visible .assemble-stagger > *:nth-child(2) { transition-delay: 0.52s; }
+  .assemble.visible .assemble-stagger > *:nth-child(3) { transition-delay: 0.64s; }
+  .assemble.visible .assemble-stagger > *:nth-child(4) { transition-delay: 0.76s; }
+  .assemble.visible .assemble-stagger > *:nth-child(n+5) { transition-delay: 0.88s; }
+
+  /* Aprendé (tutoriales, academy, blog) es lo menos comercial: en el celu la
+     home termina en Quiénes y el CTA. */
+  .home-mobile-hide {
+    display: none !important;
+  }
+
+  /* Sin Aprendé, el CTA queda debajo de Quiénes: su franja toma el mismo
+     gris (B) para que no se vea un corte de color entre las dos. */
+  /* LEY: la franja del CTA lleva el color de la sección de arriba. En el
+     celu arriba está la FAQ (lila), sin wave entre medio. */
+  .cta-host {
+    background-color: var(--lila-velo);
+    /* Contiene los márgenes del CTA: si no, se colapsan hacia afuera y esa
+       franja queda con el fondo de la página. */
+    display: flow-root;
+  }
+
+  html.dark .cta-host {
+    background-color: var(--lila-velo-dark);
+  }
+}
+
+/* Celu con "reducir movimiento": sin desplazamientos ni máscara, solo fundido. */
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .piece-l,
+  .piece-r,
+  .piece-u,
+  .piece-d,
+  .piece-pop,
+  .assemble .assemble-stagger > *,
+  .assemble .highlight.piece-l,
+  .highlight.piece-l {
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    transition: opacity 0.4s ease !important;
+  }
+}
+
+/* Celu (2026-12-04): Quiénes sube después de los case studies (ver HomeContent). */
+.home-mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .home-mobile-only {
+    display: block;
+  }
+
+  .home-desktop-only {
+    display: none !important;
+  }
+
+  /* Case studies en blanco (A), entre los grises de Servicios y Quiénes. */
+  .cases-white [class*='projectsSectionContainer'] {
+    background-image: none !important;
+    background-color: var(--background-colorA) !important;
+  }
+
+  html.dark .cases-white [class*='projectsSectionContainer'] {
+    background-color: var(--wave-a) !important;
+  }
+}
+
+/* Celu (2026-12-04): menos aire entre "Ver todos los casos" y el wave de abajo. */
+@media (max-width: 768px) {
+  .cases-white [class*='projectsSectionContainer'] {
+    padding-bottom: 0.25rem;
+  }
+}
+
+/* Celu (2026-12-04): el CTA con el mismo margen lateral y redondeo que el
+   bloque azul de Quiénes (0.75rem a cada lado, 22px). */
+@media (max-width: 768px) {
+  .ctaWrap {
+    width: calc(var(--page-w) - 1.5rem);
+    margin-left: calc(var(--page-w) / -2 + 0.75rem);
+    margin-right: 0;
+    border-radius: 22px;
+  }
+
+  .ctaWrap > * {
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Misma distancia (16px) entre la última pieza de la FAQ y el CTA. */
+  .cta-host .ctaWrap {
+    margin-top: 1rem;
+  }
+}

@@ -1,11 +1,16 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import Link from 'next/link';
 import { HiArrowRight } from 'react-icons/hi';
 import { useLanguage, useLocalePath } from '../../contexts/LanguageContext';
 import type { FaqItem } from '../../lib/homeFaq';
 import styles from './FaqSection.module.scss';
+
+// En el celu quedan solo las 3 dudas que frenan la compra (2026-12-03):
+// precio, tiempos y soporte después de lanzar. Siguen todas en el HTML (y en
+// el JSON-LD de la página), solo se ocultan por CSS.
+const MOBILE_FAQ = [0, 1, 4];
 
 // Reemplaza a "Por qué trabajar así": en vez de argumentar, responde las dudas
 // que frenan la compra. Las preguntas llegan del servidor (ver lib/homeFaq.ts)
@@ -20,6 +25,11 @@ export default function FaqSection({ items }: { items: FaqItem[] }) {
   const toLocale = useLocalePath();
   const baseId = useId();
   const [open, setOpen] = useState<number | null>(0);
+  // Celu (2026-12-04): todas cerradas de entrada; en desktop la primera
+  // sigue abierta.
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 768px)').matches) setOpen(null);
+  }, []);
 
   if (!items.length) return null;
 
@@ -46,7 +56,10 @@ export default function FaqSection({ items }: { items: FaqItem[] }) {
             const qId = `${baseId}-q${i}`;
             const aId = `${baseId}-a${i}`;
             return (
-              <div key={item.q} className={`${styles.item} ${isOpen ? styles.itemOpen : ''}`}>
+              <div
+                key={item.q}
+                className={`${styles.item} ${isOpen ? styles.itemOpen : ''} ${MOBILE_FAQ.includes(i) ? '' : styles.desktopOnly}`}
+              >
                 <h3 className={styles.questionWrap}>
                   <button
                     type="button"

@@ -315,3 +315,18 @@
   }
 }
 
+
+// Celu (2026-12-04): CTA más bajo.
+@media (max-width: 768px) {
+  .ctaContainer {
+    padding: 6rem 1.5rem 5rem;
+  }
+
+  // La flecha quedaba un pelo alta respecto del texto: la baja al centro
+  // óptico de la línea (top y no transform, que lo usa el giro del hover).
+  .ctaButton .arrow {
+    position: relative;
+    top: 1px;
+    font-size: 0.8rem;
+  }
+}

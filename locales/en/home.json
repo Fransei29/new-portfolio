@@ -145,6 +145,7 @@
     "tutorialsButton": "View all tutorials",
     "academyTitle": "Academy",
     "academyDescription": "Learn full-stack development through hands-on projects, from frontend fundamentals to production-ready backends.",
+    "academyShort": "Learn full-stack development | through hands-on projects.",
     "academyVideos": "Step-by-step project videos",
     "academyCode": "Source code for every module on GitHub",
     "academyButton": "Explore the academy",

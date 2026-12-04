@@ -717,3 +717,90 @@ $step-column-gap: 10rem;
     display: none;
   }
 }
+
+// ── Celu (2026-12-03): panda más chico y tarjetas más anchas, sin foto ─────
+// El carril del panda pasa del 25% al 20% del ancho; la tarjeta ocupa el 80%.
+// El brazo de medición (.stepNode) se recentra en el carril nuevo:
+// mitad del carril / ancho de la tarjeta = 10% / 80% = 12.5%.
+@media (max-width: 768px) {
+  .stepCard {
+    width: 80%;
+
+    .stepNode,
+    &:nth-of-type(odd) .stepNode,
+    &:nth-of-type(even) .stepNode {
+      left: -12.5%;
+    }
+  }
+
+  .railPanda {
+    width: 46px;
+    height: 46px;
+    left: 10%;
+  }
+
+  .stepPhoto {
+    display: none;
+  }
+}
+
+// Celu: el número de cada paso, más transparente en todos los estados.
+@media (max-width: 768px) {
+  .stepCard .stepNumber,
+  .stepCard.stepDone .stepNumber,
+  .stepCard.stepCurrent .stepNumber {
+    color: rgba(174, 156, 245, 0.1);
+  }
+}
+
+// Celu (2026-12-04): tarjetas más bajas para que la sección no pida tanto
+// scroll. Mismo contenido; menos aire, ícono y textos un poco más chicos.
+@media (max-width: 768px) {
+  .subtitle {
+    margin-bottom: 1.1rem;
+  }
+
+  .stepsGrid {
+    row-gap: 0.55rem;
+  }
+
+  .stepCard,
+  .stepCard:nth-of-type(odd),
+  .stepCard:nth-of-type(even) {
+    padding: 0.8rem 0.95rem 0.85rem;
+    row-gap: 0.35rem;
+    column-gap: 0.65rem;
+
+    // El panda se posa a la altura del ícono: padding + mitad del ícono.
+    .stepNode {
+      top: calc(0.8rem + 15px);
+    }
+  }
+
+  .stepCard .iconWrapper {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+
+    .stepIcon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .stepCard .stepTitle {
+    font-size: 0.95rem;
+  }
+
+  .stepCard .stepDescription {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+}
+
+// Celu: misma distancia al wave que el resto de las secciones (16px).
+@media (max-width: 768px) {
+  .howWeWork {
+    padding-bottom: 1.25rem !important;
+  }
+}

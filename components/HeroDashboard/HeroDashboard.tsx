@@ -21,11 +21,11 @@ const prefersReducedMotion = () =>
  * Las escenas del "antes" son ilustrativas: muestran el tipo de problema
  * (mails, archivos sueltos, chats, planilla), no datos reales del cliente.
  */
-type Lang = 'en' | 'es';
+export type Lang = 'en' | 'es';
 type L = Record<Lang, string>;
 type SceneRow = { a: L | string; b?: L | string; c?: string; d?: L | string; out?: boolean };
 
-type Case = {
+export type Case = {
   slug: string;
   name: string;
   img: string;
@@ -40,7 +40,7 @@ type Case = {
   built: L;
 };
 
-const CASES: Case[] = [
+export const CASES: Case[] = [
   {
     slug: 'ateevo-wholesale',
     name: 'Ateevo',
@@ -194,13 +194,13 @@ const CASES: Case[] = [
 ];
 
 // Tiempos de cada mitad: el problema se lee rápido, el resultado queda más.
-const PROBLEM_MS = 3000;
-const BUILT_MS = 4500;
+export const PROBLEM_MS = 3000;
+export const BUILT_MS = 4500;
 
 const t = (v: L | string | undefined, lang: Lang) =>
   v === undefined ? '' : typeof v === 'string' ? v : v[lang];
 
-const Scene = ({ c, lang }: { c: Case; lang: Lang }) => (
+export const Scene = ({ c, lang }: { c: Case; lang: Lang }) => (
   <div className={styles.scene}>
     {c.kind === 'sheet' && c.head && (
       <div className={`${styles.sceneSheetRow} ${styles.sceneSheetHead}`}>
