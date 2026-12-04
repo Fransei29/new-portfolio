@@ -14,7 +14,7 @@
     "description": "We help businesses turn complex needs into custom software, | from internal systems and automation to complete digital products.",
     "cta": {
       "projects": "Explore our work",
-      "contact": "Start your project",
+      "contact": "Book a call",
       "bootcamp": "Go to our Academy",
       "youtube": "YouTube"
     },
@@ -125,7 +125,7 @@
     "askButton": "Let's talk"
   },
   "behindStudio": {
-    "title": "The people building your product",
+    "title": "The people building | your product",
     "quote": "Every project gets our direct attention, from the first decisions to going live in production.",
     "name": "Franco Seiler",
     "role": "Founder · Córdoba, Argentina",

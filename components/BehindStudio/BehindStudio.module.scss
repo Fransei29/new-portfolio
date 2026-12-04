@@ -618,3 +618,89 @@
     padding-bottom: 1.25rem;
   }
 }
+
+// Desktop (2026-12-04): "Conocé al equipo" no parecía un botón. Relleno lila
+// profundo y texto blanco, como el resto de los botones principales.
+@media (min-width: 769px) {
+  .button {
+    background: var(--lila-profundo);
+    border-color: var(--lila-profundo);
+    color: #fff;
+    font-weight: 600;
+
+    &:hover {
+      background: #433c70;
+      border-color: #433c70;
+    }
+
+    :global(html.dark) & {
+      background: var(--button-color);
+      border-color: var(--button-color);
+    }
+  }
+}
+
+// "Conocé al equipo": sombrita abajo a la derecha para que se lea como botón.
+.button {
+  box-shadow: 2px 2px 0 rgba(46, 41, 78, 0.09);
+
+  :global(html.dark) & {
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+  }
+}
+
+// Desktop (2026-12-04): "Conocé al equipo" con su ancho natural, a la
+// izquierda (estirado a todo el ancho de la columna quedaba como un chorizo).
+@media (min-width: 769px) {
+  .grid .button {
+    width: auto;
+    align-self: flex-start;
+    justify-self: start;
+  }
+}
+
+// Desktop (2026-12-04): las banderas que bajan, igual que en el celu.
+@keyframes flagsDownDesk {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 769px) {
+  .statReach {
+    position: relative;
+    overflow: hidden;
+    padding-right: 5rem;
+  }
+
+  .flagReel {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 1.5rem;
+    width: 2.4rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+  }
+
+  .flagTrack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    animation: flagsDownDesk 160s linear infinite;
+  }
+}
+
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) {
+  .flagTrack {
+    animation: none;
+  }
+}

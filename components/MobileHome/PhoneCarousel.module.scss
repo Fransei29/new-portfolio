@@ -87,16 +87,16 @@
   --halo: rgba(120, 110, 100, 0.22);
 }
 
-.tecnomar .media {
+.arventa .media {
   --c1: #eef2f9;
   --c2: #d6dff0;
   --halo: rgba(37, 78, 160, 0.3);
 }
 
-.bellum .media {
-  --c1: #edf5f0;
-  --c2: #d3e8dc;
-  --halo: rgba(31, 138, 95, 0.3);
+.comply .media {
+  --c1: #fdf3ec;
+  --c2: #f9dfcc;
+  --halo: rgba(234, 108, 30, 0.3);
 }
 
 /* El teléfono se corta abajo: se ve la parte de arriba de la web, que es lo que vende. */
@@ -140,9 +140,16 @@
   width: 1.9rem;
   height: 1.9rem;
   border-radius: 50%;
-  color: #fff;
-  background: var(--lila-profundo, #2e294e);
+  // 2026-12-04: contorno en vez de relleno; borde y flecha del mismo violeta.
+  color: var(--lila-profundo, #2e294e);
+  background: transparent;
+  border: 1.5px solid var(--lila-profundo, #2e294e);
   font-size: 0.85rem;
+
+  :global(html.dark) & {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.6);
+  }
 }
 
 .controls {

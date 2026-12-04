@@ -50,7 +50,9 @@ $built: #3a9e64;
   }
 }
 
-.phone {
+.stage .phone {
+  // .stage delante: en el build de prod Phone.module.scss carga después y su
+  // aspect-ratio 9/17 ganaba el empate, estirando el teléfono.
   position: relative;
   z-index: 1;
   /* Marco más fino y suave que el del carrusel. */
@@ -361,4 +363,9 @@ $built: #3a9e64;
   .sceneCard {
     animation: none;
   }
+}
+
+// 2026-12-04: teléfono y panda juntos, un poco más arriba (el panda se asoma igual).
+.wrap {
+  padding-top: 2.4rem;
 }

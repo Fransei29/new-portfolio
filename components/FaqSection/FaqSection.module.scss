@@ -459,9 +459,9 @@
   }
 }
 
-// Celu: misma distancia hasta el CTA que el resto (16px).
+// Celu: aire antes del CTA (con 0 quedaba pegado a la última pregunta).
 @media (max-width: 768px) {
   .faqSection {
-    padding-bottom: 0;
+    padding-bottom: 2rem;
   }
 }

@@ -25,7 +25,18 @@ export default function BehindStudio() {
   return (
     <section className={styles.behindStudio}>
       <div className={styles.inner}>
-        <h2 className="highlight piece-l piece-delay-0">{t('behindStudio.title')}</h2>
+        <h2 className="highlight piece-l piece-delay-0">
+          {t('behindStudio.title').split('|').map((part, i, arr) => (
+            <span key={i}>
+              {part.trim()}
+              {i < arr.length - 1 && (
+                <>
+                  <br className="br-mobile" />{' '}
+                </>
+              )}
+            </span>
+          ))}
+        </h2>
 
         {/* Celu (2026-12-04, prueba): un solo bloque azul con la cita, los
             números y el alcance; debajo la academia y el botón. La grilla de

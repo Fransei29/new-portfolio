@@ -3,10 +3,17 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import styles from './Footer.module.scss';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaInstagram, FaYoutube } from 'react-icons/fa';
+import { HiOutlineMail } from 'react-icons/hi';
 import { ArrowUpRight, GraduationCap } from 'lucide-react';
 import Image from 'next/image';
 import { useLanguage, useLocalePath } from '../../contexts/LanguageContext';
+
+const SOCIALS = [
+  { href: 'https://www.instagram.com/francoseilersoftware/', label: 'Instagram', Icon: FaInstagram },
+  { href: 'https://www.linkedin.com/in/franco-seiler/', label: 'LinkedIn', Icon: FaLinkedin },
+  { href: 'https://github.com/Fransei29', label: 'GitHub', Icon: FaGithub },
+];
 
 const Footer = () => {
   const { t, language } = useLanguage();
@@ -41,26 +48,6 @@ const Footer = () => {
             />
           </div>
           <p className={styles.brandTagline}>{t('footer.tagline')}</p>
-          <div className={styles.socials}>
-            <a 
-              href="https://github.com/Fransei29" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              aria-label="GitHub"
-              className={styles.socialLink}
-            >
-              <FaGithub />
-            </a>
-            <a 
-              href="https://www.linkedin.com/in/franco-seiler/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              aria-label="LinkedIn"
-              className={styles.socialLink}
-            >
-              <FaLinkedin />
-            </a>
-          </div>
         </div>
 
         {/* Navigation Section */}
@@ -85,8 +72,7 @@ const Footer = () => {
             <Link href={toLocale('/about')} className={styles.navLink}>
               {t('nav.about')}
             </Link>
-            {/* Celu (2026-12-04): la academia destacada entre los links (salió
-                de la home en el celu). En desktop sigue en "Aprendé". */}
+            {/* Academia y YouTube destacados entre los links (celu y desktop). */}
             <a
               href={`https://bootcamp.francoseiler.com/${language}`}
               target="_blank"
@@ -97,21 +83,39 @@ const Footer = () => {
               {t('learn.academyTitle')}
               <ArrowUpRight size={13} aria-hidden />
             </a>
+            <a
+              href="https://www.youtube.com/@francoseiler1710"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.navLink} ${styles.academyLink}`}
+            >
+              <FaYoutube size={15} aria-hidden />
+              YouTube
+              <ArrowUpRight size={13} aria-hidden />
+            </a>
           </nav>
         </div>
 
         {/* Contact Section */}
         <div className={styles.contactSection}>
           <h3 className={styles.sectionTitle}>{t('footer.contact')}</h3>
+          {/* Mail y redes, cada uno con ícono y nombre (celu y desktop). */}
           <div className={styles.contactInfo}>
-            <a 
-              href="mailto:seilerfranco317@gmail.com" 
+            <a
+              href="mailto:seilerfranco317@gmail.com"
               className={styles.contactLink}
               onClick={copyEmail}
               title={copied ? 'Copied!' : 'Click to copy email'}
             >
+              <HiOutlineMail className={styles.contactIcon} aria-hidden />
               <span className={styles.emailText}>{copied ? 'Copied!' : 'seilerfranco317@gmail.com'}</span>
             </a>
+            {SOCIALS.map(({ href, label, Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={styles.contactLink}>
+                <Icon className={styles.contactIcon} aria-hidden />
+                {label}
+              </a>
+            ))}
           </div>
         </div>
       </div>

@@ -710,12 +710,9 @@ $step-column-gap: 10rem;
   display: block;
 }
 
+// 2026-12-04: también en desktop va solo la primera frase (el mismo copy que el celu).
 .stepDescDetail {
-  display: block;
-
-  @media (max-width: 768px) {
-    display: none;
-  }
+  display: none;
 }
 
 // ── Celu (2026-12-03): panda más chico y tarjetas más anchas, sin foto ─────
@@ -803,4 +800,52 @@ $step-column-gap: 10rem;
   .howWeWork {
     padding-bottom: 1.25rem !important;
   }
+}
+
+// Desktop (2026-12-04): las tarjetas no se leían. La foto queda apenas como
+// textura y el texto sube de tamaño y de contraste.
+@media (min-width: 769px) {
+  .stepPhoto,
+  .stepCurrent .stepPhoto,
+  .stepDone .stepPhoto {
+    opacity: 0.035 !important;
+  }
+
+  .stepCard .stepTitle {
+    font-size: 1.7rem;
+    color: #ffffff;
+  }
+
+  .stepCard .stepDescription {
+    font-size: 1.18rem;
+    color: rgba(245, 243, 255, 0.92);
+    // Más cerca del título: el gap de la tarjeta (20px) queda en 8px.
+    margin-top: -0.75rem;
+  }
+}
+
+// Celu (2026-12-04): título y texto de las tarjetas un pelín más grandes.
+@media (max-width: 768px) {
+  .stepCard .stepTitle {
+    font-size: 1.04rem;
+  }
+
+  .stepCard .stepDescription {
+    font-size: 0.92rem;
+  }
+}
+
+// Desktop (2026-12-04): el número de cada paso más chico y más transparente.
+@media (min-width: 769px) {
+  .stepCard .stepNumber,
+  .stepCard.stepDone .stepNumber,
+  .stepCard.stepCurrent .stepNumber {
+    font-size: 5.5rem;
+    color: rgba(174, 156, 245, 0.16);
+  }
+}
+
+// Desktop (2026-12-04): sin foto de fondo, igual que en el celu.
+.stepPhoto {
+  display: none;
 }

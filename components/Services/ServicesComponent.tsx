@@ -133,7 +133,16 @@ export const Services = () => {
     <section ref={servicesRef} className={styles.services}>
       <div className={styles.container}>
         <p className="highlight piece-l piece-delay-0">
-          {t('services.title')}
+          {t('services.title').split('|').map((part, i, arr) => (
+            <span key={i}>
+              {part.trim()}
+              {i < arr.length - 1 && (
+                <>
+                  <br className="br-mobile" />{' '}
+                </>
+              )}
+            </span>
+          ))}
         </p>
         {/* El `|` del locale marca dónde cortar la línea en mobile, para que la
             frase no parta en una palabra suelta. En desktop es un espacio más y

@@ -722,3 +722,39 @@ p.greeting {
     }
   }
 }
+
+// "Explorá nuestro trabajo": la misma sombrita nítida que "Conocé al equipo".
+.btnSecondary {
+  box-shadow: 2px 2px 0 rgba(46, 41, 78, 0.09) !important;
+
+  :global(html.dark) & {
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2) !important;
+  }
+}
+
+// Celu: "Agendá una llamada" con la misma sombrita nítida que el de abajo.
+@media (max-width: 768px) {
+  .btnPrimary {
+    box-shadow: 2px 2px 0 rgba(46, 41, 78, 0.14) !important;
+
+    :global(html.dark) & {
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2) !important;
+    }
+  }
+}
+
+// Celu (2026-12-04): "15+ clientes · 30+ proyectos" un poco más abajo y un
+// pelín más grande.
+@media (max-width: 768px) {
+  .socialProof {
+    margin-top: 1.6rem !important;
+  }
+
+  .socialProofStatNumber {
+    font-size: 0.95rem !important;
+  }
+
+  .socialProofStatLabel {
+    font-size: 0.8rem !important;
+  }
+}
