@@ -404,3 +404,64 @@
     transition: none;
   }
 }
+
+@media (max-width: 768px) {
+  .desktopOnly {
+    display: none !important;
+  }
+}
+
+// Celu: las preguntas más cerca del subtítulo.
+@media (max-width: 768px) {
+  .subtitle {
+    margin-bottom: 0.75rem;
+  }
+}
+
+// Celu (2026-12-04):
+// - Sin "¿Tenés alguna otra pregunta? / Hablemos": el CTA final viene justo
+//   abajo y repetía la misma invitación.
+// - Líneas solo ENTRE preguntas (sin la de arriba ni la de abajo, que se
+//   duplicaban con el borde de la tarjeta).
+@media (max-width: 768px) {
+  .ask {
+    display: none;
+  }
+
+  .item,
+  .item:first-child {
+    border-top: 0;
+    border-bottom: 0;
+  }
+
+  .item:not(.desktopOnly) ~ .item:not(.desktopOnly) {
+    border-top: 1px solid rgba(46, 41, 78, 0.12);
+
+    :global(html.dark) & {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+
+// Celu (2026-12-04): sin tarjeta; las preguntas van directo sobre el lila,
+// solo con las líneas entre ellas.
+@media (max-width: 768px) {
+  .list,
+  :global(html.dark) .list {
+    padding: 0 0.35rem;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .item:not(.desktopOnly) ~ .item:not(.desktopOnly) {
+    border-top-color: rgba(46, 41, 78, 0.14);
+  }
+}
+
+// Celu: misma distancia hasta el CTA que el resto (16px).
+@media (max-width: 768px) {
+  .faqSection {
+    padding-bottom: 0;
+  }
+}

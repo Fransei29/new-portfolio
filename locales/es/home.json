@@ -50,7 +50,7 @@
     "buttonText": "¿Estás listo para empezar tu proyecto?",
     "buttonTextMobile": "¿Estás listo para\nempezar tu proyecto?",
     "description": "Desde el concepto hasta el lanzamiento, estamos aquí para ayudarte.",
-    "buttonLabel": "Conectemos"
+    "buttonLabel": "Empezar"
   },
   "howWeWork": {
     "title": "Metodología de trabajo",
@@ -145,9 +145,10 @@
     "tutorialsButton": "Ver todos los tutoriales",
     "academyTitle": "Academia",
     "academyDescription": "Aprendé desarrollo full-stack con proyectos prácticos, del frontend al backend en producción.",
+    "academyShort": "Aprendé desarrollo full-stack | con proyectos prácticos.",
     "academyVideos": "Videos paso a paso",
     "academyCode": "Código de cada módulo en GitHub",
-    "academyButton": "Explorar la academia",
+    "academyButton": "Explorá la academia",
     "blogText": "¿Preferís leer?",
     "blogLink": "Visitá nuestro blog"
   }

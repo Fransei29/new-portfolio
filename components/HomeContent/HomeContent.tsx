@@ -73,8 +73,23 @@ export default function HomeContent({ hero, panda3d, faq = [] }: HomeContentProp
 
           {/* Servicios y case studies comparten el gris (B): van seguidos, sin
               wave entre medio. Antes los separaba AutomationComparison. */}
-          <div ref={(el) => {elementsRef.current[5] = el;}} className="assemble">
+          {/* Celu (2026-12-04): los case studies pasan a blanco para separarse
+              de Servicios y de Quiénes (ambos grises) con un wave a cada lado. */}
+          <div className="home-mobile-only">
+            <WaveDivider variant="bToA" />
+          </div>
+          <div ref={(el) => {elementsRef.current[5] = el;}} className="assemble cases-white">
             <ProjectsSection variant="projects" />
+          </div>
+          <div className="home-mobile-only">
+            <WaveDivider variant="aToB" />
+          </div>
+
+          {/* Celu (2026-12-04): Quiénes sube justo después de los case studies
+              (mismo gris, sin wave entre medio). Desktop sigue con el orden de
+              siempre: la copia de más abajo. */}
+          <div ref={(el) => {elementsRef.current[13] = el;}} className="assemble home-mobile-only">
+            <BehindStudio />
           </div>
 
           {/* bToA desde el gris de los case studies hacia el lila profundo:
@@ -106,7 +121,7 @@ export default function HomeContent({ hero, panda3d, faq = [] }: HomeContentProp
               <WaveDivider variant="aToB" />
               <FaqSection items={faq} />
             </div>
-            <div className="wave-to-gray">
+            <div className="wave-to-gray home-desktop-only">
               <WaveDivider variant="bToA" />
             </div>
           </div>
@@ -114,18 +129,18 @@ export default function HomeContent({ hero, panda3d, faq = [] }: HomeContentProp
           {/* Quién está detrás, en lugar de la grilla de tecnologías (que sigue
               completa en /about). Sin wave propio: la curva de arriba ya pasa
               del lila de la FAQ a su gris. */}
-          <div ref={(el) => {elementsRef.current[9] = el;}} className="assemble">
+          <div ref={(el) => {elementsRef.current[9] = el;}} className="assemble home-desktop-only">
             <BehindStudio />
           </div>
 
           {/* Tutoriales, academy y blog como llamado a la acción. Va último
               antes del CTA: es lo menos comercial de la página. */}
-          <div ref={(el) => {elementsRef.current[11] = el;}} className="assemble">
+          <div ref={(el) => {elementsRef.current[11] = el;}} className="assemble home-mobile-hide">
             <WaveDivider variant="bToA" />
             <LearnSection />
           </div>
 
-          <div ref={(el) => {elementsRef.current[12] = el;}} className="assemble">
+          <div ref={(el) => {elementsRef.current[12] = el;}} className="assemble cta-host">
             {/* CTA como contenedor separado: ancho contenido, centrado, esquinas
                 redondeadas. Sin wave arriba. */}
             <div className="ctaWrap">

@@ -6,6 +6,7 @@ import ProjectShopCard from '../ProjectShopCard/ProjectShopCard';
 import type { ProjectCard as ProjectCardData } from '../../lib/projectCards';
 import Button from '../Button/Button';
 import MobileShowcase from './MobileShowcase';
+import PhoneCarousel from '../MobileHome/PhoneCarousel';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 type Project = ProjectCardData & {
@@ -126,6 +127,8 @@ const RecentProjects = () => {
 
       {/* Mobile: un destacado que rota y los siguientes en lista (oculto en desktop por CSS) */}
       <MobileShowcase projects={featured} />
+      {/* Celu: 4 proyectos dentro de un teléfono, en carrusel. */}
+      <PhoneCarousel />
 
       <div className={styles.projectsButtonContainer}>
        <Button href="/projects" label={t('projects.goToProjects')} variant="secondary" />

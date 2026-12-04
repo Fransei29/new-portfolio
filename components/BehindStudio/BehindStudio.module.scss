@@ -45,7 +45,7 @@
   }
 
   @media (max-width: 768px) {
-    margin-top: 2.25rem;
+    margin-top: 1.25rem;
   }
 }
 
@@ -302,5 +302,319 @@
 
   .stat:hover dd {
     transform: none;
+  }
+}
+
+// Regiones: en desktop corren en una línea; en el celu de a dos por línea
+// ("EE. UU. · Canadá" / "Europa · Latinoamérica").
+.regionBreak {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .region {
+    white-space: nowrap;
+  }
+
+  .regionBreak {
+    display: inline;
+  }
+
+  .regionDotWide {
+    display: none;
+  }
+}
+
+// Celu (2026-12-03): el estilo de siempre (sin relleno), con el borde un poco
+// más marcado y del ancho de su texto.
+@media (max-width: 768px) {
+  .button {
+    align-self: center;
+    width: auto;
+    padding: 0 1.6rem;
+    border-color: rgba(46, 41, 78, 0.4);
+
+    :global(html.dark) & {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+  }
+}
+
+// Banderas que bajan a la derecha del alcance internacional (solo celu).
+.flagReel {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .statReach {
+    position: relative;
+    overflow: hidden;
+    padding-right: 4.5rem;
+  }
+
+  .flagReel {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 1.4rem;
+    width: 2.2rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+  }
+
+  .flagTrack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.45rem;
+    line-height: 1;
+    animation: flagsDown 160s linear infinite;
+  }
+
+  // De arriba hacia abajo: arranca corrida una mitad hacia arriba y baja hasta 0.
+  @keyframes flagsDown {
+    from {
+      transform: translateY(-50%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .flagTrack {
+    animation: none;
+  }
+}
+
+// Celu: los números (4+, 30+) un poco más chicos.
+@media (max-width: 768px) {
+  .stat:not(.statReach) dd {
+    font-size: 1.45rem;
+    min-width: 3.1rem;
+  }
+}
+
+// Celu: la frase "Cada proyecto tiene nuestra atención directa…" un poco más chica.
+@media (max-width: 768px) {
+  .quote {
+    font-size: 1.1rem;
+  }
+}
+
+// Celu: la tarjeta de Franco y el bloque azul más juntos, con la misma sombra
+// suave, para que se lean como una sola pieza.
+@media (max-width: 768px) {
+  .grid {
+    gap: 0.7rem;
+  }
+
+  .side {
+    gap: 1.5rem;
+  }
+
+  .stats {
+    box-shadow:
+      0 1px 2px rgba(46, 41, 78, 0.18),
+      0 4px 10px -4px rgba(46, 41, 78, 0.22);
+  }
+}
+
+// Celu: firma (foto, nombre y rol) un poco más chica.
+@media (max-width: 768px) {
+  .avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .name {
+    font-size: 0.95rem;
+  }
+
+  .role {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  // Bloque azul más compacto.
+  .stat {
+    padding: 0.95rem 1.4rem;
+  }
+
+  .stat:not(.statReach) dd {
+    font-size: 1.25rem;
+    min-width: 2.7rem;
+  }
+
+  .stat dt {
+    font-size: 0.85rem;
+  }
+
+  .statReach {
+    gap: 0.35rem;
+    padding-right: 4rem;
+
+    dd {
+      font-size: 0.98rem;
+    }
+  }
+
+  .statReach .reachKicker {
+    font-size: 0.64rem;
+  }
+
+  .flagTrack {
+    font-size: 1.2rem;
+  }
+}
+
+// ── Celu (2026-12-04, prueba): bloque único + academia + botón ───────────────
+.mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    display: none;
+  }
+
+  .mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 1.25rem;
+  }
+
+  .mBlock {
+    position: relative;
+    overflow: hidden;
+    padding: 1.4rem 1.3rem 0;
+    border-radius: 22px;
+    background: var(--lila-profundo);
+    color: #fff;
+    box-shadow:
+      0 1px 2px rgba(46, 41, 78, 0.18),
+      0 4px 10px -4px rgba(46, 41, 78, 0.22);
+  }
+
+  .mQuoteMark {
+    display: block;
+    height: 1.1rem;
+    font-family: var(--font-heading), 'Bricolage Grotesque', sans-serif;
+    font-size: 3.4rem;
+    line-height: 0.75;
+    color: var(--lila-suave);
+  }
+
+  .mQuote {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-heading), 'Bricolage Grotesque', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .mAuthor {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1rem;
+  }
+
+  .mAvatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .mName {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .mRole {
+    display: block;
+    font-size: 0.76rem;
+    color: #c9c3e6;
+  }
+
+  .mNumbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 1.2rem -1.3rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.95rem 1.3rem;
+
+      & + div {
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    dd {
+      margin: 0;
+      font-family: var(--font-heading), 'Bricolage Grotesque', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    dt {
+      font-size: 0.76rem;
+      color: #c9c3e6;
+    }
+  }
+
+  .mReach {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0 -1.3rem;
+    padding: 0.95rem 4rem 1.1rem 1.3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    .reachKicker {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lila-suave);
+    }
+  }
+
+  .mRegions {
+    font-family: var(--font-heading), 'Bricolage Grotesque', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .mButton {
+    align-self: center;
+    margin-top: 0.8rem;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Celu: misma distancia al wave que el resto de las secciones (16px).
+@media (max-width: 768px) {
+  .behindStudio {
+    padding-bottom: 1.25rem;
   }
 }

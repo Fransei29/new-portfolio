@@ -23,7 +23,17 @@ const ProjectsSection = ({ variant = 'projects' }: ProjectsSectionProps) => {
           {t(titleKey)}
         </p>
         <p className={`${styles.subtitle} piece-r piece-delay-1`}>
-          {t(subtitleKey)}
+          {/* El `|` del locale marca el corte de línea, solo en mobile. */}
+          {(t(subtitleKey) ?? '').split('|').map((part, i, arr) => (
+            <span key={i}>
+              {part.trim()}
+              {i < arr.length - 1 && (
+                <>
+                  <br className={styles.mobileBreak} />{' '}
+                </>
+              )}
+            </span>
+          ))}
         </p>
       </div>
       {/* El carrusel va FUERA de `.projectsSection`: ese div tiene

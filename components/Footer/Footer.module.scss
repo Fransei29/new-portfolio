@@ -351,3 +351,23 @@
     color: rgba(235, 235, 235, 0.6) !important;
   }
 }
+
+// Academia destacada entre los links (solo celu).
+.academyLink {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .academyLink {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(142, 122, 230, 0.16);
+    border: 1px solid rgba(174, 156, 245, 0.3);
+    color: var(--lila-suave) !important;
+    font-weight: 600;
+  }
+}

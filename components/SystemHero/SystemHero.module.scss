@@ -352,3 +352,19 @@
     }
   }
 }
+
+/* Celu (2026-12-03): el teléfono con proyectos reemplaza al dashboard 3D. */
+.mobileHero {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobileHero {
+    display: block;
+    width: 100%;
+  }
+
+  .stage {
+    display: none !important;
+  }
+}

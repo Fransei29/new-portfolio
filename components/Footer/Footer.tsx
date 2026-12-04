@@ -4,11 +4,12 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import styles from './Footer.module.scss';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { ArrowUpRight, GraduationCap } from 'lucide-react';
 import Image from 'next/image';
 import { useLanguage, useLocalePath } from '../../contexts/LanguageContext';
 
 const Footer = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const toLocale = useLocalePath();
   const [copied, setCopied] = useState(false);
 
@@ -84,6 +85,18 @@ const Footer = () => {
             <Link href={toLocale('/about')} className={styles.navLink}>
               {t('nav.about')}
             </Link>
+            {/* Celu (2026-12-04): la academia destacada entre los links (salió
+                de la home en el celu). En desktop sigue en "Aprendé". */}
+            <a
+              href={`https://bootcamp.francoseiler.com/${language}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.navLink} ${styles.academyLink}`}
+            >
+              <GraduationCap size={16} strokeWidth={1.75} aria-hidden />
+              {t('learn.academyTitle')}
+              <ArrowUpRight size={13} aria-hidden />
+            </a>
           </nav>
         </div>
 
