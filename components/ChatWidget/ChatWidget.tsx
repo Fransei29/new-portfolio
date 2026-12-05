@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback, Fragment } from 'react';
 import { Send, Sparkles, X, ArrowUpRight, FileText, Layers } from 'lucide-react';
 import styles from './ChatWidget.module.scss';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { trackContactIntent } from '../../lib/analytics';
 
 interface ChatReference {
   kind: 'project' | 'article';
@@ -122,6 +123,9 @@ export default function ChatWidget() {
       const usedUrls = messages
         .map((m) => m.reference?.url)
         .filter((u): u is string => Boolean(u));
+
+      // Solo el primer mensaje del visitante cuenta como intención de contacto.
+      if (!messages.some((m) => m.role === 'user')) trackContactIntent('chat');
 
       setMessages((prev) => [...prev, userMessage]);
       setInputValue('');

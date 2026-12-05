@@ -23,6 +23,7 @@ const jakarta = Plus_Jakarta_Sans({
 import { LanguageProvider } from '../../contexts/LanguageContext';
 import { Analytics } from '@vercel/analytics/next';
 import GoogleAnalytics from '../Analytics/GoogleAnalytics';
+import ContactTracking from '../Analytics/ContactTracking';
 import SiteJsonLd from '../Seo/SiteJsonLd';
 import type { Metadata } from 'next';
 import { OG_IMAGE, SITE_URL } from '../../lib/site';
@@ -120,6 +121,7 @@ export default function RootDocument({ children, lang, routed = false }: Props) 
       </ThemeProvider>
       <Analytics />
       <GoogleAnalytics />
+      <ContactTracking />
       </body>
     </html>
   );

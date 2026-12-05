@@ -20,7 +20,16 @@ const MOBILE_FAQ = [0, 1, 4];
 // respuesta tiene que desplegarse suave (grid-template-rows 0fr → 1fr). Las
 // respuestas siguen en el HTML aunque estén cerradas, así Google las lee igual.
 // Una sola abierta a la vez.
-export default function FaqSection({ items }: { items: FaqItem[] }) {
+interface Props {
+  items: FaqItem[];
+  /** Título y subtítulo propios (páginas de servicio). Sin esto usa los de la home. */
+  title?: string;
+  subtitle?: string;
+  /** En las páginas de servicio el celu muestra todas: son pocas y responden la búsqueda. */
+  showAllOnMobile?: boolean;
+}
+
+export default function FaqSection({ items, title, subtitle, showAllOnMobile = false }: Props) {
   const { t } = useLanguage();
   const toLocale = useLocalePath();
   const baseId = useId();
@@ -37,8 +46,8 @@ export default function FaqSection({ items }: { items: FaqItem[] }) {
     <section className={styles.faqSection}>
       <div className={styles.inner}>
         <div className={`${styles.side} piece-l piece-delay-0`}>
-          <h2 className={styles.title}>{t('faqSection.title')}</h2>
-          <p className={styles.subtitle}>{t('faqSection.subtitle')}</p>
+          <h2 className={styles.title}>{title ?? t('faqSection.title')}</h2>
+          <p className={styles.subtitle}>{subtitle ?? t('faqSection.subtitle')}</p>
 
           <div className={styles.ask}>
             <p className={styles.askTitle}>{t('faqSection.askTitle')}</p>
@@ -58,7 +67,7 @@ export default function FaqSection({ items }: { items: FaqItem[] }) {
             return (
               <div
                 key={item.q}
-                className={`${styles.item} ${isOpen ? styles.itemOpen : ''} ${MOBILE_FAQ.includes(i) ? '' : styles.desktopOnly}`}
+                className={`${styles.item} ${isOpen ? styles.itemOpen : ''} ${showAllOnMobile || MOBILE_FAQ.includes(i) ? '' : styles.desktopOnly}`}
               >
                 <h3 className={styles.questionWrap}>
                   <button
