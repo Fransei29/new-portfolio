@@ -18,14 +18,14 @@ import { getHomeFaq } from '../../lib/homeFaq';
 
 const META = {
   en: {
-    title: 'Franco Seiler | Custom Software & Business Automation',
+    title: 'Nearshore Custom Software Development | Franco Seiler',
     description:
-      'Software studio building custom platforms and automations for teams whose operations have outgrown spreadsheets. You work directly with the team building your software.',
+      'Nearshore software studio in Argentina building custom platforms and automations for teams whose operations have outgrown spreadsheets. You work directly with the team building your software.',
   },
   es: {
-    title: 'Franco Seiler | Software a Medida y Automatización',
+    title: 'Desarrollo de Software a Medida en Argentina | Franco Seiler',
     description:
-      'Estudio de software que construye plataformas a medida y automatizaciones para equipos cuyas operaciones ya superaron las planillas. Trabajás directamente con el equipo que construye tu software.',
+      'Estudio de desarrollo de software en Argentina que construye plataformas a medida y automatizaciones para equipos cuyas operaciones ya superaron las planillas. Trabajás directamente con el equipo que construye tu software.',
   },
 };
 

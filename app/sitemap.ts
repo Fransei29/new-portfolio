@@ -3,6 +3,7 @@ import { projects } from './data/projects';
 import { getAllPosts, BLOG_LANGUAGES } from '../lib/blog';
 import { LOCALES } from '../lib/i18n';
 import { absoluteUrl } from '../lib/seo';
+import { LANDINGS } from '../lib/landings';
 
 /**
  * Sitemap generado en build. Sin esto Google tenía que descubrir los ~22 case
@@ -46,6 +47,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
+  // Páginas de servicio por búsqueda (lib/landings.ts): son las que tienen que
+  // traer clientes, así que van justo debajo de /services.
+  const landingRoutes: MetadataRoute.Sitemap = LANDINGS.flatMap((landing) => {
+    const path = `/services/${landing.slug}`;
+    return LOCALES.map((locale) => ({
+      url: absoluteUrl(locale, path),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+      alternates: alternatesFor(path),
+    }));
+  });
+
   const projectRoutes: MetadataRoute.Sitemap = projects.flatMap((project) => {
     const path = `/projects/${project.slug}`;
     return LOCALES.map((locale) => ({
@@ -79,5 +92,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  return [...staticRoutes, ...projectRoutes, ...postRoutes];
+  return [...staticRoutes, ...landingRoutes, ...projectRoutes, ...postRoutes];
 }

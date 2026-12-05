@@ -21,14 +21,14 @@ interface Props {
 
 const META = {
   en: {
-    title: 'Services | Custom Software, Automation & AI Integration',
+    title: 'Custom CRM, Automation & AI Integration Services',
     description:
-      'Custom software development, business automation, AI integration, immersive 3D websites, web applications, e-commerce and scalable architecture. Fixed scope, fixed price, and you work directly with the developer building it.',
+      'Custom software and CRM development, business process automation, AI integration services, immersive 3D websites, web applications, e-commerce and scalable architecture. Fixed scope, fixed price, and you work directly with the developer building it.',
   },
   es: {
-    title: 'Servicios | Software a Medida, Automatización e IA',
+    title: 'Automatización de Procesos con IA y Software para Empresas',
     description:
-      'Desarrollo de software a medida, automatización de procesos, integración de IA, sitios 3D inmersivos, aplicaciones web, e-commerce y arquitectura escalable. Alcance cerrado, precio cerrado, y trabajás directamente con quien lo construye.',
+      'Desarrollo de software a medida para empresas, automatización de procesos con IA, integración de inteligencia artificial, sitios 3D inmersivos, aplicaciones web, e-commerce y arquitectura escalable. Alcance cerrado, precio cerrado, y trabajás directamente con quien lo construye.',
   },
 };
 

@@ -1,5 +1,6 @@
 import { useState, ChangeEvent, FormEvent } from 'react';
 import styles from './ContactForm.module.scss';
+import { trackLead } from '../../lib/analytics';
 
 // Definir tipos para el formulario
 interface FormData {
@@ -48,6 +49,7 @@ export default function ContactForm() {
 
       if (!response.ok) throw new Error(`Contact request failed: ${response.status}`);
 
+      trackLead('form');
       setSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
     } catch (err) {

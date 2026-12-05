@@ -1,0 +1,262 @@
+@import '../../app/styles/utilities.scss';
+
+// Mismo lenguaje visual que /services: fondo, contenedor, tarjetas y botón.
+.page {
+  background-color: var(--background-colorA);
+  min-height: 100vh;
+
+  :global(html.dark) & {
+    background-color: var(--dark-light);
+    color: var(--text-color-dark-mode);
+  }
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding-inline: 1.5rem;
+
+  @media (max-width: 768px) {
+    padding-inline: 1.1rem;
+  }
+}
+
+// ------------------------------------------------------------- Encabezado
+.hero {
+  padding: 2.5rem 0 1rem;
+
+  @media (max-width: 768px) {
+    padding: 1rem 0 0.5rem;
+  }
+}
+
+.hero :global(.highlight) {
+  padding-top: 1.5rem;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+
+  @media (max-width: 768px) {
+    padding-top: 0.75rem;
+    font-size: 1.4rem;
+  }
+}
+
+// La respuesta a la búsqueda: el párrafo que Google y los motores de IA citan.
+.lead {
+  font-size: var(--subtitle-font-size);
+  line-height: var(--subtitle-line-height);
+  color: var(--subtitle-color);
+  max-width: 68ch;
+  margin: var(--subtitle-spacing-top) 0 1.75rem;
+
+  :global(html.dark) & {
+    color: rgba(235, 235, 235, 0.78);
+  }
+
+  @media (max-width: 768px) {
+    font-size: var(--subtitle-font-size-mobile);
+    margin-bottom: 1.25rem;
+  }
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--br);
+  background-color: var(--cta-bg);
+  color: var(--cta-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: var(--cta-bg-hover);
+    transform: translateY(-1px);
+  }
+
+  :global(html.dark) & {
+    background-color: var(--lila-principal);
+
+    &:hover {
+      background-color: var(--lila-suave);
+      color: var(--lila-profundo);
+    }
+  }
+
+  @media (max-width: 768px) {
+    font-size: 0.88rem;
+    padding: 0.65rem 1.2rem;
+  }
+}
+
+// --------------------------------------------------------------- Secciones
+.section {
+  padding: 3rem 0 0;
+
+  @media (max-width: 768px) {
+    padding: 2rem 0 0;
+  }
+}
+
+.sectionTitle {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 600;
+  margin: 0 0 1.5rem;
+  color: var(--lila-profundo);
+
+  :global(html.dark) & {
+    color: var(--text-color-dark-mode);
+  }
+
+  @media (max-width: 768px) {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.block,
+.step {
+  padding: 1.5rem 1.5rem 1.35rem;
+  border-radius: var(--br-lg);
+  background-color: var(--card-bg);
+  border: 1px solid rgba(142, 122, 230, 0.22);
+  box-shadow: var(--shadow-sm);
+
+  :global(html.dark) & {
+    background-color: var(--card-bg-soft);
+    border-color: rgba(181, 156, 248, 0.22);
+  }
+
+  @media (max-width: 768px) {
+    padding: 1.1rem 1.1rem 1rem;
+  }
+}
+
+.blockTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--text-color-A, inherit);
+
+  @media (max-width: 768px) {
+    font-size: 0.95rem;
+  }
+}
+
+.blockText {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--text-color-B);
+
+  :global(html.dark) & {
+    color: rgba(235, 235, 235, 0.8);
+  }
+
+  @media (max-width: 768px) {
+    font-size: 0.85rem;
+  }
+}
+
+// Pasos: cuatro columnas en desktop, una debajo de la otra en el celu.
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.stepNumber {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lila-principal);
+  margin-bottom: 0.6rem;
+
+  :global(html.dark) & {
+    color: var(--lila-suave);
+  }
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ------------------------------------------------- Otras páginas de servicio
+.relatedTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.9rem;
+  color: var(--gris-medio);
+
+  :global(html.dark) & {
+    color: rgba(235, 235, 235, 0.6);
+  }
+}
+
+.related {
+  list-style: none;
+  margin: 0 0 3.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.relatedLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--br);
+  border: 1px solid rgba(142, 122, 230, 0.35);
+  color: var(--lila-profundo);
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(142, 122, 230, 0.1);
+  }
+
+  :global(html.dark) & {
+    color: var(--text-color-dark-mode);
+    border-color: rgba(181, 156, 248, 0.35);
+  }
+}
