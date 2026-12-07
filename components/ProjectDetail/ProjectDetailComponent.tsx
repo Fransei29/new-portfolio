@@ -172,6 +172,10 @@ export default function ProjectDetailComponent({
   deliverables,
 }: ProjectProps) {
   const { t, language } = useLanguage();
+  // Alt de las capturas: qué es el proyecto, no solo el nombre del cliente
+  // (Google Imágenes y los motores de IA leen esto).
+  const shotAlt = (n: number) =>
+    `${title}${subtitle ? ` — ${subtitle}` : ''}: ${language === 'es' ? 'captura' : 'screenshot'} ${n}`;
   const toLocale = useLocalePath();
   
   const validScreenshots = screenshots?.filter(Boolean) || [];
@@ -471,7 +475,7 @@ export default function ProjectDetailComponent({
               >
                 <Image
                   src={framelessSrc(screenshot)}
-                  alt={`${title} screenshot ${index + 1}`}
+                  alt={shotAlt(index + 1)}
                   fill
                   className={`${styles.carouselImg} ${portraitImages.has(screenshot) ? styles.carouselImgPortrait : ''}`}
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -545,7 +549,7 @@ export default function ProjectDetailComponent({
                       >
                         <Image
                           src={framelessSrc(screenshot)}
-                          alt={`${title} screenshot ${midPoint + index + 1}`}
+                          alt={shotAlt(midPoint + index + 1)}
                           fill
                           className={`${styles.carouselImg} ${portraitImages.has(screenshot) ? styles.carouselImgPortrait : ''}`}
                           sizes="(max-width: 768px) 100vw, 50vw"
@@ -953,7 +957,7 @@ export default function ProjectDetailComponent({
             <div className={styles.lightboxImageContainer}>
               <Image
                 src={validScreenshots[lightboxImageIndex]}
-                alt={`${title} screenshot ${lightboxImageIndex + 1}`}
+                alt={shotAlt(lightboxImageIndex + 1)}
                 fill
                 className={styles.lightboxImage}
                 sizes="100vw"

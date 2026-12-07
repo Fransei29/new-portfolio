@@ -100,11 +100,8 @@ export default function RootDocument({ children, lang, routed = false }: Props) 
   return (
     <html lang={lang} className={`${bricolage.variable} ${jakarta.variable}`}>
       <head>
-        <link 
-          rel="stylesheet" 
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" 
-        />
-        <link rel="stylesheet" href="https://geisthub.vercel.app/font.css" />
+        {/* Sin CSS externos bloqueantes: Font Awesome no se usaba (íconos por
+            react-icons) y geisthub daba 404. Frenaban el primer pintado. */}
         <link
           rel="alternate"
           type="application/rss+xml"

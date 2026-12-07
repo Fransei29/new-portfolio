@@ -100,3 +100,5 @@ Going the other direction — starting with a database per tenant and consolidat
 There's no universally right answer, but there is a reasonable default: **start with the discriminator column, protect it with row-level security, and split out individual tenants when one earns it.** Physical isolation from day one is a real cost paid in migration pain, and it's only worth it when regulation or tenant size demands it.
 
 The mistake isn't picking one over another. It's picking without knowing what you gave up.
+
+If you're about to build a platform that hosts several companies or branches, here is how we approach [custom CRM development](/services/custom-crm-development).

@@ -97,8 +97,13 @@ export default function HeroPhone() {
                       key={k.slug}
                       className={`${styles.shotImg} ${k === c ? styles.shotOn : ''} ${k === c && before ? styles.shotDim : ''}`}
                       src={k.img}
+                      // 480 px para pantallas comunes; las retina siguen usando la de 960.
+                      srcSet={`${k.img.replace('/vitrina/', '/vitrina/480/')} 480w, ${k.img} 960w`}
+                      sizes="(max-width: 768px) 90vw, 480px"
                       alt=""
                       decoding="async"
+                      loading={k === CASES[0] ? undefined : 'lazy'}
+                      fetchPriority={k === CASES[0] ? undefined : 'low'}
                     />
                   ))}
                 </div>

@@ -377,10 +377,17 @@ const HeroDashboard = ({ bare = false }: HeroDashboardProps) => {
                   key={k.slug}
                   className={`${styles.shotImg} ${k === c ? styles.shotImgOn : ''} ${k === c && before ? styles.shotImgDim : ''}`}
                   src={k.img}
+                  // 480 px para pantallas comunes; las retina siguen usando la de 960.
+                  srcSet={`${k.img.replace('/vitrina/', '/vitrina/480/')} 480w, ${k.img} 960w`}
+                  sizes="(max-width: 768px) 90vw, 480px"
                   alt=""
                   width={960}
                   height={461}
                   decoding="async"
+                  // Solo la primera va en el primer pintado; las otras rotan
+                  // después y no deben competir con el CSS (React precargaba las 6).
+                  loading={k === CASES[0] ? undefined : 'lazy'}
+                  fetchPriority={k === CASES[0] ? undefined : 'low'}
                 />
               ))}
               {before && (

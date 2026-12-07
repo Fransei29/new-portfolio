@@ -43,8 +43,6 @@ export async function generateMetadata({
 // resto de la página y no recién cuando el hero se hidrata (si no, el panda
 // aparecía bastante después que todo lo demás). Van como fetch con CORS porque
 // GLTFLoader y DRACOLoader los piden con fetch().
-const PRELOAD = ['/hero3d/system.glb', '/hero3d/panda.glb', '/draco/draco_wasm_wrapper.js', '/draco/draco_decoder.wasm'];
-
 export default async function Home({
   params,
 }: {
@@ -74,11 +72,10 @@ export default async function Home({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
       )}
-      {PRELOAD.map((href) => (
-        <link key={href} rel="preload" as="fetch" href={href} crossOrigin="anonymous" />
-      ))}
-      {/* Con CORS, como la pide el TextureLoader (y el póster): una sola descarga. */}
-      <link rel="preload" as="image" href="/hero3d/screen.webp" crossOrigin="anonymous" />
+      {/* Sin <link rel=preload> de los .glb/draco: en celu lento competían con
+          el CSS y retrasaban el primer pintado (FCP 19 s medido 2026-12-07).
+          systemEngine ya empieza la descarga al cargar su módulo. La captura
+          del póster la precarga React sola desde el <img crossOrigin>. */}
       <HomeContent hero={<SystemHero />} panda3d faq={faq} />
     </>
   );

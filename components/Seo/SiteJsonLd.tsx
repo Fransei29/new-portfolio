@@ -34,7 +34,10 @@ const jsonLd = {
       '@type': 'Organization',
       '@id': orgId,
       name: 'Franco Seiler',
+      // Mismo nombre que la ficha de Google Business: une las dos entidades.
+      alternateName: ['Franco Seiler Software Studio', 'Franco Seiler — Software Studio'],
       url: SITE_URL,
+      logo: `${SITE_URL}/FAVICON/android-chrome-512x512.png`,
       description:
         'Software studio building custom platforms and automations for businesses whose operations have outgrown spreadsheets and manual processes.',
       founder: { '@id': personId },
@@ -57,7 +60,8 @@ const jsonLd = {
         'Multi-tenancy',
         'API design',
       ],
-      sameAs: PROFILES,
+      // Instagram es la cuenta del estudio, no la personal: va solo acá.
+      sameAs: [...PROFILES, 'https://www.instagram.com/francoseilersoftware/'],
     },
     {
       /* La persona sigue existiendo en el grafo, pero como fundador del

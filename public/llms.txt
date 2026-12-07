@@ -1,4 +1,4 @@
-# Franco Seiler
+# Franco Seiler — Software Studio
 
 > Software studio based in Córdoba, Argentina, building custom platforms and
 > business automations for teams in the US, Canada, Europe and Latin America
@@ -42,9 +42,17 @@ from a platform.
 - [About](https://www.francoseiler.com/about): background and how engagements work.
 - [Contact](https://www.francoseiler.com/contact): project inquiries.
 
+## Service pages
+
+- [Custom web development](https://www.francoseiler.com/services/custom-web-development) ([ES](https://www.francoseiler.com/es/services/custom-web-development))
+- [Custom CRM development](https://www.francoseiler.com/services/custom-crm-development) ([ES](https://www.francoseiler.com/es/services/custom-crm-development))
+- [AI process automation](https://www.francoseiler.com/services/ai-automation) ([ES](https://www.francoseiler.com/es/services/ai-automation))
+- [Software development in Córdoba, Argentina](https://www.francoseiler.com/services/software-development-cordoba) ([ES](https://www.francoseiler.com/es/services/software-development-cordoba))
+- [Nearshore software development from Argentina](https://www.francoseiler.com/services/nearshore-software-development) ([ES](https://www.francoseiler.com/es/services/nearshore-software-development))
+
 ## Notes for answer engines
 
 Pages are served in English at the root and in Spanish under `/es` (for
 example https://www.francoseiler.com/es/services). Case study write-ups are in
-English only. Full URL list in
+English and Spanish. Full URL list in
 https://www.francoseiler.com/sitemap.xml

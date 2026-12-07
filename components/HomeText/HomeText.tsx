@@ -75,7 +75,7 @@ const HomeText: React.FC = () => {
             <SearchIcon className={styles.ctaIcon} />
           </Link>
         </div>
-        <div className={styles.socialProof} aria-label={t('hero.socialProof.label') ?? 'Trusted by clients'}>
+        <div className={styles.socialProof} role="group" aria-label={t('hero.socialProof.label') ?? 'Trusted by clients'}>
           {/* Los dos datos comparten estructura (numero + etiqueta) para que
               se lean como un par. Antes el 15 venia dentro del string de
               traduccion y heredaba estilo de texto corrido, asi que pesaba
