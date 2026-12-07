@@ -59,8 +59,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // que es lo que alguien busca; el nombre del cliente solo no lo busca nadie.
   // Si no entra en ~65 caracteres se corta en el resultado, así que queda el
   // título corto.
-  const withSubtitle = subtitle && `${name}: ${subtitle} | ${label}`;
-  const title = withSubtitle && withSubtitle.length <= 65 ? withSubtitle : `${name} | ${label}`;
+  // Si con la etiqueta no entra, se saca la etiqueta y NO el subtítulo: el
+  // nombre del cliente solo ("Arventa") no posiciona por nada. Un título largo
+  // Google lo corta en pantalla, pero las palabras igual cuentan.
+  const withLabel = subtitle && `${name}: ${subtitle} | ${label}`;
+  const title = !subtitle
+    ? `${name} | ${label}`
+    : withLabel && withLabel.length <= 65
+      ? withLabel
+      : `${name}: ${subtitle}`;
 
   // Todos los case studies están traducidos en locales/es, así que cada idioma
   // es su propia canonical y las dos versiones se declaran como alternates.

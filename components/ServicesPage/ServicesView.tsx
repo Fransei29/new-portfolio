@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import ClientLayout from '../ClientLayout/ClientLayout';
 import CallToAction from '../CallToAction/CallToAction';
-import { useLocalePath } from '../../contexts/LanguageContext';
+import { useLanguage, useLocalePath } from '../../contexts/LanguageContext';
 import type { ServicesPageContent } from '../../lib/servicesContent';
 import styles from './ServicesView.module.scss';
 import '../../app/styles/utilities.scss';
@@ -39,8 +39,19 @@ interface Props {
   initialContent: ServicesPageContent;
 }
 
+/* Servicio de la grilla → su página de búsqueda (/services/<slug>). Enlace
+   interno para SEO: el texto del link es el H1 de la página destino. */
+const LANDING_FOR: Record<string, { slug: string; es: string; en: string }> = {
+  aiIntegration: { slug: 'ai-automation', es: 'Automatización de procesos con IA para empresas', en: 'AI process automation for businesses' },
+  businessAutomation: { slug: 'ai-automation', es: 'Automatización de procesos con IA para empresas', en: 'AI process automation for businesses' },
+  webDevelopment: { slug: 'custom-web-development', es: 'Página web a medida para empresas', en: 'Custom web development for businesses' },
+  webApplications: { slug: 'custom-crm-development', es: 'Sistema de gestión y CRM a medida para empresas', en: 'Custom CRM development for businesses' },
+  ecommerceSolutions: { slug: 'custom-web-development', es: 'Página web a medida para empresas', en: 'Custom web development for businesses' },
+};
+
 export default function ServicesView({ initialContent }: Props) {
   const toLocale = useLocalePath();
+  const { language: lang } = useLanguage();
   const [content, setContent] = useState(initialContent);
   /* El detalle no scrollea: es un panel fijo debajo de la grilla que cambia
      según la tarjeta activa. Arranca en el primer servicio para que el panel
@@ -198,6 +209,16 @@ export default function ServicesView({ initialContent }: Props) {
                       <span className={styles.fitLabel}>{labels.fitLabel}</span>
                       <p className={styles.fitText}>{service.fit}</p>
                     </div>
+
+                    {LANDING_FOR[service.key] && (
+                      <Link
+                        href={toLocale(`/services/${LANDING_FOR[service.key].slug}`)}
+                        className={styles.landingLink}
+                      >
+                        {lang === 'es' ? LANDING_FOR[service.key].es : LANDING_FOR[service.key].en}
+                        <ArrowRight size={14} />
+                      </Link>
+                    )}
 
                     <div className={styles.footRow}>
                       <ul className={styles.stackList} aria-label={labels.stackLabel}>

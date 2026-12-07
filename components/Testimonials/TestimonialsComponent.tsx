@@ -190,7 +190,7 @@ export default function Testimonials() {
         )}
 
         <div className={styles.cardHeader}>
-          <div className={styles.rating} aria-label={`${rating} out of 5 stars`}>
+          <div className={styles.rating} role="img" aria-label={`${rating} out of 5 stars`}>
             {Array.from({ length: 5 }).map((_, i) => (
               <Star
                 key={i}

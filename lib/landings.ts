@@ -143,7 +143,7 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: '¿Cuánto tarda en estar online?',
-            a: 'Entre 1 y 3 semanas para una landing, y entre 6 y 12 para una web con pagos, panel o integraciones.',
+            a: 'Entre 1 y 3 semanas para una landing, y entre 2 y 4 para una web con pagos, panel o integraciones. Los proyectos de mayor alcance pueden requerir más tiempo; el plazo final queda definido en la propuesta.',
           },
           {
             q: '¿Puedo cargar el contenido yo?',
@@ -201,7 +201,7 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: 'How long until it is live?',
-            a: '1 to 3 weeks for a landing page, and 6 to 12 for a site with payments, an admin panel or integrations.',
+            a: '1 to 3 weeks for a landing page, and 2 to 4 for a site with payments, an admin panel or integrations. Larger projects may require more time; the final timeline is set in the proposal.',
           },
           {
             q: 'Can my team update the content?',
@@ -285,7 +285,7 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: '¿Cuánto tarda una automatización?',
-            a: 'Una automatización puntual lleva entre 1 y 3 semanas. Una plataforma completa, entre 6 y 12.',
+            a: 'Una automatización puntual lleva entre 1 y 3 semanas. Una plataforma completa, entre 2 y 4. Los proyectos de mayor alcance pueden requerir más tiempo; el plazo final queda definido en la propuesta.',
           },
           {
             q: '¿Qué pasa con los datos de mi empresa?',
@@ -356,11 +356,138 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: 'How long does an automation take?',
-            a: 'A focused automation takes 1 to 3 weeks. A full platform, 6 to 12.',
+            a: 'A focused automation takes 1 to 3 weeks. A full platform, 2 to 4. Larger projects may require more time; the final timeline is set in the proposal.',
           },
           {
             q: 'What happens with our data?',
             a: 'We define with you which data the AI uses and where it is stored. Service accounts and API keys are in your company’s name.',
+          },
+          OWNERSHIP_EN,
+        ],
+      },
+    },
+  },
+
+  // ------------------------------------------------------------- CRM
+  // Búsquedas con demanda (2026-12-05): "custom crm development" (EN) y
+  // "sistema de gestión a medida" / "software de gestión para empresas" (ES).
+  {
+    slug: 'custom-crm-development',
+    cases: ['comply-dq', 'lexmax', 'home-trades-online'],
+    serviceType: 'Custom CRM and management system development',
+    content: {
+      es: {
+        meta: {
+          title: 'Sistema de Gestión y CRM a Medida para Empresas | Franco Seiler',
+          description:
+            'Desarrollamos sistemas de gestión y CRM a medida: clientes, pedidos, stock, turnos y documentación en una sola plataforma, con roles, reportes e integraciones.',
+        },
+        name: 'Sistemas de gestión y CRM a medida',
+        h1: 'Sistema de gestión y CRM a medida para empresas',
+        lead: 'Desarrollamos sistemas de gestión y CRM a medida para empresas que ya no entran en planillas ni en un software genérico. Reunimos clientes, pedidos, stock, turnos o documentación en una sola plataforma web, con los permisos, reportes e integraciones que necesita tu equipo. Precio cerrado antes de empezar y el código queda a nombre de tu empresa.',
+        cta: 'Contanos cómo trabaja tu equipo',
+        blocksTitle: 'Qué puede incluir tu sistema',
+        blocks: [
+          {
+            title: 'Clientes y ventas',
+            text: 'Fichas de clientes, oportunidades, presupuestos e historial de cada contacto, con el embudo de venta que usa tu empresa.',
+          },
+          {
+            title: 'Operación diaria',
+            text: 'Pedidos, stock, turnos, expedientes o documentación, con estados, vencimientos y avisos automáticos.',
+          },
+          {
+            title: 'Roles y permisos',
+            text: 'Cada persona ve y edita lo que le corresponde. Varias sucursales o empresas pueden convivir en la misma plataforma.',
+          },
+          {
+            title: 'Reportes y tableros',
+            text: 'Indicadores en tiempo real y exportaciones a Excel o PDF para la dirección y el contador.',
+          },
+          {
+            title: 'Integraciones',
+            text: 'Mercado Pago, Stripe, Gmail, Telegram y los sistemas que ya usás.',
+          },
+        ],
+        stepsTitle: 'Cómo trabajamos',
+        steps: STEPS_ES,
+        casesTitle: 'Sistemas que desarrollamos',
+        faqTitle: 'Preguntas frecuentes',
+        faqSubtitle: 'Plazos, migración de datos y qué queda a tu nombre.',
+        faq: [
+          {
+            q: '¿Cuándo conviene un sistema a medida?',
+            a: 'Cuando tu equipo resuelve el trabajo con varias planillas y herramientas sueltas, cuando un software genérico te obliga a cambiar cómo trabajás, o cuando pagás licencias por usuario que crecen con la empresa.',
+          },
+          {
+            q: '¿Cuánto tarda en estar funcionando?',
+            a: 'Una primera versión con las funciones principales suele estar lista en 2 a 4 semanas. Los proyectos de mayor alcance pueden requerir más tiempo; el plazo final queda definido en la propuesta. Después se suman módulos por etapas, con el sistema ya en uso.',
+          },
+          {
+            q: '¿Pueden pasar los datos de nuestras planillas o del sistema actual?',
+            a: 'Sí. Importamos clientes, productos e historial desde Excel, Google Sheets o la base de datos del sistema anterior.',
+          },
+          {
+            q: '¿Se puede usar desde el celular?',
+            a: 'Sí. Es una plataforma web que funciona en computadora, tablet y celular, sin instalar nada.',
+          },
+          OWNERSHIP_ES,
+        ],
+      },
+      en: {
+        meta: {
+          title: 'Custom CRM Development for Businesses | Franco Seiler',
+          description:
+            'Custom CRM and business management systems: clients, orders, inventory, bookings and documents in one platform, with roles, reports and integrations.',
+        },
+        name: 'Custom CRM development',
+        h1: 'Custom CRM development for businesses',
+        lead: 'We build custom CRMs and business management systems for companies that have outgrown spreadsheets and off-the-shelf tools. Clients, orders, inventory, bookings or documents live in one web platform, with the permissions, reports and integrations your team needs. Fixed price before we start, and the code belongs to your company.',
+        cta: 'Tell us how your team works',
+        blocksTitle: 'What your system can include',
+        blocks: [
+          {
+            title: 'Clients and sales',
+            text: 'Client records, deals, quotes and the full history of every contact, following your own sales pipeline.',
+          },
+          {
+            title: 'Daily operations',
+            text: 'Orders, inventory, bookings, case files or documents, with statuses, expiry dates and automatic alerts.',
+          },
+          {
+            title: 'Roles and permissions',
+            text: 'Each person sees and edits what they should. Several branches or companies can share the same platform.',
+          },
+          {
+            title: 'Reports and dashboards',
+            text: 'Live metrics and Excel or PDF exports for management and accounting.',
+          },
+          {
+            title: 'Integrations',
+            text: 'Stripe, Gmail, Telegram and the tools you already use.',
+          },
+        ],
+        stepsTitle: 'How we work',
+        steps: STEPS_EN,
+        casesTitle: 'Systems we built',
+        faqTitle: 'Frequently asked questions',
+        faqSubtitle: 'Timelines, data migration and what you own.',
+        faq: [
+          {
+            q: 'When does a custom CRM make sense?',
+            a: 'When your team runs the business across several spreadsheets and disconnected tools, when an off-the-shelf product forces you to change how you work, or when per-seat licenses keep growing with the company.',
+          },
+          {
+            q: 'How long until it is running?',
+            a: 'A first version with the core features is usually ready in 2 to 4 weeks. Larger projects may require more time; the final timeline is set in the proposal. More modules are added in stages while the system is already in use.',
+          },
+          {
+            q: 'Can you migrate our current data?',
+            a: 'Yes. We import clients, products and history from Excel, Google Sheets or your current system’s database.',
+          },
+          {
+            q: 'Does it work on mobile?',
+            a: 'Yes. It is a web platform that runs on desktop, tablet and phone with nothing to install.',
           },
           OWNERSHIP_EN,
         ],

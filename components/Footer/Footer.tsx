@@ -15,6 +15,15 @@ const SOCIALS = [
   { href: 'https://github.com/Fransei29', label: 'GitHub', Icon: FaGithub },
 ];
 
+// Enlaces a las páginas de servicio (SEO: sin esto quedaban huérfanas).
+const SERVICE_LINKS = [
+  { slug: 'custom-web-development', es: 'Páginas web a medida', en: 'Custom web development' },
+  { slug: 'custom-crm-development', es: 'Sistemas de gestión a medida', en: 'Custom CRM development' },
+  { slug: 'ai-automation', es: 'Automatización con IA', en: 'AI process automation' },
+  { slug: 'software-development-cordoba', es: 'Software a medida en Córdoba', en: 'Software development in Córdoba' },
+  { slug: 'nearshore-software-development', es: 'Desarrollo nearshore', en: 'Nearshore software development' },
+];
+
 const Footer = () => {
   const { t, language } = useLanguage();
   const toLocale = useLocalePath();
@@ -93,6 +102,18 @@ const Footer = () => {
               YouTube
               <ArrowUpRight size={13} aria-hidden />
             </a>
+          </nav>
+        </div>
+
+        {/* Services Section */}
+        <div className={styles.navSection}>
+          <h3 className={styles.sectionTitle}>{language === 'es' ? 'Servicios' : 'Services'}</h3>
+          <nav className={styles.navLinks} aria-label={language === 'es' ? 'Servicios' : 'Services'}>
+            {SERVICE_LINKS.map((s) => (
+              <Link key={s.slug} href={toLocale(`/services/${s.slug}`)} className={styles.navLink}>
+                {language === 'es' ? s.es : s.en}
+              </Link>
+            ))}
           </nav>
         </div>
 

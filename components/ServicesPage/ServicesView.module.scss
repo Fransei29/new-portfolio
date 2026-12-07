@@ -661,3 +661,20 @@
 .panel[hidden] {
   display: none;
 }
+
+// Enlace a la página de búsqueda del servicio (/services/<slug>), SEO interno.
+.landingLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--lila-corporativo);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
