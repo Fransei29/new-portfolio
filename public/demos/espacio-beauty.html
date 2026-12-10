@@ -1022,6 +1022,39 @@ html[data-theme="dark"] .rc-chip{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.rc-main{animation:none}.rc-ck circle,.rc-ck path{animation:none;stroke-dashoffset:0}.rc-t{transition:none}}
 
 .rc-first{margin:12px 0 0;font-size:14px;color:var(--muted)}.rc-first button{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.rc-first button:hover{text-decoration-thickness:2px}
+/* Detalle de conversación del chatbot */
+.cd{display:flex;flex-direction:column;gap:14px}
+.cd-top{display:flex;align-items:center;gap:12px}
+.cd-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--tint);color:var(--deep);font-weight:600;font-size:14px}
+.cd-av svg{width:20px;height:20px}
+.cd-tags{display:flex;flex-wrap:wrap;gap:6px}
+.cd-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:var(--ink)}
+.cd-tag.lead,.cd-tag.buy,.cd-tag.pos{background:rgba(31,157,90,.1);color:var(--wa)}
+.cd-tag.cli{background:var(--tint);color:var(--deep)}
+.cd-tag.wa{background:rgba(46,119,188,.1);color:var(--info)}
+.cd-meta{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:13px;color:var(--muted)}
+.cd-meta span{display:flex;align-items:center;gap:8px}
+.cd-meta svg{width:15px;height:15px;color:var(--deep)}
+.cd-card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--paper);display:flex;flex-direction:column;gap:12px}
+.cd-card h4{display:flex;align-items:center;gap:10px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
+.cd-card p{margin:0;font-size:14px;line-height:1.55;color:var(--ink)}
+.cd-hi{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--deep);flex:none}
+.cd-hi.sum{background:rgba(214,120,90,.12);color:#c2603f}
+.cd-hi svg{width:16px;height:16px}
+.cd-f{display:flex;align-items:center;gap:12px}
+.cd-f small{display:block;font-size:11.5px;color:var(--muted)}
+.cd-f b{display:block;font-weight:500;font-size:14px}
+.cd-i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--muted);flex:none}
+.cd-i svg{width:15px;height:15px}
+.cd-chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+.cd-chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:var(--soft);font-size:12px;color:var(--muted)}
+.cd-chip svg{width:13px;height:13px}
+.cd-msgs{border-radius:12px;flex:none}
+/* Puntos: marca de agua en el espacio libre */
+.pts-ben{display:flex;flex-direction:column}
+.pts-wm{flex:1;display:grid;place-items:center;padding:24px;min-height:0;pointer-events:none}
+.pts-wm svg{width:min(200px,55%);height:auto;opacity:.06;filter:grayscale(1)}
+@media (max-width:1240px){.pts-wm{display:none}}
 </style>
 </head>
 <body>
@@ -1451,6 +1484,18 @@ S.convs = [
   { n: 'Visitante de Instagram', at: new Date(Date.now() - 26 * 3600e3), res: 'wa', msgs: [['u', 'tienen turno para mañana a la tarde en belgrano?'], ['b', 'Los turnos se coordinan por WhatsApp con la sede. Te paso con Belgrano así te dicen la disponibilidad.']] },
   { n: 'Paula Giménez', at: new Date(Date.now() - 30 * 3600e3), res: 'bot', msgs: [['u', 'el full access se puede usar en las dos sedes?'], ['b', 'Sí, todas las membresías se usan en Microcentro y en Belgrano, indistintamente.']] },
 ];
+
+S.convs.splice(1, 0, { n: 'Sofía Ramírez', at: new Date(Date.now() - 41 * 60e3), res: 'lead', msgs: [['u', 'hola! me interesa el Beauty Skin Pass, sirve para manchas?'], ['b', 'Sí. Las manchas se trabajan dentro del Beauty Skin Pass, y en la evaluación inicial la profesional arma el plan según tu piel. ¿Querés que alguien del equipo te contacte para asesorarte?'], ['u', 'sí porfa'], ['b', '¡Genial! ¿Me dejás tu nombre, un email y un celular?'], ['u', 'Sofía Ramírez, sofi.ramirez@gmail.com, 11 5555-0142'], ['b', 'Gracias, Sofía. ¿Preferís que te escriban por WhatsApp o que te llamen? ¿En qué horario?'], ['u', 'whatsapp a la tarde'], ['b', 'Listo. Quedaste registrada y el equipo te escribe por WhatsApp hoy a la tarde.']] });
+// Detalle de cada conversación: lo arma el asistente al cerrarla.
+[
+  { tags: [['buy', 'Quiere comprar'], ['pos', 'Tono positivo']], sum: 'Preguntó el precio del Body Beauty Pass y si los tratamientos duelen. El asistente le pasó el valor con la promo, las cuotas y las sesiones incluidas, y le explicó cómo se ajusta la primera sesión. Terminó agradeciendo.', topic: 'Precio del Body Beauty Pass', interest: 'Body Beauty Pass', loc: 'Palermo, CABA', dev: 'Celular · iOS · Instagram', dur: 2, src: 'Instagram' },
+  { tags: [['lead', 'Potencial cliente'], ['buy', 'Quiere comprar'], ['pos', 'Tono positivo']], sum: 'Consultó si el Beauty Skin Pass sirve para tratar manchas. El asistente le confirmó que sí y le ofreció que la contacten. Dejó nombre, email y celular, y pidió que le escriban por WhatsApp a la tarde. Quedó guardada como potencial cliente.', topic: 'Beauty Skin Pass para manchas', email: 'sofi.ramirez@gmail.com', tel: '11 5555-0142', pref: 'WhatsApp, a la tarde', interest: 'Beauty Skin Pass', loc: 'Belgrano, CABA', dev: 'Celular · Android · Chrome', dur: 4, src: 'Google' },
+  { tags: [['cli', 'Ya es cliente'], ['neu', 'Tono neutro']], sum: 'Quería saber cuántas sesiones de presoterapia le quedan. El asistente le indicó que lo ve en Mi cuenta, con el detalle por tratamiento y el vencimiento, y le ofreció coordinar por WhatsApp.', topic: 'Sesiones restantes', interest: 'Beauty Full Access', loc: 'Microcentro, CABA', dev: 'Computadora · Windows · Chrome', dur: 1, src: 'Directo' },
+  { tags: [['wa', 'Pasó a WhatsApp'], ['neu', 'Tono neutro']], sum: 'Preguntó si hacen botox. El asistente no tenía esa respuesta cargada y lo derivó al WhatsApp del centro. Conviene sumar la respuesta en la Base de conocimiento.', topic: 'Tratamiento no cargado (botox)', loc: 'Caballito, CABA', dev: 'Celular · iOS · Safari', dur: 1, src: 'Google' },
+  { tags: [['buy', 'Quiere comprar'], ['pos', 'Tono positivo']], sum: 'Preguntó si puede pagar por transferencia. El asistente le explicó que al finalizar la compra ve el CBU y el alias, y que sube el comprobante para que se confirme en el día.', topic: 'Pago por transferencia', interest: 'Beauty Skin Pass', loc: 'Villa Urquiza, CABA', dev: 'Celular · Android · Chrome', dur: 1, src: 'Instagram' },
+  { tags: [['wa', 'Pasó a WhatsApp'], ['neu', 'Tono neutro']], sum: 'Buscaba turno para mañana a la tarde en Belgrano. Como los turnos se coordinan con cada sede, el asistente lo derivó al WhatsApp de Belgrano.', topic: 'Turno en Belgrano', loc: 'Núñez, CABA', dev: 'Celular · iOS · Instagram', dur: 1, src: 'Instagram' },
+  { tags: [['cli', 'Ya es cliente'], ['pos', 'Tono positivo']], sum: 'Consultó si el Beauty Full Access se puede usar en las dos sedes. El asistente le confirmó que todas las membresías sirven en Microcentro y en Belgrano.', topic: 'Uso en las dos sedes', interest: 'Beauty Full Access', loc: 'Recoleta, CABA', dev: 'Computadora · macOS · Safari', dur: 1, src: 'Directo' },
+].forEach((d, i) => Object.assign(S.convs[i], d));
 
 // ─── Contenido de la web ─────────────────────────────────────────────────────
 S.web = {
@@ -2252,9 +2297,9 @@ VIEWS.puntos = () => {
       <div class="card kpi"><span class="lbl">Beneficios activos</span><span class="v">${S.beneficios.filter((b) => b.on).length}</span><span class="d">De ${S.beneficios.length} cargados</span></div>
     </div>
     <div class="grid g2">
-      <div class="card flush"><div class="ch"><div><h3>Beneficios para canjear</h3><small>Los que ve el cliente en Mi cuenta</small></div><button class="btn sm" data-addb>${ic('plus')}Nuevo beneficio</button></div><div class="cb benef">
+      <div class="card flush pts-ben"><div class="ch"><div><h3>Beneficios para canjear</h3><small>Los que ve el cliente en Mi cuenta</small></div><button class="btn sm" data-addb>${ic('plus')}Nuevo beneficio</button></div><div class="cb benef">
         ${S.beneficios.map((b, i) => `<div class="li"><span class="av pt">${ic('gift')}</span><span class="t"><b>${esc(b.n)}</b><span>${esc(b.d)}</span></span><span class="r" style="font-weight:600">${fmtN(b.pts)} pts</span><button class="btn sm ghost icon" data-eb="${i}" aria-label="Editar">${ic('pen')}</button><button class="tg" role="switch" aria-checked="${b.on}" data-tb="${i}" aria-label="Activo"></button></div>`).join('')}
-      </div></div>
+      </div><div class="pts-wm" aria-hidden="true">${markSVG()}</div></div>
       <div style="display:flex;flex-direction:column;gap:16px">
         <div class="card flush"><div class="ch"><div><h3>Cómo se suman</h3><small>Se aplica a las compras nuevas</small></div></div>
           <div class="blk"><div class="f2"><div class="field"><label for="rPm">Puntos por cada $ 1.000</label><input class="input num" id="rPm" type="number" min="0" step="0.5" value="${S.regla.porMil}"></div><div class="field"><label for="rTx">Multiplicador de Full Access</label><select class="input" id="rTx">${[1, 1.5, 2, 3].map((n) => `<option value="${n}" ${n === S.regla.totalX ? 'selected' : ''}>${n === 1 ? 'Igual que el resto' : 'x' + String(n).replace('.', ',')}</option>`).join('')}</select></div></div>
@@ -2428,7 +2473,7 @@ function renderBot(mode) {
     <div class="card flush"><div class="ch"><div><h3>Respuestas</h3><small>${plural(S.kb.length, 'respuesta', 'respuestas')} · ordenadas por las más usadas</small></div><button class="btn sm pri" data-addk>${ic('plus')}Nueva respuesta</button></div><div>
       ${S.kb.slice().sort((a, b) => b.hits - a.hits).map((k) => `<button class="kbrow" data-k="${k.id}"><span class="t"><b>${esc(k.q)}</b><p>${esc(k.a)}</p><span class="kw">${k.k.map((w) => `<span>${esc(w)}</span>`).join('')}</span></span><span class="r" style="text-align:right;font-size:12.5px;color:var(--muted);white-space:nowrap">${fmtN(k.hits)} veces<br>${k.auto ? `<span class="tag" style="margin-top:6px">${ic('zap')}Con datos de ${k.auto === 'sedes' ? 'Sedes' : 'Membresías'}</span>` : k.on ? '' : '<span class="pill plain" style="margin-top:6px">Apagada</span>'}</span></button>`).join('')}
     </div></div>`;
-  else left = `<div class="card flush"><div class="ch"><div><h3>Conversaciones recientes</h3><small>Las que el bot no pudo resolver pasan a WhatsApp de la sede</small></div></div><div>${S.convs.map((v, i) => `<button class="conv" data-cv="${i}"><span class="av sm pt">${ic(v.n.startsWith('Visitante') ? 'globe' : 'user')}</span><span class="t"><b>${esc(v.n)}</b><p>${esc(v.msgs[0][1])}</p></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><time>${relAt(v.at)}</time>${v.res === 'bot' ? '<span class="pill ok">Resuelta por el bot</span>' : '<span class="pill info">Pasó a WhatsApp</span>'}</span></button>`).join('')}</div></div>`;
+  else left = `<div class="card flush"><div class="ch"><div><h3>Conversaciones recientes</h3><small>Las que el bot no pudo resolver pasan a WhatsApp de la sede</small></div></div><div>${S.convs.map((v, i) => `<button class="conv" data-cv="${i}"><span class="av sm pt">${ic(v.n.startsWith('Visitante') ? 'globe' : 'user')}</span><span class="t"><b>${esc(v.n)}</b><p>${esc(v.msgs[0][1])}</p></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><time>${relAt(v.at)}</time>${resPill(v)}</span></button>`).join('')}</div></div>`;
   $('#view').innerHTML = `<div class="wrap">
     ${mode === 'base' ? head('Base de conocimiento', 'Todo lo que sabe el chatbot. Cargás una pregunta con su respuesta y el bot la usa al instante; probalo a la derecha.') : head('Chatbot', 'El asistente de la web responde las dudas de siempre a cualquier hora y, si no sabe, deriva a WhatsApp.')}
     ${mode === 'base' ? '' : `<div class="grid g3">
@@ -2448,7 +2493,35 @@ function renderBot(mode) {
   $$('[data-q]').forEach((b) => b.onclick = () => say(b.dataset.q));
   $$('[data-k]').forEach((b) => b.onclick = () => kbModal(S.kb.find((k) => k.id === b.dataset.k)));
   $('[data-addk]') && ($('[data-addk]').onclick = () => kbModal(null));
-  $$('[data-cv]').forEach((b) => b.onclick = () => { const v = S.convs[+b.dataset.cv]; openDrawer(esc(v.n), `<div class="row">${v.res === 'bot' ? '<span class="pill ok">Resuelta por el bot</span>' : '<span class="pill info">Pasó a WhatsApp</span>'}<span class="hint">${relAt(v.at)}</span></div><div class="msgs" style="border-radius:14px;flex:none">${v.msgs.map(([w, t]) => `<div class="msg ${w}">${esc(t)}</div>`).join('')}</div>${v.res === 'wa' ? '<p class="hint">Cuando el bot no sabe, ofrece seguir por WhatsApp con la sede. Si la pregunta se repite, conviene sumarla en Base de conocimiento.</p>' : ''}`, v.res === 'wa' ? `<button class="btn pri" data-learn>${ic('plus')}Crear respuesta con esta pregunta</button>` : ''); $('#dFoot [data-learn]') && ($('#dFoot [data-learn]').onclick = () => { closeDrawer(); kbModal(null, v.msgs[0][1]); }); });
+  $$('[data-cv]').forEach((b) => b.onclick = () => convDetail(S.convs[+b.dataset.cv]));
+}
+const resPill = (v) => v.res === 'lead' ? '<span class="pill ok">Potencial cliente</span>' : v.res === 'bot' ? '<span class="pill ok">Resuelta por el bot</span>' : '<span class="pill info">Pasó a WhatsApp</span>';
+Object.assign(ICONS, {
+  spark: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M12 7.5c.6 2.6 1.9 3.9 4.5 4.5-2.6.6-3.9 1.9-4.5 4.5-.6-2.6-1.9-3.9-4.5-4.5 2.6-.6 3.9-1.9 4.5-4.5z"/>',
+  chat: '<path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
+  device: '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/>',
+});
+function convDetail(v) {
+  const ini = v.n.startsWith('Visitante') ? ic('globe') : esc(v.n.split(' ').map((w) => w[0]).slice(0, 2).join(''));
+  const start = new Date(v.at.getTime() - (v.dur || 1) * 60e3);
+  const row = (i, l, val) => val ? `<div class="cd-f"><span class="cd-i">${ic(i)}</span><span><small>${l}</small><b>${esc(val)}</b></span></div>` : '';
+  const chip = (i, t) => `<span class="cd-chip">${ic(i)}${esc(t)}</span>`;
+  const body = `<div class="cd">
+    <div class="cd-top"><span class="cd-av">${ini}</span><div class="cd-tags">${(v.tags || []).map(([k, t]) => `<span class="cd-tag ${k}">${esc(t)}</span>`).join('')}</div></div>
+    <div class="cd-meta"><span>${ic('clock')}Empezó ${relAt(start)} · ${plural(v.msgs.length, 'mensaje', 'mensajes')}</span><span>${ic('chat')}Último mensaje ${relAt(v.at)}</span></div>
+    ${v.sum ? `<section class="cd-card"><h4><span class="cd-hi sum">${ic('spark')}</span>Resumen</h4><p>${esc(v.sum)}</p></section>` : ''}
+    <section class="cd-card"><h4><span class="cd-hi">${ic('chat')}</span>Sobre esta conversación</h4>
+      ${row('chat', 'Tema', v.topic)}${row('card', 'Membresía de interés', v.interest)}${row('mail', 'Email', v.email)}${row('phone', 'Celular', v.tel)}${row('wa', 'Prefiere que lo contacten por', v.pref)}
+      <div class="cd-chips">${[v.loc && chip('pin', v.loc), v.dev && chip('device', v.dev), chip('timer', `${v.dur || 1} min`), v.src && chip('link', `Llegó desde ${v.src}`)].filter(Boolean).join('')}</div>
+    </section>
+    <section class="cd-card"><h4><span class="cd-hi">${ic('bot')}</span>Conversación</h4><div class="msgs cd-msgs">${v.msgs.map(([w, t]) => `<div class="msg ${w}">${esc(t)}</div>`).join('')}</div></section>
+  </div>`;
+  const foot = v.res === 'wa' ? `<button class="btn pri" data-learn>${ic('plus')}Crear respuesta con esta pregunta</button>`
+    : v.tel ? `<button class="btn pri" data-wa>${ic('wa')}Escribir por WhatsApp</button>` : '';
+  openDrawer(esc(v.n), body, foot);
+  $('#dFoot [data-learn]') && ($('#dFoot [data-learn]').onclick = () => { closeDrawer(); kbModal(null, v.msgs[0][1]); });
+  $('#dFoot [data-wa]') && ($('#dFoot [data-wa]').onclick = () => toast(`En la versión real se abre el chat con ${esc(v.n.split(' ')[0])}`));
 }
 VIEWS.chatbot = () => renderBot('chat');
 VIEWS.base = () => renderBot('base');
