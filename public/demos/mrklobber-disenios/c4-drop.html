@@ -136,6 +136,48 @@ body .ft{margin-top:72px;padding-top:56px}.ft .legal{margin-top:40px}.ft .cols{g
 .toast{bottom:calc(16px + env(safe-area-inset-bottom))}
 }
 .fade{animation:fd .5s cubic-bezier(.2,.8,.2,1)}@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* shopping assistant */
+.cb{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:55;font-family:var(--f-text)}
+.cb-fab{position:relative;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 18px 0 20px;border-radius:var(--r-btn);background:var(--btn);color:var(--btn-ink);font:500 14px/1 var(--f-text);letter-spacing:0;box-shadow:0 14px 34px -12px rgba(0,0,0,.45),0 0 0 1px rgba(127,127,127,.18);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.cb-fab:hover{transform:translateY(-2px)}}.cb-fab svg{width:21px;height:21px;flex:none}
+.cb-dot{position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#3fb56b;box-shadow:0 0 0 2px var(--bg)}
+.cb.open .cb-fab{visibility:hidden}
+.cb-fab{transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s}.cb.cb-away .cb-fab{opacity:0;transform:translateY(10px) scale(.92);pointer-events:none}
+.cb-panel{position:absolute;right:0;bottom:0;width:min(390px,calc(100vw - 40px));height:min(620px,calc(100dvh - 110px));display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:calc(var(--r-card) + 8px);overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.55);transform-origin:bottom right;animation:cbIn .35s cubic-bezier(.2,.8,.2,1)}
+.cb-panel[hidden]{display:none}.cb-panel:focus{outline:none}
+@keyframes cbIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.cb-hd{display:flex;align-items:center;gap:12px;padding:14px 10px 14px 16px;border-bottom:1px solid var(--line);flex:none}
+.cb-av{position:relative;width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:var(--r-btn);background:var(--btn);color:var(--btn-ink);font:600 12px/1 var(--f-text);letter-spacing:.02em}
+.cb-av::after{content:"";position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:#3fb56b;box-shadow:0 0 0 2px var(--panel)}
+.cb-tt{min-width:0;line-height:1.3}.cb-tt b{display:block;font-size:15px;font-weight:600}.cb-tt small{display:block;font-size:12.5px;color:var(--mu)}
+.cb-x{margin-left:auto;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--ink2)}@media(hover:hover){.cb-x:hover{background:var(--hover)}}.cb-x svg{width:20px;height:20px}
+.cb-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
+.cb-m{max-width:88%;padding:10px 14px;border-radius:calc(var(--r-in) * 1.4);font-size:14.5px;line-height:1.5;overflow-wrap:anywhere;animation:cbM .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes cbM{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cb-m.b{align-self:flex-start;background:var(--chip);color:var(--ink);border-bottom-left-radius:3px}
+.cb-m.u{align-self:flex-end;background:var(--btn);color:var(--btn-ink);border-bottom-right-radius:3px}
+.cb-typ{display:inline-flex;gap:4px;padding:15px 16px}.cb-typ i{width:6px;height:6px;border-radius:50%;background:var(--mu);animation:cbT 1s infinite}.cb-typ i:nth-child(2){animation-delay:.15s}.cb-typ i:nth-child(3){animation-delay:.3s}
+@keyframes cbT{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.cb-ps{display:grid;gap:6px;margin:10px 0 2px}
+.cb-p{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:6px 10px 6px 6px;border-radius:var(--r-in);background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}.cb-p:hover{box-shadow:inset 0 0 0 1px var(--line2)}
+.cb-p img{width:44px;height:44px;object-fit:cover;border-radius:max(2px,calc(var(--r-in) - 4px));background:var(--im-bg)}.cb-p span{min-width:0;line-height:1.3}.cb-p b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cb-p small{display:block;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-btn{display:inline-flex;align-items:center;height:36px;margin-top:10px;padding:0 14px;border-radius:var(--r-btn);background:var(--btn);color:var(--btn-ink);font-size:13px;font-weight:500}
+.cb-chips{flex:none;display:flex;gap:6px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none}.cb-chips::-webkit-scrollbar{display:none}.cb-chips:empty{display:none}
+.cb-chips button{flex:none;height:36px;padding:0 14px;border-radius:var(--r-btn);box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font-size:13px;white-space:nowrap;transition:background .2s}@media(hover:hover){.cb-chips button:hover{background:var(--hover)}}
+.cb-f{flex:none;display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cb-f input{flex:1;min-width:0;height:46px;padding:0 16px;border:0;border-radius:var(--r-btn);background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2);font-size:16px;outline:none}.cb-f input::placeholder{color:var(--mu)}.cb-f input:focus{box-shadow:inset 0 0 0 1.5px var(--ink)}.cb-f input:focus-visible{outline:none}
+.cb-f button{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:var(--r-btn);background:var(--btn);color:var(--btn-ink)}.cb-f button svg{width:20px;height:20px}
+.cb :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:900px){body[data-page=checkout] .cb{display:none}}
+@media(max-width:600px){
+.cb{right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
+.cb-fl{display:none}.cb-fab{width:52px;height:52px;padding:0;justify-content:center}
+.cb-panel{position:fixed;inset:0;width:auto;height:100%;max-height:none;border:0;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);animation-name:cbUp}
+.cb-f{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+html.cb-lock,html.cb-lock body{overflow:hidden}
+}
+@keyframes cbUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cb-panel,.cb-m{animation:none}.cb-typ i{animation:none;opacity:.6}.cb-fab{transition:none}}
 
 :root{--bg:#0c0c0b;--panel:#121211;--ink:#ecebe6;--ink2:#c9c8c1;--mu:#86857f;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.18);--hover:rgba(255,255,255,.07);--chip:#1b1b19;--field:#121211;--im-bg:#161614;--sum-bg:#121211;
 --acc:#c8d2bd;--acc-ink:#0c0c0b;--btn:#ecebe6;--btn-ink:#0c0c0b;--warn:#d9b26a;--bad:#ff7a6b;
@@ -455,4 +497,240 @@ function placeOrder(btn){
 document.body.insertAdjacentHTML('afterbegin','<div class="scrim" id="scrim" data-close></div><aside class="drawer" id="bag" aria-label="Bag"></aside><aside class="drawer left" id="menu" aria-label="Menu"><div class="dh"><span>'+SKIN.logo+'</span><button class="ib" data-close aria-label="Close">'+I.x+'</button></div><div class="db mnav">'+[['#/shop?f=new','New in'],['#/shop?g=Men','Men'],['#/shop?g=Women','Women'],['#/shop','All sneakers'],['#/shop?c=Clothing','Clothing'],['#/account','Account'],['#/account?t=saved','Saved']].map(([h,t])=>'<a href="'+h+'">'+t+'</a>').join('')+'</div></aside><aside class="drawer" id="fsheet" aria-label="Filters"><div class="dh"><h2>Filter</h2><button class="ib" data-close aria-label="Close">'+I.x+'</button></div><div class="db" style="display:grid;gap:26px;align-content:start;padding-top:20px"></div><div class="df"><button class="btn full" data-close>Show results</button></div></aside><div class="search" id="search"><div class="wrap"><div style="display:flex;gap:12px;align-items:center"><input id="q" placeholder="Search brands, models, colours" aria-label="Search" autocomplete="off"><button class="ib" data-close aria-label="Close">'+I.x+'</button></div><div id="qres" style="margin-top:26px"></div></div></div><div class="toast" id="toast" role="status"></div><div id="hdslot"></div><main id="main"></main>'+footer());
 $('#hdslot').outerHTML=header();
 route();
+
+// ── shopping assistant (demo: scripted answers from the store's own data, no AI calls) ──
+// Runs inside the storefront script, after the engine, so it shares $, LS, D, BY, left,
+// S, SH, FREE, gbp, esc, img and I. Conversations go to mk:chats for the admin panel.
+(() => {
+  const ICO = {
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17h0A2.5 2.5 0 0 1 4 14.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>'
+  };
+  const CHIPS = [['stock', 'Is my size in stock?'], ['delivery', 'Delivery & costs'], ['returns', 'Returns'], ['track', 'Track my order'], ['person', 'Talk to a person']];
+  const TOPIC = { stock: 'Stock & sizes', fit: 'Stock & sizes', delivery: 'Delivery', returns: 'Returns', track: 'Order status' };
+  const COURIER = { dpd: 'DPD Ireland', rm: 'An Post', collect: 'Collect in person' };
+  const GREET = 'Hi, I’m the Mr.Klobber assistant. I can check sizes and stock, delivery, returns and orders. What can I help you with?';
+
+  document.body.insertAdjacentHTML('beforeend', '<div class="cb" data-cb><button type="button" class="cb-fab" data-cb-open aria-expanded="false" aria-controls="cb-panel" aria-label="Questions? Ask us"><span class="cb-fl">Questions? Ask us</span>' + ICO.chat + '<span class="cb-dot" aria-hidden="true"></span></button>'
+    + '<div class="cb-panel" id="cb-panel" role="dialog" aria-labelledby="cb-t" tabindex="-1" hidden><div class="cb-hd"><span class="cb-av" aria-hidden="true">MK</span><span class="cb-tt"><b id="cb-t">Mr.Klobber assistant</b><small>Replies instantly, 24/7</small></span><button type="button" class="cb-x" data-cb-x aria-label="Close chat">' + I.x + '</button></div>'
+    + '<div class="cb-log" data-cb-log role="log" aria-live="polite"></div><div class="cb-chips" data-cb-chips></div>'
+    + '<form class="cb-f" data-cb-form autocomplete="off"><input name="m" type="text" enterkeyhint="send" maxlength="300" placeholder="Ask about sizes, delivery, orders…" aria-label="Your message"><button type="submit" aria-label="Send">' + ICO.send + '</button></form></div></div>');
+
+  const cb = $('[data-cb]'), fab = $('[data-cb-open]', cb), pn = $('#cb-panel'), log = $('[data-cb-log]', cb), chipsEl = $('[data-cb-chips]', cb), fm = $('[data-cb-form]', cb), inp = fm.m;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)'), SMALL = matchMedia('(max-width: 600px)'), FINE = matchMedia('(hover: hover) and (pointer: fine)');
+  const now = () => new Date().toISOString();
+  let C = null, mode = null, ctxP = null, started = false, startAt = null, queue = Promise.resolve();
+
+  // ── record (mk:chats, newest first) ──
+  function record(f, t) {
+    if (!C) C = { id: 'c' + Date.now(), at: startAt || now(), last: now(), src: 'store', name: '', email: '', ig: '', topic: 'Other', product: '', size: '', status: 'answered', msgs: [{ f: 'b', t: GREET, at: startAt || now() }] };
+    C.msgs.push({ f, t, at: now() }); C.last = now();
+    const L = LS.get('chats', []).filter(x => x.id !== C.id); L.unshift(C); LS.set('chats', L.slice(0, 300));
+  }
+
+  // ── rendering ──
+  const html = t => esc(t).replace(/\n/g, '<br>');
+  function bubble(f, h) { const e = document.createElement('div'); e.className = 'cb-m ' + f; e.innerHTML = h; log.appendChild(e); log.scrollTop = log.scrollHeight; return e }
+  function card(p) { return '<a class="cb-p" href="#/p/' + p.id + '"><img src="' + img(p.imgs[0]) + '" alt=""><span><b>' + esc(p.brand + ' ' + p.name) + '</b><small>' + esc(p.colour) + ' · ' + gbp(p.price) + '</small></span></a>' }
+  function setChips(list) { chipsEl.innerHTML = (list || CHIPS).map(([k, l]) => '<button type="button" data-k="' + esc(k) + '">' + esc(l) + '</button>').join(''); chipsEl.scrollLeft = 0 }
+  // r = {t: plain text, cards: [products], btn: [label, href], chips: [[k,label]]}
+  function bot(r) {
+    queue = queue.then(() => new Promise(res => {
+      const ty = bubble('b cb-typ', '<i></i><i></i><i></i>'); ty.setAttribute('aria-label', 'Typing');
+      setTimeout(() => {
+        ty.remove();
+        bubble('b', html(r.t) + (r.cards && r.cards.length ? '<div class="cb-ps">' + r.cards.slice(0, 4).map(card).join('') + '</div>' : '') + (r.btn ? '<a class="cb-btn" href="' + r.btn[1] + '">' + esc(r.btn[0]) + '</a>' : ''));
+        record('b', r.t); setChips(r.chips); log.scrollTop = log.scrollHeight; res();
+      }, RM.matches ? 350 : 500 + Math.min(400, r.t.length * 2));
+    }));
+  }
+  function user(t) { bubble('u', html(t)); record('u', t) }
+
+  // ── understanding ──
+  const norm = s => ' ' + String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9#@.\- ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  const has = (s, words) => words.some(w => s.includes(w));
+  const pname = p => p.brand + ' ' + p.name + ', ' + p.colour;
+  const words = s => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(' ').filter(w => w.length > 1 && !/^\d+$/.test(w));
+  const compact = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  function findProducts(s) {
+    const cs = compact(s);
+    const sc = D.PRODUCTS.map(p => {
+      let n = 0;
+      words(p.name).forEach(w => { if (s.includes(' ' + w + ' ')) n += 3 });
+      if (cs.includes(compact(p.name))) n += 3;
+      words(p.colour).forEach(w => { if (s.includes(' ' + w + ' ')) n += 2 });
+      if (s.includes(' ' + p.brand.toLowerCase() + ' ')) n += 1;
+      return [p, n];
+    });
+    const max = Math.max(...sc.map(x => x[1]));
+    const brand = D.PRODUCTS.find(p => s.includes(' ' + p.brand.toLowerCase() + ' '));
+    return { list: max >= 3 ? sc.filter(x => x[1] === max).map(x => x[0]) : [], brand: brand ? brand.brand : null, any: has(s, ['anything', ' any ', 'what do you', 'which pairs', 'what pairs', 'other']) };
+  }
+  function findSize(s) {
+    const t = s.replace(/omni ?9/g, ' ').replace(/p-? ?6000/g, ' ').replace(/speed ?2/g, ' ').replace(/(mk|#) ?\d+/g, ' ');
+    const m = t.match(/(?:uk|size|sz)\s*(\d{1,2}(?:\.5)?)\b/) || t.match(/(?:^|\s)(\d{1,2}(?:\.5)?)(?=\s|$)/);
+    return m ? m[1] : null;
+  }
+  function intent(s, prods, size) {
+    if (has(s, [' person', ' human', 'someone', ' agent', 'talk to', 'speak to', 'real people', 'call me', 'contact'])) return 'person';
+    if (/(mk|#) ?\d{3,5}/.test(s) || has(s, ['track', 'my order', 'where is', 'wheres', 'parcel', 'package', 'shipped', 'dispatched', 'arrive', 'order status'])) return 'track';
+    if (has(s, ['return', 'refund', 'exchange', 'swap', 'send back', 'send it back', 'money back'])) return 'returns';
+    if (has(s, ['deliver', 'shipping', ' ship ', 'courier', ' dpd', 'an post', ' post ', 'collect', 'pick up', 'pickup', 'postage', 'how long', 'free delivery'])) return 'delivery';
+    if (has(s, [' pay ', 'payment', ' card', 'klarna', 'paypal', 'apple pay', 'google pay', 'revolut', 'cash'])) return 'pay';
+    if (!size && !prods.list.length && has(s, [' fit', 'true to size', 'size guide', ' eu ', ' us ', 'half size', 'narrow', 'wide', 'big ', 'small '])) return 'fit';
+    if (prods.list.length || size || has(s, ['stock', ' size', 'available', 'left', 'sold out', ' have ', ' got '])) return 'stock';
+    if (has(s, [' hi ', ' hey ', ' hello', ' thanks', ' thank you', ' cheers', ' ta '])) return 'hi';
+    return 'other';
+  }
+
+  // ── answers ──
+  const DEF_CH = [['delivery', 'Delivery & costs'], ['person', 'Talk to a person']];
+  const sizesLine = p => 'UK ' + D.SIZES.filter(x => left(p, x) > 0).map(x => x + (left(p, x) === 1 ? ' (last pair)' : '')).join(', ');
+  const pageProduct = () => { const m = location.hash.match(/^#\/p\/([^?]+)/); return m && BY[m[1]] ? BY[m[1]] : null };
+  function stock(prods, size) {
+    if (size && !D.SIZES.includes(size)) return { t: 'Sizes in the shop go from UK ' + D.SIZES[0] + ' to UK ' + D.SIZES[D.SIZES.length - 1] + ', in whole sizes. Which one are you after?', chips: [['fit', 'Size guide'], ['person', 'Talk to a person']] };
+    let L = prods.list;
+    if (!L.length && !prods.brand && !prods.any) { const pp = pageProduct() || (size ? ctxP : null); if (pp) L = [pp] }
+    if (L.length === 1) {
+      const p = L[0]; ctxP = p; if (C) C.product = pname(p);
+      if (!size) {
+        if (!total(p)) return { t: 'The ' + pname(p) + ' is sold out in every size right now. Leave your email on its page and we’ll tell you when it’s back.', cards: [p], chips: DEF_CH };
+        return { t: 'The ' + pname(p) + ' is in stock in ' + sizesLine(p) + '. Which size do you need?', cards: [p], chips: [['size:' + (S.my || ''), S.my ? 'Check UK ' + S.my : 'Size guide'], ...DEF_CH] };
+      }
+      const n = left(p, size); if (C) C.size = 'UK ' + size;
+      if (n > 0) return { t: 'Yes, the ' + pname(p) + ' is in stock in UK ' + size + (n === 1 ? '. It’s the last pair in that size.' : ', ' + n + ' pairs left.'), cards: [p], btn: ['Open the product', '#/p/' + p.id], chips: DEF_CH };
+      const alt = D.PRODUCTS.filter(x => x.id !== p.id && x.name === p.name && left(x, size) > 0);
+      return { t: 'UK ' + size + ' is sold out in the ' + pname(p) + '.' + (total(p) ? ' Sizes still in stock: ' + sizesLine(p) + '.' : '') + (alt.length ? '\nThe ' + p.name + ' in UK ' + size + ' is still available in ' + alt.map(x => x.colour).join(', ') + '.' : '') + '\nYou can leave your email on the product page and we’ll tell you when UK ' + size + ' is back.', cards: alt.length ? alt : [p], chips: DEF_CH };
+    }
+    if (L.length > 1) {
+      ctxP = null; if (C) C.product = L[0].brand + ' ' + L[0].name;
+      if (size) {
+        if (C) C.size = 'UK ' + size;
+        const yes = L.filter(p => left(p, size) > 0), no = L.filter(p => !left(p, size));
+        if (!yes.length) return { t: 'UK ' + size + ' is sold out in the ' + L[0].name + ' right now. Leave your email on a product page and we’ll tell you when it’s back.', chips: [['size-any:' + size, 'Anything in UK ' + size + '?'], ...DEF_CH] };
+        return { t: 'UK ' + size + ' in the ' + L[0].name + ':\n' + yes.map(p => '• ' + p.colour + (left(p, size) === 1 ? ': last pair' : ': ' + left(p, size) + ' left')).join('\n') + (no.length ? '\nSold out in UK ' + size + ': ' + no.map(p => p.colour).join(', ') + '.' : ''), cards: yes, btn: yes.length > 4 ? ['See everything in UK ' + size, '#/shop?s=' + size] : null, chips: DEF_CH };
+      }
+      return { t: 'The ' + L[0].name + ' comes in ' + L.length + ' colourways. Sizes in stock:\n' + L.map(p => '• ' + p.colour + ': ' + (total(p) ? D.SIZES.filter(x => left(p, x) > 0).join(', ') : 'sold out')).join('\n') + '\nTell me your size and I’ll check it.', cards: L, chips: S.my ? [['size:' + S.my, 'Check UK ' + S.my], ...DEF_CH] : DEF_CH };
+    }
+    if (size) return sizeList(size, prods.brand);
+    return { t: 'Tell me your UK size, and the pair if you have one in mind. For example: "Omni 9 Sage in UK 9" or just "UK 9".', chips: S.my ? [['size-any:' + S.my, 'Anything in UK ' + S.my + '?'], ['fit', 'Size guide']] : [['fit', 'Size guide'], ['person', 'Talk to a person']] };
+  }
+  function sizeList(size, brand) {
+    ctxP = null; if (C) C.size = 'UK ' + size;
+    const L = D.PRODUCTS.filter(p => left(p, size) > 0 && (!brand || p.brand === brand));
+    if (!L.length) return { t: 'Nothing in UK ' + size + (brand ? ' from ' + brand : '') + ' right now. New pairs land every week. A person from the team can tell you what is coming.', chips: DEF_CH };
+    return { t: (brand ? brand + ' in ' : '') + 'UK ' + size + ', in stock now (' + L.length + (L.length === 1 ? ' pair' : ' styles') + '):\n' + L.map(p => '• ' + pname(p) + ', ' + gbp(p.price) + (left(p, size) === 1 ? ' (last pair)' : '')).join('\n'), cards: L, btn: L.length > 4 ? ['See all in UK ' + size, '#/shop?s=' + size] : null, chips: DEF_CH };
+  }
+  function delivery(s) {
+    const abroad = has(s, ['uk ', 'england', 'scotland', 'wales', 'northern ireland', 'abroad', 'international', 'europe', 'outside ireland', 'worldwide']);
+    return {
+      t: (abroad ? 'The checkout is set up for delivery in Ireland. For anywhere else, a person from the team can tell you what is possible.\n\n' : '') + 'Delivery in Ireland:\n• DPD Ireland, next working day: ' + gbp(SH.dpd) + '\n• An Post tracked, 2–3 working days: ' + gbp(SH.rm) + '\n• Collect in person: free, we message you when it’s ready\nDelivery is free on orders over €' + FREE + '. When your order ships, we email you the tracking number.',
+      chips: [['track', 'Track my order'], ['stock', 'Is my size in stock?'], ['person', 'Talk to a person']]
+    };
+  }
+  const allOrders = () => [...LS.get('orders', []), ...LS.get('seed3', [])];
+  function track(s) {
+    const m = s.match(/(?:mk|#)? ?(\d{3,5})/);
+    if (!m) {
+      mode = 'track'; const mine = LS.get('orders', []).slice(-1)[0];
+      return { t: 'Sure. What’s your order number? It’s in your confirmation email and starts with MK, like MK1048.', chips: mine ? [['track:' + mine.n, '#MK' + mine.n], ['person', 'Talk to a person']] : [['person', 'Talk to a person']] };
+    }
+    mode = null;
+    const n = +m[1], o = allOrders().find(x => x.n === n);
+    if (!o) return { t: 'I couldn’t find order #MK' + n + '. Check the number in your confirmation email, or a person from the team can look it up for you.', chips: [['track', 'Try another number'], ['person', 'Talk to a person']] };
+    if (C) { const it = o.items && o.items[0] && BY[o.items[0].id]; if (it) { C.product = pname(it); C.size = 'UK ' + o.items[0].s } }
+    const items = (o.items || []).map(b => { const p = BY[b.id]; return (b.q > 1 ? b.q + ' × ' : '') + (p ? p.name + ' ' + p.colour : 'item') + ', UK ' + b.s }).join('; ');
+    const cour = o.courier || COURIER[o.method] || 'the courier', col = o.method === 'collect';
+    const st = {
+      Paid: 'is confirmed and waiting to be packed. ' + (col ? 'We’ll message you when it’s ready to collect.' : 'We email you the tracking number as soon as it ships with ' + cour + '.'),
+      Packed: col ? 'is packed and ready. We’ll message you to arrange the collection.' : 'is packed and goes out next with ' + cour + '. The tracking number comes by email when it ships.',
+      Shipped: 'is on its way with ' + cour + '.' + (o.tracking ? ' Tracking number: ' + o.tracking + '.' : ''),
+      Delivered: col ? 'has been collected.' : 'shows as delivered by ' + cour + '.' + (o.tracking ? ' Tracking number: ' + o.tracking + '.' : '') + ' If it hasn’t reached you, a person from the team will check it.',
+      Refunded: 'was refunded. For any question about it, a person from the team can help.'
+    }[o.status] || 'is in our system with status ' + o.status + '.';
+    return { t: 'Order #MK' + n + (items ? ' (' + items + ')' : '') + ' ' + st, btn: LS.get('orders', []).some(x => x.n === n) ? ['View order', '#/order/' + n] : null, chips: [['person', 'Talk to a person'], ['returns', 'Returns']] };
+  }
+  function answer(k, raw) {
+    const s = norm(raw), prods = findProducts(s), size = findSize(s);
+    if (!k && mode === 'lead-name') {
+      const name = raw.trim().replace(/^(my name is|i am|im|it is|its)\s+/i, '').slice(0, 40);
+      if (name && name.split(/\s+/).length <= 4 && !/[?]/.test(name)) { C.name = name.replace(/^\w/, c => c.toUpperCase()); mode = 'lead-contact'; return { t: 'Thanks, ' + C.name + '. What’s the best email or Instagram handle to reach you?', chips: [] } }
+      mode = null;
+    }
+    if (!k && mode === 'lead-contact') {
+      const v = raw.trim(), em = v.match(/[^\s@]+@[^\s@]+\.[^\s@]+/), ig = v.match(/^@?([a-z0-9._]{2,30})$/i) || v.match(/(?:instagram|ig)\W+@?([a-z0-9._]{2,30})/i) || v.match(/@([a-z0-9._]{2,30})/i);
+      if (em || ig) {
+        mode = null; C.status = 'lead';
+        if (em) C.email = em[0]; else C.ig = '@' + ig[1];
+        return { t: 'Got it. The Mr.Klobber team has your message and will reply ' + (em ? 'by email at ' + C.email : 'by Instagram DM to ' + C.ig) + '. Anything else I can check in the meantime?', chips: CHIPS.slice(0, 4) };
+      }
+      return { t: 'That doesn’t look like an email or an Instagram handle. Try something like name@email.com or @yourhandle.', chips: [] };
+    }
+    if (k) mode = null;
+    if (!k && mode === 'track' && /\d{3,5}/.test(s)) k = 'track';
+    if (!k) { mode = mode === 'track' ? null : mode; k = intent(s, prods, size) }
+    if (TOPIC[k] && C) C.topic = TOPIC[k];
+    switch (k) {
+      case 'person': mode = 'lead-name'; return { t: 'Sure, a person from the team will get back to you. What’s your name?', chips: [] };
+      case 'track': return track(s);
+      case 'returns': return { t: 'Returns are handled by the Mr.Klobber team. Send us your order number and we’ll sort it out with you.', chips: [['person', 'Talk to a person'], ['track', 'Track my order']] };
+      case 'delivery': return delivery(s);
+      case 'pay': return { t: 'Checkout takes card payments on a secure Stripe page. Card details never touch this site. For any other way to pay, ask the team.', chips: [['delivery', 'Delivery & costs'], ['person', 'Talk to a person']] };
+      case 'fit': return { t: 'All sizes in the shop are UK. As a guide, UK 8 = EU 42 = US 9. If you are between two sizes, the team can advise on the pair you are looking at.', chips: [['stock', 'Is my size in stock?'], ['person', 'Talk to a person']] };
+      case 'stock': return stock(prods, size);
+      case 'hi': return { t: has(s, ['thank', 'cheers', ' ta ']) ? 'You’re welcome. Anything else?' : 'Hi. Ask me about sizes and stock, delivery, returns or an order.', chips: CHIPS };
+      default: return { t: 'I’m not sure about that one. A person from the team can answer it.', chips: [['person', 'Talk to a person'], ['stock', 'Is my size in stock?'], ['delivery', 'Delivery & costs']] };
+    }
+  }
+  function ask(text, k) {
+    text = text.trim(); if (!text) return;
+    user(text);
+    if (k && k.startsWith('size:')) { const sz = k.slice(5); if (sz) { k = null; text = 'UK ' + sz } else k = 'fit' }
+    else if (k && k.startsWith('size-any:')) { if (C) C.topic = TOPIC.stock; bot(sizeList(k.slice(9))); return }
+    else if (k && k.startsWith('track:')) { k = 'track'; text = 'MK' + text.replace(/\D/g, '') }
+    else if (k === 'stock' && (S.my || pageProduct())) { k = null; text = S.my ? 'UK ' + S.my : '' }
+    if (k === 'track' && !/\d{3,5}/.test(text)) text = '';
+    if (!k && !text) { if (C) C.topic = TOPIC.stock; bot(stock({ list: [], brand: null }, null)); return }
+    bot(answer(k, text));
+  }
+
+  // ── open / close ──
+  function openChat() {
+    cb.classList.add('open'); pn.hidden = false; fab.setAttribute('aria-expanded', 'true');
+    if (SMALL.matches) { pn.setAttribute('aria-modal', 'true'); document.documentElement.classList.add('cb-lock') }
+    if (!started) { started = true; startAt = now(); bubble('b', html(GREET)); setChips() }
+    setTimeout(() => (FINE.matches ? inp : pn).focus({ preventScroll: true }), 60);
+  }
+  function closeChat() {
+    if (pn.hidden) return;
+    cb.classList.remove('open'); pn.hidden = true; fab.setAttribute('aria-expanded', 'false'); pn.removeAttribute('aria-modal');
+    document.documentElement.classList.remove('cb-lock'); fab.focus({ preventScroll: true });
+  }
+  // Step aside while the button sits over a tappable control (add to bag, size, pay…).
+  let raf = 0;
+  function dodge() {
+    raf = 0; if (!pn.hidden) return;
+    const r = fab.getBoundingClientRect(); if (!r.width) return;
+    const pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 6, r.top + 6], [r.right - 6, r.top + 6], [r.left + 6, r.bottom - 6], [r.right - 6, r.bottom - 6]];
+    const hit = pts.some(([x, y]) => document.elementsFromPoint(x, y).some(el => !cb.contains(el) && el.matches('button,input,select,textarea,label,.btn,[role=button]')));
+    cb.classList.toggle('cb-away', hit);
+  }
+  const queueDodge = () => { if (!raf) raf = requestAnimationFrame(dodge) };
+  addEventListener('scroll', queueDodge, { passive: true }); addEventListener('resize', queueDodge);
+  addEventListener('hashchange', () => setTimeout(dodge, 60)); setTimeout(dodge, 300);
+  fab.addEventListener('click', openChat);
+  $('[data-cb-x]', cb).addEventListener('click', closeChat);
+  chipsEl.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) ask(b.textContent, b.dataset.k) });
+  fm.addEventListener('submit', e => { e.preventDefault(); const v = inp.value; inp.value = ''; ask(v) });
+  log.addEventListener('click', e => { if (e.target.closest('a[href^="#/"]') && SMALL.matches) closeChat() });
+  document.addEventListener('keydown', e => {
+    if (pn.hidden) return;
+    if (e.key === 'Escape') { e.stopPropagation(); closeChat() }
+    if (e.key === 'Tab' && SMALL.matches) { // keep focus inside the full-screen sheet
+      const f = $$('button,input,a[href]', pn).filter(x => x.offsetParent), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === a || document.activeElement === pn)) { e.preventDefault(); z.focus() } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus() }
+    }
+  });
+  SMALL.addEventListener('change', () => { if (!pn.hidden) { document.documentElement.classList.toggle('cb-lock', SMALL.matches); SMALL.matches ? pn.setAttribute('aria-modal', 'true') : pn.removeAttribute('aria-modal') } });
+})();
 </script></body></html>
