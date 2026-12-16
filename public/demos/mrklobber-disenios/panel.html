@@ -888,7 +888,7 @@ function botReply(q) {
   if (om) {
     const o = orders().find(x => x.n === +om[1]);
     if (!o) return 'I can’t find order #MK' + om[1] + '. Check the number in your confirmation email, or leave your email and someone from the team will look into it.';
-    return 'Order #MK' + o.n + ({ Paid: ' is paid and being prepared. You get an email with tracking as soon as it ships.', Packed: ' is packed and about to ship. You get an email with tracking as soon as it leaves.', Shipped: ' has shipped with ' + (o.courier || METHOD[o.method]) + '. The tracking link is in the email we sent when it left.', Delivered: ' has been delivered. If anything is wrong with it, write to us with the order number.', Refunded: ' was refunded through Stripe.' })[o.status];
+    return 'After checking the email used at checkout: order #MK' + o.n + ({ Paid: ' is paid and being prepared. You get an email with tracking as soon as it ships.', Packed: ' is packed and about to ship. You get an email with tracking as soon as it leaves.', Shipped: ' has shipped with ' + (o.courier || METHOD[o.method]) + '. The tracking link is in the email we sent when it left.', Delivered: ' has been delivered. If anything is wrong with it, write to us with the order number.', Refunded: ' was refunded through Stripe.' })[o.status];
   }
   const s0 = (t2.match(/\b(?:uk|size|sz)\s*(\d{1,2})\b/) || t2.match(/\b(1[0-2]|[3-9])\b/) || [])[1], sz = s0 && SIZES.includes(s0) ? s0 : null;
   const p = findProd(t2);

@@ -635,9 +635,18 @@ route();
       mode = 'track'; const mine = LS.get('orders', []).slice(-1)[0];
       return { t: 'Sure. What’s your order number? It’s in your confirmation email and starts with MK, like MK1048.', chips: mine ? [['track:' + mine.n, '#MK' + mine.n], ['person', 'Talk to a person']] : [['person', 'Talk to a person']] };
     }
-    mode = null;
-    const n = +m[1], o = allOrders().find(x => x.n === n);
-    if (!o) return { t: 'I couldn’t find order #MK' + n + '. Check the number in your confirmation email, or a person from the team can look it up for you.', chips: [['track', 'Try another number'], ['person', 'Talk to a person']] };
+    mode = 'track-email'; pend = +m[1];
+    const mine = LS.get('orders', []).find(x => x.n === pend);
+    return { t: 'Thanks. To keep your order private, what’s the email you used at checkout for #MK' + pend + '?', chips: mine && mine.email ? [['email:' + mine.email, mine.email]] : [] };
+  }
+  let pend = null;
+  function trackCheck(raw) {
+    const em = (raw.match(/[^\s@]+@[^\s@]+\.[^\s@]+/) || [''])[0].toLowerCase();
+    if (!em) return { t: 'That doesn’t look like an email. Try the one you used at checkout, like name@email.com.', chips: [] };
+    mode = null; const n = pend; pend = null;
+    const o = allOrders().find(x => x.n === n && (x.email || '').toLowerCase() === em);
+    if (!o) return { t: 'I couldn’t find order #MK' + n + ' with that email. Check both in your confirmation email, or a person from the team can look it up for you.', chips: [['track', 'Try again'], ['person', 'Talk to a person']] };
+    if (false) return { t: 'I couldn’t find order #MK' + n + '. Check the number in your confirmation email, or a person from the team can look it up for you.', chips: [['track', 'Try another number'], ['person', 'Talk to a person']] };
     if (C) { const it = o.items && o.items[0] && BY[o.items[0].id]; if (it) { C.product = pname(it); C.size = 'UK ' + o.items[0].s } }
     const items = (o.items || []).map(b => { const p = BY[b.id]; return (b.q > 1 ? b.q + ' × ' : '') + (p ? p.name + ' ' + p.colour : 'item') + ', UK ' + b.s }).join('; ');
     const cour = o.courier || COURIER[o.method] || 'the courier', col = o.method === 'collect';
@@ -666,6 +675,7 @@ route();
       }
       return { t: 'That doesn’t look like an email or an Instagram handle. Try something like name@email.com or @yourhandle.', chips: [] };
     }
+    if (!k && mode === 'track-email') return trackCheck(raw);
     if (k) mode = null;
     if (!k && mode === 'track' && /\d{3,5}/.test(s)) k = 'track';
     if (!k) { mode = mode === 'track' ? null : mode; k = intent(s, prods, size) }
@@ -688,6 +698,7 @@ route();
     if (k && k.startsWith('size:')) { const sz = k.slice(5); if (sz) { k = null; text = 'UK ' + sz } else k = 'fit' }
     else if (k && k.startsWith('size-any:')) { if (C) C.topic = TOPIC.stock; bot(sizeList(k.slice(9))); return }
     else if (k && k.startsWith('track:')) { k = 'track'; text = 'MK' + text.replace(/\D/g, '') }
+    else if (k && k.startsWith('email:')) { k = null }
     else if (k === 'stock' && (S.my || pageProduct())) { k = null; text = S.my ? 'UK ' + S.my : '' }
     if (k === 'track' && !/\d{3,5}/.test(text)) text = '';
     if (!k && !text) { if (C) C.topic = TOPIC.stock; bot(stock({ list: [], brand: null }, null)); return }
