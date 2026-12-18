@@ -35,10 +35,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 #demobar .tag{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:#fff}
 #demobar .dot{width:7px;height:7px;border-radius:50%;background:#5fdde5;box-shadow:0 0 0 3px rgba(95,221,229,.18)}
 #demobar .seg{display:inline-flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px;margin:0 auto}
-#demobar .seg button{border:0;background:transparent;color:#cfd6e6;padding:5px 14px;border-radius:999px;cursor:pointer;font-weight:500}
+#demobar .seg button{border:0;background:transparent;color:#cfd6e6;padding:5px 14px 5px 11px;border-radius:999px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:6px}#demobar svg{width:14px;height:14px;flex:none}
 #demobar .seg button.on{background:#fff;color:var(--navy)}
-#demobar .lnk{background:none;border:0;color:#cfd6e6;cursor:pointer;padding:4px 6px}
-#demobar .lnk:hover{color:#fff}
+#demobar .dlinks{display:flex;gap:6px}
+#demobar .lnk{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#e3e9f4;cursor:pointer;padding:4px 11px 4px 9px;border-radius:999px;font-weight:500;transition:background .15s,border-color .15s}
+#demobar .lnk:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.22);color:#fff}
+#demobar .lnk.tour{background:rgba(95,221,229,.14);border-color:rgba(95,221,229,.35);color:#bff3f6}#demobar .lnk.tour:hover{background:rgba(95,221,229,.24)}
+#demobar .lnk.on{background:rgba(255,255,255,.16);color:#fff}
+@media(max-width:760px){#demobar .lnk span{display:none}#demobar .lnk{padding:5px 7px}#demobar .dlinks{gap:4px}}
+@media(max-width:420px){#demobar .seg button{padding:5px 10px}#demobar .seg button svg{display:none}}
 
 /* buttons, inputs */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:9px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s;text-decoration:none}
@@ -1248,8 +1253,8 @@ let afterRender=null;
 function rerender(){save();render()}
 function demobar(side){
   $('#demobar').innerHTML=`<span class="tag"><i class="dot"></i><span>Bellum Resale Platform \u00b7 Interactive preview</span></span>
-  <div class="seg"><button class="${side==='portal'?'on':''}" onclick="go('#/portal')">Client portal</button><button class="${side==='admin'?'on':''}" onclick="go('#/admin')">Bellum staff</button></div>
-  <button class="lnk" onclick="tourStart()">Tour</button><button class="lnk hide-m" onclick="go('#/')">Overview</button><button class="lnk" onclick="resetDemo()">Reset</button>`;
+  <div class="seg"><button class="${side==='portal'?'on':''}" onclick="go('#/portal')">${I.user}<span>Client portal</span></button><button class="${side==='admin'?'on':''}" onclick="go('#/admin')">${I.building}<span>Bellum staff</span></button></div>
+  <div class="dlinks"><button class="lnk tour" onclick="tourStart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor" stroke="none"/></svg><span>Tour</span></button><button class="lnk ${side==='cover'||!side?'on':''}" onclick="go('#/')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Overview</span></button><button class="lnk" onclick="resetDemo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Reset</span></button></div>`;
 }
 function resetDemo(){tourEnd();simClose();modal('Reset demo data?','<p class="muted" style="margin:0">Orders, payments and documents go back to the original sample data. Anything you created in this preview will be cleared.</p>',`<button class="btn" onclick="closeModal()">Cancel</button><button class="btn dark" onclick="localStorage.removeItem(KEY);S=seed();save();closeModal();go('#/');toast('Demo data reset')">Reset data</button>`)}
 
@@ -2482,7 +2487,7 @@ function simNewOrder(opt){
   if(types.includes('lender'))contacts.lender={name:person(),company:pk(LENDERS),email:''};
   const o={id:'BR-'+(++S.seq),inv:'INV-'+(++S.inv),cid:c.id,unitId:u.id,types,rush:false,lines,adjust:[],status:'Pending',created:nowISO(),closing:day(18+Math.floor(Math.random()*20)),contacts,requester:{name:nm,email:em,role:'Agent',company:co},assignee:null,notes:[],messages:[],log:[],attachments:[],pkg:null,completed:null,mine:false};
   log(o,'Order submitted through the online portal',nm);log(o,`Invoice ${o.inv} generated and emailed to ${em}`,'System');
-  S.orders.push(o);sendEmail('confirmation',o);sendEmail('invoice',o);
+  o.pos=-Date.now();S.orders.push(o);sendEmail('confirmation',o);sendEmail('invoice',o);
   const tot=sum(lines.map(l=>l.amount));processPayment(o,tot,'card','4242424242424242');
   const ld=STAFF.map(x=>[x,S.orders.filter(y=>y.assignee===x&&y.status!=='Completed').length]).sort((a,b)=>a[1]-b[1]);o.assignee=ld[0][0];
   log(o,`Auto-assigned to ${o.assignee} (lowest workload)`,'Automation');
@@ -2499,7 +2504,7 @@ function simMonday(){
   const open=()=>S.orders.filter(o=>o.status!=='Completed').length;
   const steps=[
     {r:'#/admin',clock:8*60,t:'A typical Monday morning, on autopilot.',x:'From 8:00 AM to noon, see how Bellum handles incoming orders, payments, assignments, reminders and alerts while the team focuses on preparing resale packages. One moment at a time.',why:'Each Next moves the clock forward.'},
-    {clock:8*60+4,run:()=>{first=simNewOrder({types:['resale']});st.orders++;st.money+=first.tot},r:'#/admin/orders',el:()=>tq(`.kcard[onclick*="${first.o.id}'"]`),
+    {clock:8*60+4,run:()=>{first=simNewOrder({types:['resale']});st.orders++;st.money+=first.tot},r:'#/admin/orders',el:()=>tq(`.board .kcard[data-id="${first.o.id}"]`),
       t:'A new order comes in',x:()=>`An agent from ${first.co} orders a Resale Certificate for ${esc(addr(first.o).line)}, in ${esc(comm(first.o.cid).name)}, and pays ${money(first.tot)} by card through Bellum\u2019s portal.`,why:'Nobody at Bellum typed anything.'},
     {clock:8*60+5,r:()=>'#/admin/order/'+first.o.id,el:()=>card('Activity log'),
       t:'Paid, invoiced and assigned',x:()=>`Bellum automatically sends the invoice and payment receipt, moves ${first.o.id} to In Progress and assigns it to ${first.o.assignee}, who has the fewest open orders.`,why:'Every step is recorded, with its time and author.'},
