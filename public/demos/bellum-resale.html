@@ -772,6 +772,34 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--navy)}
 .dlegend li{display:grid;grid-template-columns:12px 1fr auto 40px;gap:10px;align-items:center;font-size:13.5px}
 .dlegend i{width:12px;height:12px;border-radius:4px}.dlegend b{color:var(--navy)}.dlegend small{color:var(--muted);text-align:right}
 @media(max-width:640px){.donut-wrap{grid-template-columns:1fr}.chartbox.ch-rev{height:200px}}
+/* mobile fixes */
+@media(max-width:900px){.topbar .spacer{display:none}.topbar{gap:8px}}
+@media(max-width:640px){
+  .alert{flex-wrap:wrap;padding:14px 16px}
+  .alert>div[style*="flex:1"]{flex:1 1 0!important;min-width:0}
+  .alert>.right{flex-basis:100%;padding-left:42px;text-align:left}
+  .alert>.right .row{justify-content:flex-start!important;flex-wrap:wrap}
+  .vacert{flex-wrap:wrap;gap:14px;padding:16px}
+  .vacert>div[style*="flex:1"]{flex:1 1 calc(100% - 70px)!important;min-width:0}
+  .vacert>.row{flex-basis:100%}.vacert>.row .btn{flex:1;justify-content:center}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .filters .q{grid-column:1/-1;min-width:0}
+  .filters .in{width:100%;min-width:0;min-height:38px}
+  .filters input[type=date]{-webkit-appearance:none;appearance:none}
+  .pager>.small.muted:first-child{flex-basis:100%;text-align:center;margin-bottom:6px}
+  .pager>.small.muted:first-child+.spacer{display:none}
+  .pager{justify-content:center}
+  .tbl.units thead{display:none}
+  .tbl.units tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line-2)}
+  .tbl.units td{padding:0;border:0}
+  .tbl.units td:nth-child(1){grid-row:1/3}
+  .tbl.units td:nth-child(3){grid-column:2;grid-row:2;color:var(--muted);font-size:13px}
+  .tbl.units td:nth-child(4){grid-column:3;grid-row:1}
+  .tbl.units td:nth-child(5){grid-column:3;grid-row:2;text-align:right;font-size:13px}
+  .tbl.units td.empty{grid-column:1/-1}
+  .dhealth>.row:first-child{flex-direction:column;align-items:flex-start;gap:2px!important}
+  .dhealth>.row.wrap{gap:6px 14px!important}
+}
 /* tour + simulation */
 
 #tourcard,#simpanel{position:fixed;z-index:150;width:380px;max-width:calc(100vw - 24px);background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.08),0 20px 50px rgba(15,23,42,.28);padding:16px 18px;transition:opacity .28s ease,translate .28s cubic-bezier(.22,1,.36,1)}
@@ -1790,7 +1818,7 @@ function vCommunity(id,tab){
   if(tab==='units'){
     body=`<div class="card"><div class="filters"><input class="in q" placeholder="Search address, unit or owner" value="${esc(UQ.q)}" oninput="UQ.q=this.value;$('#ulist').innerHTML=unitRows('${id}')"><select class="in" onchange="UQ.st=this.value;$('#ulist').innerHTML=unitRows('${id}')"><option value="">All statuses</option>${['active','pending','sold'].map(s=>opt(s,s[0].toUpperCase()+s.slice(1),UQ.st===s)).join('')}</select>
       <span class="spacer"></span><span id="bulk" class="row" style="gap:6px">${bulkBar(id)}</span><button class="btn sm primary" onclick="newUnit('${id}')">${I.plus} Add unit</button></div>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th style="width:36px"><input type="checkbox" onchange="toggleAll('${id}',this.checked)" aria-label="Select all"></th><th>Lot / unit</th><th>Owner</th><th>Status</th><th>Orders</th></tr></thead><tbody id="ulist">${unitRows(id)}</tbody></table></div></div>`;
+      <div class="tbl-wrap"><table class="tbl units"><thead><tr><th style="width:36px"><input type="checkbox" onchange="toggleAll('${id}',this.checked)" aria-label="Select all"></th><th>Lot / unit</th><th>Owner</th><th>Status</th><th>Orders</th></tr></thead><tbody id="ulist">${unitRows(id)}</tbody></table></div></div>`;
   }else if(tab==='documents'){
     body=`<div class="row" style="margin-bottom:12px"><p class="muted" style="margin:0;flex:1">Current version of each required document, with its full history.</p><button class="btn primary sm" onclick="uploadDoc('${id}')">${I.up} Upload document</button></div>
     <div class="card"><div class="bd flush">${Object.keys(DT).map(t=>{const all=S.docs.filter(d=>d.cid===id&&d.type===t).sort((a,b)=>b.version-a.version);const cur=all.find(d=>!d.superseded);
@@ -2385,7 +2413,7 @@ function chartCfg({type,data}){
       backgroundColor:c=>{const{ctx,chartArea:a}=c.chart;if(!a)return'#0753b1';const g=ctx.createLinearGradient(a.left,0,a.right,0);g.addColorStop(0,'#5fdde5');g.addColorStop(1,'#0647aa');return g}}]},
     options:{indexAxis:'y',maintainAspectRatio:false,animation:{duration:800,easing:'easeOutQuart'},layout:{padding:{right:64}},
       plugins:{legend:{display:false},tooltip:{...CH_TIP,callbacks:{label:c=>money0(c.parsed.x)}}},
-      scales:{x:{display:false,beginAtZero:true},y:{grid:{display:false},border:{display:false},ticks:{color:'#344054',font:{size:12.5},callback:function(v){const l=this.getLabelForValue(v);return l.length>22?l.slice(0,21)+'\u2026':l}}}}},
+      scales:{x:{display:false,beginAtZero:true},y:{grid:{display:false},border:{display:false},ticks:{color:'#344054',font:{size:12.5},callback:function(v){const l=this.getLabelForValue(v);const m=this.chart.width<480?15:22;return l.length>m?l.slice(0,m-1)+'\u2026':l}}}}},
     plugins:[{id:'vals',afterDatasetsDraw(ch){const{ctx}=ch;ctx.save();ctx.font='600 12.5px Geist, sans-serif';ctx.fillStyle='#1f2a44';ctx.textBaseline='middle';ch.getDatasetMeta(0).data.forEach((b,i)=>ctx.fillText(money0(vals[i]),b.x+8,b.y));ctx.restore()}}]};
   if(type==='donut'){const tot=sum(vals);return{type:'doughnut',data:{labels,datasets:[{data:vals,backgroundColor:CH_PAL,borderColor:'#fff',borderWidth:3,hoverOffset:6}]},
     options:{maintainAspectRatio:false,cutout:'70%',animation:{duration:900,animateRotate:true},plugins:{legend:{display:false},tooltip:{...CH_TIP,callbacks:{label:c=>`${money0(c.parsed)} \u00b7 ${Math.round(c.parsed/tot*100)}%`}}}},
