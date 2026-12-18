@@ -218,6 +218,7 @@ textarea.in{min-height:84px;resize:vertical}
 .tabs .cnt{display:inline-block;margin-left:6px;background:var(--gray-bg);border-radius:999px;padding:0 7px;font-size:11.5px;color:#475467}
 .tabs .on .cnt{background:var(--blue-soft);color:var(--blue)}
 .secure{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;margin-top:10px}
+@media(max-width:640px){.tabs.fit{gap:0}.tabs.fit a{flex:1 1 auto;text-align:center;padding:10px 6px;font-size:13.5px}}
 .secure svg{width:14px;height:14px}
 
 /* tracker */
@@ -335,7 +336,10 @@ textarea.in{min-height:84px;resize:vertical}
 .filters{display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line-2);align-items:center}
 .filters .in{width:auto;padding:7px 10px}
 .filters .q{flex:1;min-width:200px}
-.split{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start}
+.split{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+.split>*{min-width:0}
+.e-dm{display:none}
+@media(max-width:640px){.e-dd{display:none}.e-dm{display:block;margin-top:2px}.e-to{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .od{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
 .kv{display:grid;grid-template-columns:130px 1fr;gap:8px 14px}
 .kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:500}
@@ -829,7 +833,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--navy)}
    ========================================================= */
 
 const LOGO='/demos/bellum/logo.png';
-const KEY='bellum-resale-demo-v5';
+const KEY='bellum-resale-demo-v6';
 const DAY=864e5;
 const TODAY=new Date();TODAY.setHours(12,0,0,0);
 
@@ -872,7 +876,7 @@ const TYPES={
 };
 const DT={ccr:'CC&Rs',bylaws:'Bylaws',budget:'Budget',insurance:'Insurance Certificate',rules:'Rules & Regulations'};
 const STATUSES=['Pending Payment','Pending','In Progress','Awaiting Information','Completed'];
-const STAFF=['Jessica Moore','David Chen','Maria Lopez'];
+const STAFF=['Cristina','Álvaro'];
 const ROLES=['Buyer','Seller','Agent','Lender','Title / Escrow'];
 
 /* ---------- helpers ---------- */
@@ -915,7 +919,7 @@ function seed(){
     calc:{orders:360,fee:95,invest:16000},
     auto:{assign:true,remind:true,escalate:true,docAlerts:true,ccCopies:true},
     me:{name:'Sarah Mitchell',email:'smitchell@keystonerealty.com',role:'Agent',company:'Keystone Realty Group',phone:'(703) 555-0148'},
-    staff:'Jessica Moore',
+    staff:'Cristina',
     session:{client:false,admin:false},
     communities:[],units:[],docs:[],orders:[],txns:[],emails:[],users:[]};
 
@@ -964,11 +968,11 @@ function seed(){
     {off:-11,types:['resale','lender'],status:'Completed',me:true,cid:'c1'},
     {off:-9,types:['resale'],status:'Completed',cid:'c5'},
     {off:-8,types:['resale','escrow'],status:'Completed',rush:true,cid:'c2'},
-    {off:-6,types:['resale'],status:'In Progress',cid:'c3',assign:'David Chen'},
-    {off:-5,types:['escrow'],status:'In Progress',cid:'c5',assign:'Maria Lopez'},
-    {off:-11,types:['resale','lender'],status:'Awaiting Information',me:true,cid:'c2',assign:'Jessica Moore'},
-    {off:-3,types:['resale'],status:'In Progress',me:true,cid:'c4',assign:'Jessica Moore'},
-    {off:-2,types:['resale','escrow'],status:'In Progress',rush:true,cid:'c6',assign:'David Chen'},
+    {off:-6,types:['resale'],status:'In Progress',cid:'c3',assign:'Álvaro'},
+    {off:-5,types:['escrow'],status:'In Progress',cid:'c5',assign:'Álvaro'},
+    {off:-11,types:['resale','lender'],status:'Awaiting Information',me:true,cid:'c2',assign:'Cristina'},
+    {off:-3,types:['resale'],status:'In Progress',me:true,cid:'c4',assign:'Cristina'},
+    {off:-2,types:['resale','escrow'],status:'In Progress',rush:true,cid:'c6',assign:'Álvaro'},
     {off:-1,types:['lender'],status:'Pending',cid:'c1',pay:'unpaid'},
     {off:-1,types:['resale'],status:'Pending Payment',cid:'c4',pay:'failed'},
     {off:0,types:['resale','lender'],status:'In Progress',cid:'c1'},
@@ -976,7 +980,7 @@ function seed(){
     {off:0,types:['resale','lender'],status:'Pending Payment',cid:'c3',pay:'unpaid'},
     {off:0,types:['escrow'],status:'Pending',cid:'c5',pay:'unpaid'},
     {off:0,types:['resale'],status:'Pending',cid:'c6',pay:'unpaid'},
-    {off:0,types:['resale'],status:'Awaiting Information',cid:'c4',assign:'Maria Lopez'}
+    {off:0,types:['resale'],status:'Awaiting Information',cid:'c4',assign:'Álvaro'}
   );
   plan.sort((a,b)=>a.off-b.off);
   const methods=['Visa \u2022\u2022\u2022\u2022 4242','Mastercard \u2022\u2022\u2022\u2022 5454','Amex \u2022\u2022\u2022\u2022 1005','Visa \u2022\u2022\u2022\u2022 3184','ACH \u00b7 Bank account \u2022\u2022\u2022\u2022 6789','ACH \u00b7 Bank account \u2022\u2022\u2022\u2022 2210'];
@@ -1036,29 +1040,29 @@ function seed(){
     const ch=D.txns.find(t=>t.orderId===rushDone.id&&t.kind==='charge');
     const at=new Date(new Date(rushDone.completed).getTime()+3600e3).toISOString();
     D.txns.push({id:rid('re_3Q',21),orderId:rushDone.id,kind:'refund',amount:D.pricing.rush,method:ch.method,at,note:'Rush fee refunded \u2014 delivered outside the rush window'});
-    rushDone.adjust.push({amount:-D.pricing.rush,reason:'Rush fee waived',at,by:'Jessica Moore'});
-    rushDone.log.push({at,who:'Jessica Moore',text:`Partial refund issued \u2014 ${money(D.pricing.rush)} (rush fee). Order total adjusted.`});
+    rushDone.adjust.push({amount:-D.pricing.rush,reason:'Rush fee waived',at,by:'Cristina'});
+    rushDone.log.push({at,who:'Cristina',text:`Partial refund issued \u2014 ${money(D.pricing.rush)} (rush fee). Order total adjusted.`});
   }
   const lateOne=D.orders.filter(o=>o.status==='Completed'&&!o.rush&&!o.mine)[3];
   if(lateOne){
     const at=new Date(new Date(lateOne.created).getTime()+2*3600e3).toISOString();
-    lateOne.adjust.push({amount:D.pricing.late,reason:'Late processing fee (closing moved up)',at,by:'Maria Lopez'});
+    lateOne.adjust.push({amount:D.pricing.late,reason:'Late processing fee (closing moved up)',at,by:'Álvaro'});
     D.txns.push({id:rid('pi_3Q',21),orderId:lateOne.id,kind:'charge',amount:D.pricing.late,method:D.txns.find(t=>t.orderId===lateOne.id).method,at});
-    lateOne.log.push({at,who:'Maria Lopez',text:`Order total adjusted +${money(D.pricing.late)} (late processing fee) \u2014 paid`});
+    lateOne.log.push({at,who:'Álvaro',text:`Order total adjusted +${money(D.pricing.late)} (late processing fee) \u2014 paid`});
   }
 
   // conversation on the order awaiting information
   const aws=D.orders.filter(o=>o.status==='Awaiting Information');
-  if(aws[1]){const o2=aws[1],at2=new Date(new Date(o2.created).getTime()+5*3600e3).toISOString();o2.messages.push({at:at2,from:'Bellum',who:'Maria Lopez',text:'Hi \u2014 could you confirm the expected closing date? We\u2019ll schedule the package delivery around it.'});o2.log.push({at:at2,who:'Maria Lopez',text:'Information requested from requester \u2014 status set to Awaiting Information'})}
+  if(aws[1]){const o2=aws[1],at2=new Date(new Date(o2.created).getTime()+5*3600e3).toISOString();o2.messages.push({at:at2,from:'Bellum',who:'Álvaro',text:'Hi \u2014 could you confirm the expected closing date? We\u2019ll schedule the package delivery around it.'});o2.log.push({at:at2,who:'Álvaro',text:'Information requested from requester \u2014 status set to Awaiting Information'})}
   const aw=aws[0];
   if(aw){
     const at=new Date(new Date(aw.created).getTime()+26*3600e3).toISOString();
-    aw.messages.push({at,from:'Bellum',who:'Jessica Moore',text:'Hi Sarah \u2014 the seller info we have for this unit doesn\u2019t match our records. Could you confirm the seller\u2019s full legal name as it appears on the deed? Once confirmed we\u2019ll finish the package right away.'});
-    aw.log.push({at,who:'Jessica Moore',text:'Information requested from requester \u2014 status set to Awaiting Information'});
-    aw.notes.push({at:new Date(new Date(at).getTime()-600000).toISOString(),who:'Jessica Moore',text:'Owner on file is a trust. Need deed name before signing the certificate.'});
+    aw.messages.push({at,from:'Bellum',who:'Cristina',text:'Hi Sarah \u2014 the seller info we have for this unit doesn\u2019t match our records. Could you confirm the seller\u2019s full legal name as it appears on the deed? Once confirmed we\u2019ll finish the package right away.'});
+    aw.log.push({at,who:'Cristina',text:'Information requested from requester \u2014 status set to Awaiting Information'});
+    aw.notes.push({at:new Date(new Date(at).getTime()-600000).toISOString(),who:'Cristina',text:'Owner on file is a trust. Need deed name before signing the certificate.'});
   }
   const ip=D.orders.find(o=>o.status==='In Progress'&&o.cid==='c3');
-  if(ip)ip.notes.push({at:iso(-5,15,12),who:'David Chen',text:'Harbor Pointe master policy renewed \u2014 waiting on the new certificate from the insurer before generating.'});
+  if(ip)ip.notes.push({at:iso(-5,15,12),who:'Álvaro',text:'Harbor Pointe master policy renewed \u2014 waiting on the new certificate from the insurer before generating.'});
 
   // outbox (recent emails)
   D.orders.filter(o=>daysTo(o.created)>=-12).forEach(o=>{
@@ -1070,9 +1074,8 @@ function seed(){
   });
 
   D.users=[
-    {name:'Jessica Moore',email:'jmoore@bellumpm.com',role:'Admin',last:iso(0,9,12)},
-    {name:'David Chen',email:'dchen@bellumpm.com',role:'Admin',last:iso(0,8,47)},
-    {name:'Maria Lopez',email:'mlopez@bellumpm.com',role:'Admin',last:iso(-1,16,30)},
+    {name:'Cristina',email:'cristina@bellumpm.com',role:'Admin',last:iso(0,9,12)},
+    {name:'Álvaro',email:'alvaro@bellumpm.com',role:'Admin',last:iso(0,8,47)},
     {name:D.me.name,email:D.me.email,role:'External \u00b7 Agent',last:iso(-1,11,5)}
   ];
   const ext=new Map();D.orders.forEach(o=>{if(!ext.has(o.requester.email)&&o.requester.email!==D.me.email)ext.set(o.requester.email,{name:o.requester.name,email:o.requester.email,role:'External \u00b7 '+o.requester.role,last:o.created})});
@@ -1125,7 +1128,7 @@ const opt=(v,l,sel)=>`<option value="${esc(v)}" ${sel?'selected':''}>${esc(l)}</
 
 /* ---------- PDF + ZIP (real files, generated in the browser) ---------- */
 function pdf(title,lines,sub){
-  const enc=s=>String(s).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2022/g,'*').replace(/\u00b7/g,'-').replace(/[^\x20-\x7E]/g,'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+  const enc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2022/g,'*').replace(/\u00b7/g,'-').replace(/[^\x20-\x7E]/g,'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
   const wrap=(t,max)=>{const w=String(t).split(' ');const out=[];let cur='';w.forEach(x=>{if((cur+' '+x).trim().length>max){out.push(cur.trim());cur=x}else cur+=' '+x});if(cur.trim())out.push(cur.trim());return out.length?out:['']};
   let c='0.122 0.165 0.267 rg 0 730 612 62 re f\n';
   c+='0.373 0.867 0.898 rg 0 727 612 3 re f\n';
@@ -1301,7 +1304,7 @@ function vLogin(side){
       <p class="muted" style="margin:0 0 22px">${c?'Buyers, sellers, agents, lenders and title companies.':'Bellum Property Management team.'}</p>
       <button class="gbtn" onclick="login('${side}','google')">${I.google} Continue with Google</button>
       <div class="or">or</div>
-      <label class="f"><span>Email</span><input class="in" type="email" value="${c?S.me.email:'jmoore@bellumpm.com'}"></label>
+      <label class="f"><span>Email</span><input class="in" type="email" value="${c?S.me.email:'cristina@bellumpm.com'}"></label>
       <label class="f"><span>Password</span><input class="in" type="password" value="demo-password"></label>
       <div class="row" style="margin:-2px 0 18px"><label class="check small"><input type="checkbox" checked> Keep me signed in</label><span class="spacer"></span><a href="javascript:void 0" class="small" onclick="forgot()">Forgot password?</a></div>
       <button class="btn primary block lg" onclick="login('${side}')">Sign in</button>
@@ -1933,7 +1936,7 @@ function vEmails(){
   <div class="split">
     <div class="card"><div class="hd"><h3>Templates</h3></div><div class="bd flush">${[['','All emails']].concat(Object.entries(TPL).map(([k,v])=>[k,v.name])).map(t=>`<div class="emailrow" style="${EF===t[0]?'background:var(--blue-soft)':''}" onclick="EF='${t[0]}';render()"><span style="flex:1;font-weight:500">${t[1]}</span><span class="small muted">${t[0]?S.emails.filter(e=>e.tpl===t[0]).length:S.emails.length}</span></div>`).join('')}</div></div>
     <div class="card"><div class="hd"><h3>Sent</h3><span class="spacer"></span><span class="small muted">Latest ${list.length}</span></div><div class="bd flush">
-      ${list.map(e=>{const o=order(e.orderId);if(!o)return'';return`<div class="emailrow" onclick="previewEmail('${e.id}')"><span class="ic" style="margin:0;width:32px;height:32px">${I.mail}</span><div style="flex:1;min-width:0"><div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(TPL[e.tpl].subject(o))}</div><div class="small muted">To ${esc(e.to)} \u00b7 ${TPL[e.tpl].name}</div></div><span class="small muted nowrap">${fmtDT(e.at)}</span></div>`}).join('')||'<div class="empty">No emails yet.</div>'}
+      ${list.map(e=>{const o=order(e.orderId);if(!o)return'';return`<div class="emailrow" onclick="previewEmail('${e.id}')"><span class="ic" style="margin:0;width:32px;height:32px">${I.mail}</span><div style="flex:1;min-width:0"><div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(TPL[e.tpl].subject(o))}</div><div class="small muted e-to">To ${esc(e.to)} \u00b7 ${TPL[e.tpl].name}</div><div class="small muted e-dm">${fmtDT(e.at)}</div></div><span class="small muted nowrap e-dd">${fmtDT(e.at)}</span></div>`}).join('')||'<div class="empty">No emails yet.</div>'}
     </div></div></div>`;
 }
 function emailHTML(e){
@@ -1979,7 +1982,7 @@ function vSettings(tab){
     <div class="grid2 mt16"><div class="card"><div class="bd"><b>Admin</b><p class="muted small" style="margin:4px 0 0">Bellum staff. Full access to communities, documents, orders, payments and reports.</p></div></div><div class="card"><div class="bd"><b>External user</b><p class="muted small" style="margin:4px 0 0">Buyers, sellers, agents, lenders and title companies. Can place orders, pay, and see only their own orders.</p></div></div></div>`;
   }
   return`<div class="ph"><div><h1>Settings</h1><p>Pricing, payment rules, automations and who can access the platform.</p></div></div>
-  <div class="tabs"><a href="#/admin/settings/pricing" class="${tab==='pricing'?'on':''}">Pricing &amp; payments</a><a href="#/admin/settings/automations" class="${tab==='automations'?'on':''}">Automations</a><a href="#/admin/settings/users" class="${tab==='users'?'on':''}">Users &amp; roles</a></div>${body}`;
+  <div class="tabs fit"><a href="#/admin/settings/pricing" class="${tab==='pricing'?'on':''}">Pricing &amp; payments</a><a href="#/admin/settings/automations" class="${tab==='automations'?'on':''}">Automations</a><a href="#/admin/settings/users" class="${tab==='users'?'on':''}">Users &amp; roles</a></div>${body}`;
 }
 function invite(){modal('Invite a user',`<label class="f"><span>Name</span><input class="in" id="iname"></label><label class="f"><span>Email</span><input class="in" id="imail" type="email"></label><label class="f"><span>Role</span><select class="in" id="irole"><option>Admin</option>${ROLES.map(r=>`<option>External \u00b7 ${r}</option>`).join('')}</select></label>`,`<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doInvite()">${I.send} Send invite</button>`)}
 function doInvite(){const n=$('#iname').value.trim(),e=$('#imail').value.trim();if(!n||!e){toast('Name and email, please',1);return}S.users.push({name:n,email:e,role:$('#irole').value,last:null});closeModal();rerender();toast('Invitation sent to '+e)}
