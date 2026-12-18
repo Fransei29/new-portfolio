@@ -2,16 +2,16 @@
   "hero": {
     "title": "Nosotros",
     "subtitle": {
-      "before": "Construí tu ",
-      "highlight": "producto digital",
-      "after": " listo para crecer.",
+      "before": "Construimos ",
+      "highlight": "lo que impulsa",
+      "after": " tu negocio.",
       "mobile": {
-        "before": "Construí tu",
-        "highlight": "producto digital",
-        "after": "listo para crecer."
+        "before": "Construimos",
+        "highlight": "lo que impulsa",
+        "after": "tu negocio."
       }
     },
-    "description": "Ayudamos a empresas a convertir necesidades complejas en software a medida, | desde sistemas internos y automatización hasta productos digitales completos.",
+    "description": "Convertimos desafíos de negocio en soluciones digitales a medida, | desde sistemas internos hasta productos completos.",
     "cta": {
       "projects": "Explorá nuestro trabajo",
       "contact": "Agendá una llamada",

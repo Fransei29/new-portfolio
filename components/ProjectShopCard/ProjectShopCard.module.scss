@@ -13,10 +13,14 @@
   color: inherit;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 
-  &:hover {
-    transform: translateY(-4px);
-    border-color: rgba(142, 122, 230, 0.45);
-    box-shadow: 0 18px 40px rgba(46, 41, 78, 0.1);
+  // Solo con mouse: en el celu el hover queda pegado al tocar y la tarjeta
+  // salta mientras se scrollea.
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-4px);
+      border-color: rgba(142, 122, 230, 0.45);
+      box-shadow: 0 18px 40px rgba(46, 41, 78, 0.1);
+    }
   }
 
   &:focus-visible {

@@ -712,10 +712,16 @@ p.greeting {
     font-weight: 500;
     line-height: 1.5;
     color: #5f5c72 !important;
-    /* Un poco más ancho que la columna: un renglón menos. */
-    width: calc(100% + 1.2rem) !important;
+    /* Un poco más ancho que la columna: un renglón menos (2026-12-18: un pelín menos que antes, 1.2rem). */
+    width: calc(100% + 0.8rem) !important;
     max-width: none !important;
-    margin-inline: -0.6rem !important;
+    margin-inline: -0.4rem !important;
+
+    /* En inglés, un pelín más de aire a los costados que en español. */
+    :global(html[lang='en']) & {
+      width: calc(100% + 0.4rem) !important;
+      margin-inline: -0.2rem !important;
+    }
 
     :global(html.dark) & {
       color: rgba(255, 255, 255, 0.88) !important;

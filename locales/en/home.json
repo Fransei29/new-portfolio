@@ -2,16 +2,16 @@
   "hero": {
     "title": "We",
     "subtitle": {
-      "before": "Build your ",
-      "highlight": "digital product",
-      "after": "ready to scale.",
+      "before": "We build ",
+      "highlight": "what moves your",
+      "after": " business forward.",
       "mobile": {
-        "before": "Build your",
-        "highlight": "digital product",
-        "after": "ready to scale."
+        "before": "We build",
+        "highlight": "what moves your",
+        "after": "business forward."
       }
     },
-    "description": "We help businesses turn complex needs into custom software, | from internal systems and automation to complete digital products.",
+    "description": "Turning business challenges into tailored digital solutions, | from internal systems to complete products.",
     "cta": {
       "projects": "Explore our work",
       "contact": "Book a call",

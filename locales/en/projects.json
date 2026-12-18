@@ -201,28 +201,28 @@
       },
       "sophie-callander": {
         "title": "Sophie Callander Consulting",
-        "subtitle": "Multilingual Conflict Resolution Practice Website",
-        "description": "Practice website for an independent mediator and Workplace Fairness Analyst, published in seven languages including right-to-left Persian. Translation completeness is enforced by the compiler, and a per-route metadata layer resolves canonical, hreflang and structured data that a shared layout provably cannot.",
-        "whatIs": "Sophie Callander Consulting is the public practice site for an independent mediator and Workplace Fairness Analyst based in British Columbia, Canada. It serves organizations and individuals dealing with workplace conflict who are evaluating a practitioner before making contact — a decision driven by trust rather than feature comparison.\nVisitors can read four distinct service descriptions, follow a narrative journey section, review verified qualifications and memberships, read an FAQ, browse blog articles pulled live from a headless CMS, and reach a contact page with a booking link. Every surface is published in seven languages — English, French, Spanish, Punjabi, Hindi, Simplified Chinese and Persian — with Persian rendering the entire layout right-to-left.\nThe scale of the work is concentrated in correctness rather than surface area: seven fully translated locales across eight route types, a type-enforced translation system, and a comprehensive structured-data and crawler-access layer.",
-        "problemSolved": "An independent practitioner competing on trust has no brand to lean on: the website is the credibility. The practice serves a multilingual population — workplace conflict frequently involves people whose first language is Punjabi, Hindi, Mandarin, Persian, Spanish or French — and an English-only site excludes exactly the participants a mediator most needs to reach.\nAn earlier state of the codebase also carried SEO defects severe enough to keep the site out of search results: every page declared a canonical pointing at the homepage, robots and sitemap requests returned server errors, hreflang rendered no tags, and there was no structured data at all. The system resolves this with per-route metadata resolution computing canonical, seven hreflang alternates and social URLs from a path each page declares for itself — something the layout provably cannot do, because it does not know its child route.\nTranslation correctness is enforced by the compiler: the English dictionary is the type source of truth and all six other locales are typed against it, so a missing key fails type checking in CI before it can ship a blank string.",
+        "subtitle": "Multilingual Practice Website for a Mediator and Conflict Coach",
+        "description": "Redesigned practice website for a mediator, conflict coach and Workplace Fairness Analyst in British Columbia, published in seven languages including right-to-left Persian. A calm, editorial design with an AI assistant, articles published without a deploy and a booking call on every page.",
+        "whatIs": "Sophie Callander Consulting is the practice website of a lawyer, mediator, conflict management coach and Workplace Fairness Analyst based in British Columbia, Canada. It serves organizations and individuals dealing with workplace conflict who are evaluating a practitioner before making contact, a decision driven by trust and credibility.\nThe current version is a full visual redesign. The home opens with a wide hero card where the portrait dissolves into the container, followed by a credentials strip, a trust statement, a numbered service list, a \"Meet Me\" section with career figures, an approach section in cards and a closing call to action. The header collapses into a floating pill on scroll, and an AI assistant answers visitor questions on every page.\nEvery surface is published in seven languages — English, French, Spanish, Punjabi, Hindi, Simplified Chinese and Persian — with Persian rendering the entire layout right-to-left.",
+        "problemSolved": "An independent practitioner competing on trust has the website as the main proof of credibility. The practice serves a multilingual population, so the site has to reach people in their own language and still read as one consistent, calm brand.\nThe redesign raised the visual standard while keeping the engineering underneath: seven locales typed against the English dictionary so a missing key fails the build, per-route metadata for canonical, hreflang and structured data, and a server-first rendering model. Every copy change was applied across the seven languages at once.\nArticles and the AI assistant come from a multi-tenant content and chat platform, so the practice publishes and tunes them from a dashboard. English-only posts declare their English URL as canonical, so search engines never index a page in a language it was not written in.",
         "learnings": [
-          "Metadata architecture at the route level rather than the layout, fixing a defect where an inherited canonical declared the entire site duplicate content of its own homepage.",
-          "Compile-time enforcement of translation completeness across seven locales, catching a missing key in CI rather than shipping an empty string.",
-          "Prefix-less default locale via internal rewrite, preserving existing URLs and their accrued ranking without language sniffing.",
-          "Per-script font loading tuned against a measured regression, moving LCP from 5.6 s to 3.8 s by scoping preload to the fonts a route actually uses.",
-          "Server-first component boundary where dictionaries never cross the network boundary — only rendered HTML does.",
-          "Progressive enhancement as a hard constraint, on the reasoning that losing an animation beats leaving content invisible.",
-          "Structured data bounded by what the page actually shows, typed as ProfessionalService precisely because no physical address is published.",
-          "Image pipeline tuned to the actual asset set, capping device sizes where larger breakpoints produced byte-identical output.",
-          "Accessibility encoded in the token layer, with measured contrast ratios as comments and 62 logical-property declarations carrying the RTL layout."
+          "A redesign applied across seven languages at once, with typed dictionaries failing the build until every locale had every new key.",
+          "A hero blend built from the photo itself: the portrait fades into a tiny blurred copy of the same image, with no painted overlay.",
+          "A header that collapses into a frosted floating pill on scroll, starting as a pill on pages that open over a full-bleed photo.",
+          "An FAQ built on native details elements that keeps one answer open and works without JavaScript.",
+          "Metadata resolved per route, with English-only articles declaring the English URL as canonical.",
+          "Content split by how often it changes: typed dictionaries for durable copy, a multi-tenant platform for articles and the AI assistant.",
+          "A font stack fixed at the token level, restoring the intended typography in every locale.",
+          "A content security policy that keeps static prerendering while allowlisting only the origins the site uses.",
+          "A dev branch that deploys only to a noindex staging host for client review before production."
         ],
         "sector": "Mediation",
         "tags": [
           "7 languages",
-          "Right-to-left",
-          "Multilingual SEO"
+          "AI assistant",
+          "Redesign"
         ],
-        "summary": "Professional website for a mediator in Canada, in seven languages with right-to-left support, featuring services, credentials, CMS-managed articles and contact. It includes SEO and structured data tailored to each language and page."
+        "summary": "Redesigned website for a mediator and conflict coach in Canada, in seven languages with right-to-left support, featuring services, credentials, articles, an AI assistant and call booking. It includes SEO and structured data tailored to each language and page."
       },
       "acer0": {
         "title": "Acer0",
@@ -276,26 +276,28 @@
       "grupo-el-triunfo": {
         "title": "Grupo El Triunfo",
         "subtitle": "Corporate Agribusiness Platform",
-        "description": "Corporate website for a multi-unit agribusiness holding company in Oncativo, Córdoba, Argentina. Showcases six integrated business units (Grain Storage, Logistics, Agronomy, Bonsmara Cattle, Shell Fuel, Bar/Café) with a full-viewport video hero, GSAP scroll animations, branded per-unit theming, dynamic service detail pages, and a fully responsive mobile-first design.",
-        "whatIs": "Grupo El Triunfo is a corporate website for an agribusiness holding company based in Oncativo, Córdoba, Argentina, with over 36 years of experience in the agricultural sector.\nThe platform showcases six integrated business units — Grain Storage, Logistics, Agronomy, Bonsmara Cattle, Shell Fuel, and Bar/Café — presenting their services, history, and brand identity in a modern, visually rich experience.\nFeatures include a full-viewport video hero with GSAP entrance animations, dynamic service detail pages with photo galleries, a branded tab navigation system, an interactive contact form with embedded map, scroll-triggered reveal animations, and a fully responsive mobile-first design.",
-        "problemSolved": "Grupo El Triunfo needed a digital presence that reflects the scale and professionalism of a multi-unit agribusiness group, while keeping the warmth and proximity of a family-founded company.\nThe website solves this by unifying six distinct business units under a cohesive visual identity, with dedicated sections for each service, a branded color system per unit, and a design language rooted in rural Argentina's aesthetic — professional yet approachable.",
+        "description": "Corporate website for an agribusiness group founded in 1988 in Oncativo, Córdoba, Argentina. Presents six business units (Grain Storage, Logistics, Agronomy, Bonsmara Cattle, Shell Fuel and the Shop with bar and café) with the group's new brand, a full-viewport video hero, redesigned service pages, GSAP scroll animations and a fully responsive mobile-first design.",
+        "whatIs": "Grupo El Triunfo is the corporate website of an agribusiness group founded in 1988 in Oncativo, Córdoba, Argentina.\nThe site presents six business units — Grain Storage, Logistics, Agronomy, Bonsmara Cattle, Shell Fuel, and the Shop (bar and café) — with their services, history, and brand identity, built on the group's new logo and Poppins typography.\nFeatures include a full-viewport video hero with direct links to each unit, service pages with a hero, a \"What we offer\" intro and a bento layout of photos and text, a sub-navbar to move between units, a vertical company timeline, a weather forecast for Oncativo in the header, a link to the client account portal, a contact page with form and embedded map, scroll-triggered reveal animations, and a fully responsive mobile-first design.",
+        "problemSolved": "Grupo El Triunfo needed a digital presence that reflects the scale and professionalism of a multi-unit agribusiness group, while keeping the warmth and proximity of a family-founded company.\nThe website solves this by unifying six distinct business units under the group's new brand, with a dedicated page for each service and a design language rooted in rural Argentina's aesthetic — professional yet approachable.",
         "learnings": [
           "Designed and implemented a scalable component architecture organized by domain (home, empresa, servicios, layout, UI primitives), with co-located SCSS modules per component.",
-          "Built dynamic service detail pages using Next.js App Router with [slug] routing, featuring hero banners, photo galleries, extended content sections, and branded tab navigation.",
-          "Developed a comprehensive design token system (colors, typography, spacing, shadows, breakpoints) in SCSS, with per-business-unit color theming via CSS custom properties.",
-          "Full-viewport video hero with GSAP scroll-triggered animations, loading spinner fallback, and staggered entrance transitions.",
+          "Built dynamic service detail pages using Next.js App Router with [slug] routing, featuring a left-aligned hero with subtitle and call to action, a \"What we offer\" intro, a bento body that alternates photos and text, and a sub-navbar synced with the main header.",
+          "Rolled out the new brand: El Triunfo logos in color, white and bicolor versions as a reusable BrandLogo component, Poppins for titles and navigation, and a navbar that sits transparent over photos and turns solid on scroll.",
+          "Developed a comprehensive design token system (colors, typography, spacing, shadows, breakpoints) in SCSS, with every business unit unified under the brand green.",
+          "Full-viewport video hero with GSAP entrance animations, loading spinner fallback, and a strip of direct links to the six business units.",
           "Created a reusable UI component library built on Radix UI primitives (Accordion, Dialog, Alert, Checkbox, Progress, etc.) with custom SCSS styling.",
-          "Implemented a multi-section company page with history timeline, mission/vision, stats, gallery, and brand values.",
+          "Company page with a vertical history timeline from 1988 to today, plus mission, vision and strengths.",
+          "Header weather widget with current conditions and a 7-day forecast for Oncativo, powered by the Open-Meteo API.",
           "Pixel-perfect responsive mobile-first layout with custom breakpoints, fluid typography, and optimized image delivery via Next.js <Image> — looks impeccable on every device, from small phones to 4K monitors.",
-          "Contact page with form, info cards, and Google Maps embed integration."
+          "Contact page with phone and email in the header, a single info panel, a contact form, and Google Maps embed integration."
         ],
         "sector": "Agribusiness",
         "tags": [
           "Video hero",
-          "Scroll animations",
+          "New brand",
           "6 business units"
         ],
-        "summary": "Corporate website for an agribusiness holding in Córdoba with over 36 years in the industry. It presents six business units through service pages, a video hero, galleries, scroll-linked animations and an integrated map."
+        "summary": "Corporate website for an agribusiness group in Córdoba, active since 1988. It presents six business units through redesigned service pages, a video hero with direct links to each unit, a company timeline, the group's new brand and an integrated map."
       },
       "home-trades-online": {
         "title": "Home Trades Online",
@@ -724,6 +726,126 @@
           "Multi-brand"
         ],
         "summary": "Multi-brand B2B platform for the fashion industry, with seasonal catalogs, pre-orders, inventory, orders and customers. It includes digital contracts with automatic PDFs, availability and margin reports, pricing in three currencies and white-label experiences."
+      },
+      "yellow": {
+        "title": "Yellow Cleaning Company",
+        "subtitle": "Multilingual Website with a 3D Scroll Story for a Property Handover Company",
+        "description": "Website for a Singapore company that gets homes ready for handover, in English, Malay, Tamil and Chinese. A 3D flat built with three.js cleans itself as the page scrolls, one service per chapter, and a four-step enquiry flow sits on a durable, encrypted lead backend.",
+        "summary": "Website for a cleaning and maintenance company in Singapore, in four languages, with a 3D flat that gets ready for handover as you scroll, a page per service, a four-step quote request and WhatsApp always at hand.",
+        "whatIs": "Yellow Cleaning Company prepares homes in Singapore for handover: end-of-tenancy cleaning, handyman repairs, painting, pre-condition reports, curtain cleaning and aircon servicing, coordinated by one team. The website presents those six services with equal weight and takes the visitor to a structured quote request in a few steps, from the phone and in their own language.\nUnder the hero, a scroll-driven 3D section tells the whole service in one room: a cutaway HDB flat, built in code with three.js, goes from lived-in to handover-ready as the page scrolls, with the floor cleaned, the wall repainted, the aircon serviced, the curtains whitened, every item checked and the keys on the table.\nEach service has its own page, and a four-step enquiry flow asks each question only once across the selected services. The whole site is published in English, Malay, Tamil and Simplified Chinese.",
+        "problemSolved": "A property handover involves several trades at once, on a fixed date, and the person handing over the keys usually coordinates them one by one. The site needed to make one proposition clear in seconds — one team for everything the handover requires — and turn it into a request with enough detail to quote, in the four languages Singapore reads, mostly from a phone.\nThe 3D section shows the six services happening in one flat, so the idea is visible before it is read. The enquiry flow merges the fields shared by several services and keeps the draft without storing personal data. Translations are keyed by the English source text, with English as the fallback.\nThe build also follows the client’s launch gates: reviews appear only once verified, prices only with an approved rate card, and the enquiry form stays behind a flag until privacy and delivery are signed off, with an encrypted lead outbox ready behind it.",
+        "learnings": [
+          "A 3D scene built from primitives and canvas textures, with one shared scroll timeline driving both the picture and the copy card beside it.",
+          "Loading three.js only after the page is idle, with a static fallback on devices without hardware WebGL.",
+          "Translations keyed by the English source text, checked for missing and stale entries across four dictionaries.",
+          "A durable, encrypted lead outbox with idempotency, per-channel retries and dead-letter alerts.",
+          "WhatsApp Business webhooks verified against the raw body and deduplicated by message id.",
+          "Launch gates as flags, so the site went live without publishing a single unverified claim."
+        ],
+        "sector": "Cleaning services",
+        "tags": [
+          "3D scroll story",
+          "4 languages",
+          "Quote request"
+        ]
+      },
+      "burnaby-windies": {
+        "title": "Burnaby Windies Cricket Club",
+        "subtitle": "Recruitment-First Club Website with a Live Member Photo Feed",
+        "description": "Website for a multicultural cricket club in British Columbia, designed as one day at the club. Member photos flow in live from phones to the home page and per-event pages, every join button opens a recruitment chat, and captions are readable in 25 languages.",
+        "whatIs": "Burnaby Windies is a multicultural cricket club in Burnaby, British Columbia, founded in 2008 with Caribbean roots and four teams, including an over-40s side. The website's first job is recruitment — experienced cricketers, players new to club cricket and players returning to the game — and its second is to show what club life feels like, on and off the field.\nThe site is designed as one day at the club: Home opens at first light, each inner page opens at a different hour, and the footer closes at night. Visitors can read the club's story and values, browse the teams, see club life, follow news and events, meet the sponsors and open a recruitment conversation from any join button.\nThe living part of the site is Moments: photos members share from match days and club nights appear in the hero, on the home timeline and on a feed filterable by event, with captions readable in 25 languages.",
+        "problemSolved": "A volunteer-run club recruits on atmosphere, and it has no staff to keep a website current. The site had to stay alive on its own, run recruitment without forms, and never show invented names, photos or scores while real content was still being collected.\nMembers became the source of fresh content: photos shared from phones, including through a temporary link handed out at an event, reach the hero, the home timeline and the Moments pages within five minutes with no rebuild. Events leave the site once they are over, and news comes from the partner platform's blog.\nEvery recruitment call to action opens a conversational assistant pre-filled with the visitor's intent, so a prospective player starts a conversation instead of filling in a form.",
+        "learnings": [
+          "A content layer behind one interface, switching between seed content, a headless CMS and live feeds at runtime, where an outage costs a section and never the page.",
+          "Live content on statically rendered pages, with feeds read at build time and revalidated every five minutes through cache tags.",
+          "Full share cards on every page, with member photos cropped to 1200×630 JPEG by a route that only accepts the club's own image hosts.",
+          "Caption language picked from the browser's language list and remembered per device, without translating the rest of the site.",
+          "Anonymous photo viewing time measured by visibility and sent with sendBeacon, with no cookies and no IP stored.",
+          "A server-side weather proxy that tries three keyless providers in order and caches the result for ten minutes.",
+          "WebP-only image delivery after AVIF encoding of large member photos proved too slow on the server.",
+          "Chat as the only contact channel, with an honest unavailable state instead of a fake confirmation.",
+          "Honest empty states as a rule: unvalidated pages stay noindex and empty sections hide themselves."
+        ],
+        "sector": "Sports club",
+        "tags": [
+          "Live photo feed",
+          "Recruitment chat",
+          "25 languages"
+        ],
+        "summary": "Website for a cricket club in Canada, built to recruit players and show club life. Member photos appear live on the site and on per-event pages, and every join button opens a recruitment chat."
+      },
+      "digital-whale": {
+        "title": "Digital Whale",
+        "subtitle": "Bilingual Marketing Website with a Live AI Assistant for a Growth SaaS",
+        "description": "Bilingual marketing website for Growth Desk, a SaaS that helps small businesses learn from their website visitors. It features a live AI assistant with guardrails and a scripted fallback, the product interface recreated in code, prices in USD or CAD by country, direct trial signup on the platform and a private admin to edit every text, image and price.",
+        "whatIs": "Digital Whale is the public website for Growth Desk, a SaaS product that helps small service businesses start conversations with website visitors, capture leads and learn what their customers need. The site carries the whole commercial journey: it explains the proposition, presents four products with published monthly pricing, publishes insights and setup guides, and takes a visitor from first question to a running trial account.\nA visitor moves through 15 core pages in English and Spanish, with the product shown as its real interface recreated in code — conversations, leads, knowledge base and business insights screens that rotate on their own and pause on hover, focus or reduced motion.\nEvery page hosts Whilly, the site's own assistant: it answers in the visitor's language, quotes the same prices the page shows, works within a list of approved claims and hands the conversation to the team when someone asks for a person. The get-started form creates the account and the trial directly on the platform, and every text, image and price is editable from a private admin with drafts, preview, history and daily backups.",
+        "problemSolved": "A product like Growth Desk is easy to describe as another chatbot, and its buyers are small business owners who decide quickly. The site had to make the real value visible — what customers ask reveals what the business should improve — using the founder's approved copy, in two languages, without publishing a claim the product could not back up, and with one consistent price everywhere, in CAD for Canada and USD elsewhere.\nAll copy, images and prices live in one typed registry with the Spanish translation and admin edits layered on top, so a price edited once reaches every page, the structured data and the assistant's prompt. Page examples use the visitor's city while crawlers always see a fixed sample, and tests fail when a translation is missing or outdated.\nThe assistant runs server-side with rate limits and a local scripted fallback that still answers and completes the handoff, and every lead is saved before the team email is sent, so no contact is lost.",
+        "learnings": [
+          "One typed content source for copy, prices and structured data, so a price edited once reaches every page, the JSON-LD and the assistant's prompt.",
+          "A language model inside guardrails: server-side only, timeouts, per-visitor limits and a prompt built from the published content and the approved claims.",
+          "A scripted fallback that keeps answering, builds the lead summary and completes the human handoff when the model is unavailable.",
+          "Visitor-city personalization that leaves indexing untouched, with crawlers always receiving the same sample city.",
+          "Currency by country without a selector, with the bundle price shown against its computed list price.",
+          "Translation drift caught by tests and flagged per field in the admin.",
+          "A database-free admin with atomic writes, a 40-version history and daily backups.",
+          "Accessibility tested in CI with axe across key pages, both themes and the largest text size."
+        ],
+        "sector": "SaaS",
+        "tags": [
+          "AI assistant",
+          "EN / ES",
+          "Content admin"
+        ],
+        "summary": "Bilingual website for a SaaS that helps small businesses learn from their visitors, with an AI assistant on every page, the product shown in code, prices in USD or CAD, direct trial signup and an admin to edit all the content."
+      },
+      "chris-clarke": {
+        "title": "Chris Clarke Property Management",
+        "subtitle": "Evidence-Controlled Website for a Licensed Rental Property Manager",
+        "description": "Website for a licensed rental property manager in Vancouver, rebuilt from a detailed editorial handoff. Copy, proof records, legal pages and the enquiry form all pass through publication gates enforced in code, and an automated suite verifies every line of copy, every link and accessibility on each page type.",
+        "whatIs": "Chris Clarke Property Management is the public website of a licensed rental property manager serving owners in Vancouver and the Lower Mainland. It speaks to people who own one or a few rental homes and are deciding whether to hand off the day-to-day work to a professional they can actually speak to.\nVisitors can read what the service covers, find the situation that matches theirs, browse a Landlord Decision Centre with nine topics and the latest articles, read verified Google reviews, verify the manager's licence with the provincial regulator, and reach a contact page with phone, email and an enquiry form. A hosted AI assistant is available from every call to action.\nThe site was rebuilt end to end from a 26-record editorial handoff, and the engineering work is concentrated in making its rules hold in code.",
+        "problemSolved": "A property manager working under a regulated licence sells trust, and every public claim carries weight: a property shown as managed, an owner story, an answer about BC tenancy rules or a rating all need to be true and permissioned. The challenge was turning a document of rules into a site that enforces them on its own.\nProperties, client stories and answers are typed records whose source, permission and verification date are required but never rendered; a record missing any of them is dropped before it reaches a page. Example records are labelled, noindexed and off in production, legal pages stay out of the index until approved, and the enquiry endpoint stays closed until the privacy policy is ready.\nA Playwright suite built from the handoff checks the exact SEO title, meta description and every line of copy on each page, crawls the site for broken links, canonicals, structured data and ruled-out claims, and runs WCAG 2.1 A/AA checks on desktop and mobile.",
+        "learnings": [
+          "Copy as a tested contract: every line of approved copy, the SEO title and the meta description are asserted per page in CI.",
+          "Brand rules enforced by a crawler that scans every page for ruled-out claims, placeholders and broken links.",
+          "Evidence gating in the data layer, where a record missing its source or permission is dropped instead of rendered with gaps.",
+          "Example content that is labelled, noindexed, excluded from the sitemap and off in production builds.",
+          "Idempotent lead delivery tracked per channel, so a retry repeats only the channel that failed.",
+          "Seven additional languages typed against the English dictionary and switched on only once a reviewed translation exists.",
+          "Server-only Google reviews with an hourly cache and a verbatim fallback snapshot.",
+          "Measurement through eight GA4 events that never carry personal data."
+        ],
+        "sector": "Property management",
+        "tags": [
+          "Tested copy",
+          "Publication gates",
+          "WCAG 2.1 AA"
+        ],
+        "summary": "Website for a rental property manager in Vancouver, with services, owner situations, a decision centre with articles, Google reviews and contact. Every page is checked automatically for copy, links and accessibility."
+      },
+      "washme": {
+        "title": "WashMe Property Services",
+        "subtitle": "Website for an Exterior Cleaning and Property Care Company",
+        "description": "Website for an exterior cleaning company serving homes and strata properties across Greater Vancouver, rebuilt from a written developer handoff. Real job photos in a before/after slider, live Google reviews, quotes routed to the company's field-service software and a content layer that publishes only what has been verified.",
+        "whatIs": "WashMe Property Services is an exterior cleaning and property care company serving homes and managed strata properties across Greater Vancouver. Its website introduces the company, explains each service, separates its two audiences — homeowners and the property managers and councils who run strata buildings — and sends every qualified visitor to the quote request flow the company already runs in its field-service software.\nThe site was rebuilt from a written developer handoff covering page IDs, publication status, copy, configuration, SEO and image governance. Visitors move through residential and strata pages, a services hub with six service pages, Our Work, About, resources with FAQs and maintenance guides, service areas, contact and a blog. The company's own job photos appear throughout, and before/after pairs shot from the same spot show real results in a comparison slider.\nThe home opens on a rounded photo panel that cross-fades between four photos with a pause control. A Three.js scene of a house washed zone by zone as the visitor scrolls was also built, and is currently parked at the owner's request, ready to turn back on.",
+        "problemSolved": "A property-care company is chosen on trust: the visitor is inviting a crew onto a roof or a strata building, and wants proof of the work and clarity about the process before asking for a quote. The handoff added a second requirement: the site could only publish what the company was able to back up.\nThe system answers that with content gating built into the routing layer. Every page carries a publication status that decides whether it is linked, indexed and listed in the sitemap. Unverified business details stay hidden until supplied through configuration, and the structured data carries only confirmed facts. Pages waiting on evidence exist and build, but stay unlinked and noindex until the owner clears them.\nQuote requests go to the company's existing client hub, validated at build time with a fallback to the contact page, and reviews come straight from Google in Google's order, hidden when no data is available.",
+        "learnings": [
+          "Publication status as the single source of routing truth, deciding from one field whether a page is published, indexed and listed in the sitemap.",
+          "Content separated from presentation: one typed content module and a single catch-all route rendering every page from a union of block types.",
+          "Structured data bounded by verified facts, with no ratings, prices, phone or address until they are confirmed.",
+          "One-hop redirects resolving legacy URLs and trailing slashes in the same middleware pass.",
+          "A before/after slider where a horizontal drag moves the handle and vertical swipes still scroll the page, with a hidden range input for keyboards and screen readers.",
+          "An image pipeline that pre-renders every photo in AVIF at fixed widths, so the server never resizes on request.",
+          "Analytics loaded only after consent, with IP anonymization and cookie cleanup when consent is withdrawn.",
+          "Accessible motion: a pausable hero rotation, reduced-motion support and a scrim measured to keep 4.5:1 contrast on every photo.",
+          "A 3D scene with custom GLSL wash shaders, tuned per device and loaded only when its section approaches the viewport."
+        ],
+        "sector": "Property services",
+        "tags": [
+          "Before/after",
+          "Verified content",
+          "Strata & homes"
+        ],
+        "summary": "Website for an exterior cleaning company in Greater Vancouver, with services, residential and strata pages, real before/after job photos, live Google reviews, a blog and quote requests linked to the company's field-service software."
       }
     },
     "tabOverview": "Overview",

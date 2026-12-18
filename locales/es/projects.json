@@ -1238,52 +1238,52 @@
         "industry": "Servicios profesionales • Mediación",
         "engagement": "Proyecto en alianza",
         "credit": "Hecho en alianza con un estudio de Canadá",
-        "subtitle": "Sitio multilingüe de una práctica de resolución de conflictos",
-        "description": "Sitio profesional de una mediadora independiente y analista de equidad laboral, publicado en siete idiomas incluyendo persa de derecha a izquierda. La completitud de las traducciones la impone el compilador, y una capa de metadatos por ruta resuelve canonical, hreflang y datos estructurados que un layout compartido no puede resolver.",
-        "whatIs": "Sophie Callander Consulting es el sitio público de una mediadora independiente y analista de equidad laboral radicada en Columbia Británica, Canadá. Se dirige a organizaciones y personas que atraviesan conflictos laborales y están evaluando a una profesional antes de dar el primer paso — una decisión que se toma por confianza y no por comparación de funcionalidades.\nLos visitantes pueden leer cuatro descripciones de servicio, seguir una sección narrativa de trayectoria, revisar credenciales y membresías verificadas, leer un FAQ, recorrer artículos traídos en vivo desde un CMS headless, y llegar a una página de contacto con enlace de agenda. Cada superficie está publicada en siete idiomas — inglés, francés, español, punjabí, hindi, chino simplificado y persa — con el persa renderizando todo el layout de derecha a izquierda.\nLa escala del trabajo está concentrada en la corrección más que en la superficie: siete locales completamente traducidos sobre ocho tipos de ruta, un sistema de traducción verificado por tipos, y una capa integral de datos estructurados y acceso para crawlers.",
-        "problemSolved": "Una profesional independiente que compite por confianza no tiene una marca en la cual apoyarse: el sitio web es la credibilidad. La práctica atiende a una población multilingüe — los conflictos laborales suelen involucrar a personas cuya primera lengua es punjabí, hindi, mandarín, persa, español o francés — y un sitio sólo en inglés excluye justamente a los participantes que una mediadora más necesita alcanzar.\nUn estado anterior del código además arrastraba defectos de SEO lo bastante graves como para dejar al sitio fuera de los resultados de búsqueda: cada página declaraba un canonical apuntando al home, los pedidos de robots y sitemap devolvían error de servidor, hreflang no renderizaba ninguna etiqueta y no había datos estructurados. El sistema lo resuelve con una resolución de metadatos por ruta que calcula canonical, las siete alternativas hreflang y las URLs sociales a partir de una ruta que cada página declara por sí misma — algo que el layout demostrablemente no puede hacer, porque no conoce su ruta hija.\nLa corrección de las traducciones la impone el compilador: el diccionario en inglés es la fuente de verdad de tipos y los otros seis locales se tipan contra él, así que una clave faltante falla el chequeo de tipos en CI antes de poder publicar un texto vacío.",
+        "subtitle": "Sitio multilingüe para una práctica de mediación y coaching de conflictos",
+        "description": "Rediseño del sitio de una mediadora, coach de conflictos y analista de equidad laboral en Columbia Británica, publicado en siete idiomas con persa de derecha a izquierda. Un diseño sobrio y editorial, con asistente de IA, artículos que se publican sin despliegue y reserva de llamada en cada página.",
+        "whatIs": "Sophie Callander Consulting es el sitio de una abogada, mediadora, coach en manejo de conflictos y analista de equidad laboral radicada en Columbia Británica, Canadá. Está pensado para organizaciones y personas que atraviesan un conflicto laboral y evalúan a una profesional antes de contactarla, una decisión que se toma por confianza y credibilidad.\nLa versión actual es un rediseño visual completo. La home abre con una tarjeta amplia donde el retrato se funde con el contenedor, y sigue con una franja de credenciales, una frase de confianza, la lista numerada de servicios, una sección \"Meet Me\" con cifras de su trayectoria, el enfoque en tarjetas y un cierre con llamado a la acción. El header se recoge en una pastilla flotante al scrollear y un asistente de IA responde consultas en todas las páginas.\nCada sección está publicada en siete idiomas: inglés, francés, español, punjabí, hindi, chino simplificado y persa, con el persa dando vuelta todo el layout de derecha a izquierda.",
+        "problemSolved": "Para una profesional independiente que compite por confianza, el sitio es la principal prueba de credibilidad. La práctica atiende a una población multilingüe, así que el sitio tiene que llegar a cada persona en su idioma y sostener una marca coherente y serena.\nEl rediseño subió el nivel visual y mantuvo la ingeniería de base: siete idiomas tipados contra el diccionario en inglés para que una clave faltante frene el build, metadatos por ruta para canonical, hreflang y datos estructurados, y un render que prioriza el servidor. Cada cambio de textos se aplicó en los siete idiomas a la vez.\nLos artículos y el asistente de IA salen de una plataforma multi-tenant de contenido y chat, desde donde la práctica publica y ajusta todo en un panel. Los posts, escritos solo en inglés, declaran su URL en inglés como canonical, así los buscadores nunca indexan una página en un idioma en el que no fue escrita.",
         "learnings": [
-          "Arquitectura de metadatos a nivel de ruta y no de layout, corrigiendo un defecto donde un canonical heredado declaraba todo el sitio contenido duplicado de su propio home.",
-          "Completitud de traducciones impuesta en tiempo de compilación sobre siete locales, detectando una clave faltante en CI en vez de publicar un texto vacío.",
-          "Locale por defecto sin prefijo mediante reescritura interna, preservando las URLs existentes y su posicionamiento acumulado sin detección de idioma.",
-          "Carga de fuentes por sistema de escritura ajustada contra una regresión medida, bajando el LCP de 5,6 s a 3,8 s al limitar el preload a las fuentes que cada ruta usa.",
-          "Límite de componentes con prioridad al servidor: los diccionarios nunca cruzan la frontera de red, sólo lo hace el HTML ya renderizado.",
-          "Mejora progresiva como restricción dura, sobre el razonamiento de que perder una animación es mejor que dejar contenido invisible.",
-          "Datos estructurados acotados a lo que la página efectivamente muestra, tipados como ProfessionalService precisamente porque no se publica una dirección física.",
-          "Pipeline de imágenes ajustado al set real de assets, limitando tamaños donde los breakpoints mayores producían salida idéntica byte a byte.",
-          "Accesibilidad codificada en la capa de tokens, con ratios de contraste medidos como comentarios y 62 declaraciones lógicas que sostienen el layout RTL."
+          "Un rediseño aplicado en siete idiomas a la vez, con diccionarios tipados que frenan el build hasta que cada idioma tiene cada clave nueva.",
+          "Un fundido del hero hecho con la propia foto: el retrato se disuelve en una copia mínima y desenfocada de la misma imagen, sin velos pintados.",
+          "Un header que se recoge en una pastilla esmerilada al scrollear, y que arranca así en las páginas que abren sobre una foto a sangre.",
+          "Un FAQ hecho con elementos details nativos que deja una sola respuesta abierta y funciona sin JavaScript.",
+          "Metadatos resueltos por ruta, con los artículos en inglés declarando su URL en inglés como canonical.",
+          "Contenido separado según cuánto cambia: diccionarios tipados para los textos estables y una plataforma multi-tenant para artículos y asistente.",
+          "Una pila tipográfica corregida desde los tokens, que devolvió la tipografía prevista en todos los idiomas.",
+          "Una política de seguridad de contenido que conserva el prerender estático y habilita solo los orígenes que el sitio usa.",
+          "Una rama dev que despliega solo a un entorno de staging noindex para revisar cada ronda con la práctica antes de producción."
         ],
         "architecture": {
-          "body": "Una aplicación Next.js 16 App Router renderizada en el servidor y prerenderizada de forma estática, construida en torno a un único árbol de rutas localizado que sirve siete idiomas. La decisión central es que casi nada corre en el cliente: diccionarios, armado de contenido, datos estructurados y metadata se resuelven en el servidor, y el bundle de cliente lleva sólo cinco componentes interactivos. El contenido se separa según cuánto cambia: los textos estables viven en diccionarios TypeScript tipados que se compilan en el build, mientras que los artículos del blog vienen de un CMS headless vía ISR. Así la clienta puede publicar sin un despliegue y los textos de marketing siguen bajo control de versiones y chequeo de tipos.",
+          "body": "Una aplicación Next.js 16 con App Router, renderizada en el servidor y prerenderizada de forma estática, armada sobre un único árbol de rutas localizado que sirve siete idiomas. Casi nada corre en el cliente: diccionarios, armado de contenido, datos estructurados y metadatos se resuelven en el servidor, y solo cinco componentes viajan como código de cliente: el header, el selector de idioma, la animación de aparición, la tira de retratos y el índice de servicios. Los textos estables viven en diccionarios TypeScript tipados; los artículos y el asistente de IA vienen de una plataforma multi-tenant identificada por una clave de tenant.",
           "groups": [
             {
               "title": "Arquitectura de la aplicación",
               "bullets": [
                 "Un único árbol de rutas localizado con static params que genera una variante estática por idioma.",
-                "El idioma por defecto se sirve sin prefijo mediante un rewrite interno, así las rutas en inglés y las localizadas comparten una misma implementación.",
-                "Patrón de shell de servidor e isla de cliente: el header resuelve todos los datos en el servidor y le pasa las props ya resueltas a su hijo interactivo.",
-                "Una capa de armado de contenido combina los textos traducidos con la estructura no traducida: los identificadores de slug estables que se usan como anclas de URL y claves de íconos explícitamente nunca se traducen.",
-                "Todas las páginas se componen con primitivas de presentación, con SCSS Modules acotados por componente y sin framework de UI."
+                "El idioma por defecto se sirve sin prefijo mediante un rewrite interno, así inglés y el resto de los idiomas comparten una misma implementación.",
+                "Patrón de shell de servidor e isla de cliente: el header resuelve idioma, navegación y textos en el servidor y le pasa las props ya resueltas a su hijo interactivo.",
+                "La home se compone de secciones de presentación (hero, franja de credenciales, frase, banda, lista de servicios, Meet Me, enfoque y llamado a la acción), con SCSS Modules por componente y sin framework de UI.",
+                "Las rutas retiradas siguen respondiendo: la antigua página Reflections redirige de forma permanente al blog en todos los idiomas."
               ]
             },
             {
               "title": "Internacionalización",
               "bullets": [
-                "Siete idiomas, cada uno con su language tag, locale para redes sociales, locale de formato y dirección de escritura en un único registro de metadata.",
-                "El persa activa right-to-left en la raíz del documento, sostenido por 62 declaraciones de propiedades lógicas de CSS.",
-                "Los diccionarios se importan de forma lazy por request, así que al servidor sólo llega el idioma activo, y al cliente nunca.",
-                "APIs nativas de internacionalización para plurales y fechas, con las fechas fijadas en UTC para que una publicación de madrugada no muestre el día anterior en zonas con offset negativo.",
-                "El selector de idioma renderiza anclas reales con atributos de idioma y dirección, y funciona sin JavaScript."
+                "Siete idiomas, cada uno con su language tag, locale para redes, locale de formato y dirección de escritura en un único registro.",
+                "El persa pasa el documento a derecha a izquierda, sostenido con propiedades lógicas de CSS.",
+                "El diccionario en inglés es la fuente de verdad de tipos; los otros seis se tipan contra él y se verifican en CI antes del build.",
+                "Fuentes por sistema de escritura para devanagari, gurmukhi y árabe, con Source Serif 4 y Source Sans 3 para los idiomas latinos.",
+                "El selector de idioma usa anclas reales con atributos de idioma y dirección, y funciona sin JavaScript."
               ]
             },
             {
-              "title": "Modelo de datos",
+              "title": "Contenido y asistente",
               "bullets": [
-                "Sin base de datos, sin ORM y sin capa de persistencia: el sitio es de sólo lectura por diseño.",
-                "Strapi 5 REST filtrado por el slug del proyecto como clave de tenant, para que un mismo CMS sirva a varios sitios.",
-                "Una capa de mapeo convierte cada respuesta del CMS en tipos propios del sitio; la UI nunca toca la forma de la API.",
-                "Datos derivados en el servidor: tiempo de lectura a partir de la cantidad de palabras del cuerpo, posts relacionados ordenados por categoría compartida y un parser que respeta el anidamiento y elimina el bloque de conclusiones clave que el CMS duplica.",
-                "Las fallas del CMS se degradan a una lista vacía en lugar de propagarse: una caída se lleva puesto el blog, no el sitio."
+                "Los artículos se leen de una API headless con la forma de Strapi, filtrada por la clave de tenant de la práctica.",
+                "Una capa de mapeo convierte cada respuesta en tipos propios del sitio; el tiempo de lectura y los posts relacionados se calculan en el servidor.",
+                "Las conclusiones clave se detectan en el cuerpo del artículo, se muestran en su propia caja y se sacan del texto para que no se repitan.",
+                "Un widget de asistente de IA montado en Shadow DOM con el mismo tenant, que toma su identidad visual del panel de la plataforma.",
+                "Si el contenido falla, el blog muestra una lista vacía y el resto del sitio sigue funcionando."
               ]
             },
             {
@@ -1293,84 +1293,77 @@
                 "Canonical por ruta",
                 "JSON-LD @graph",
                 "ProfessionalService",
+                "areaServed",
                 "FAQPage",
                 "BreadcrumbList",
                 "Article",
                 "Sitemap generado",
-                "robots generado",
-                "Ruta llms.txt",
-                "Allowlist de crawlers de IA"
+                "Robots generado",
+                "Ruta llms.txt"
               ]
             }
           ]
         },
         "infra": {
-          "body": "Desplegado como un contenedor Docker self-hosted detrás de nginx en un VPS de Linode en Toronto, en lugar de una plataforma gestionada; la elección se explica porque el servidor ya aloja unos trece proyectos. Desarrollo y producción son dos clones independientes del mismo repositorio en la misma máquina, parametrizados por completo con variables de entorno para que ninguno choque con el nombre de contenedor ni el puerto del otro.",
+          "body": "Desplegado como un contenedor Docker propio detrás de nginx en un VPS de Linode, con desarrollo y producción como dos clones independientes del mismo repositorio en la misma máquina. Ambos se parametrizan con variables de entorno, y una rama dev dedicada permite publicar cada ronda de diseño en staging antes de pasarla a producción.",
           "groups": [
             {
               "title": "Contenedores y build",
               "bullets": [
                 "Dockerfile de tres etapas sobre node:22-alpine, corriendo con un usuario no root.",
-                "Output standalone, para que la imagen de runtime incluya sólo las dependencias que realmente se usan.",
-                "Healthcheck de Compose que consulta la app cada 30 segundos, con un start period.",
-                "La URL pública del sitio se pasa como build arg, no sólo como variable de entorno en runtime: queda fijada en tiempo de compilación porque firma los canonicals, el hreflang y el sitemap."
+                "Output standalone, para que la imagen final incluya solo las dependencias que se usan.",
+                "Healthcheck de Compose que consulta la app, con un período de arranque.",
+                "La URL pública se pasa como build arg porque firma los canonicals, el hreflang y el sitemap en tiempo de compilación."
               ]
             },
             {
               "title": "CI/CD",
               "bullets": [
-                "Bitbucket Pipelines, con los pull requests corriendo el mismo paso de verificación que main.",
-                "El orden de los controles es install, type-check, lint, build; el chequeo de tipos va antes del build para que los errores de claves de idioma aparezcan primero.",
-                "Un push a main despliega a desarrollo y después a producción, mediante un script remoto que hace reset contra origin, recompila, reinicia y limpia las imágenes viejas.",
-                "Una trampa del pipeline, documentada: la ruta del script de producción va entre comillas porque el CI enmascara cada aparición del valor de una variable protegida en el string del comando, y eso estaba corrompiendo la ruta."
+                "Bitbucket Pipelines con install, chequeo de tipos, lint y build como control, también en los pull requests.",
+                "La rama dev despliega solo a staging, para la revisión de cada cambio.",
+                "Un push a main despliega a staging y después a producción con un script remoto que hace reset contra origin, recompila, reinicia y limpia imágenes viejas.",
+                "El script de despliegue resuelve el host del repositorio desde los remotos SSH y los alias de configuración, así los clones del servidor siguen andando si cambia el host de Git."
               ]
             },
             {
               "title": "Entornos y edge",
               "bullets": [
-                "Desarrollo y producción conviven en un mismo host con directorios, nombres de contenedor y puertos distintos.",
-                "Desarrollo sirve un header robots noindex desde la capa de nginx, para que nunca pueda competir con producción en los rankings.",
-                "nginx termina TLS y fuerza HTTPS y la canonicalización del dominio raíz con redirecciones permanentes.",
-                "Un snippet de real-IP de Cloudflare recupera las IPs de los visitantes desde el header de forwarding, confiando sólo en los rangos publicados; quedó entregado y documentado antes de activar el proxy."
-              ]
-            },
-            {
-              "title": "Observabilidad",
-              "bullets": [
-                "Analytics se monta sólo cuando hay un measurement ID configurado: si no hay ninguno, el sitio no carga nada del proveedor ni setea cookies.",
-                "Las fallas al consultar el CMS se loguean en el servidor con el status y la URL."
+                "Staging manda un header robots noindex desde nginx para no competir con producción en los buscadores.",
+                "nginx termina TLS y fuerza HTTPS y el dominio raíz con redirecciones permanentes.",
+                "Un snippet de real-IP de Cloudflare recupera la IP de cada visitante desde los rangos publicados, listo para activar el proxy.",
+                "Analytics se monta solo si hay un measurement ID configurado; sin él, el sitio no carga nada del proveedor ni guarda cookies."
               ]
             }
           ]
         },
         "deliverables": {
-          "body": "Un sitio de marketing completo en siete idiomas, entregado en producción junto con su pipeline de despliegue, la configuración del servidor y una auditoría técnica por escrito.",
+          "body": "El rediseño completo del sitio en siete idiomas, entregado con su flujo de staging, pipeline de despliegue y configuración de servidor.",
           "groups": [
             {
-              "title": "Superficies de la aplicación",
+              "title": "Secciones de la aplicación",
               "bullets": [
-                "Home, Services, About, FAQ, Contact, Reflections, índice del Blog y detalle del Blog: ocho tipos de ruta en siete idiomas.",
-                "Header con panel mobile, link para saltar al contenido y selector de idioma; footer con la navegación completa.",
-                "Detalle del blog con imagen de portada, tiempo de lectura, bloque de conclusiones clave, posts relacionados y metadata por post controlada desde el CMS.",
-                "Página About narrativa con una línea de tiempo de su recorrido, credenciales que incluyen un grupo aparte, explícitamente separado, de formaciones en curso, y una tira animada de retratos.",
-                "Página de contacto con email, teléfono y un link externo para reservar turnos."
+                "Home, Services, About, FAQ, Contact, índice del Blog y detalle del Blog: siete tipos de ruta en siete idiomas.",
+                "Hero con retrato fundido y tarjeta de credenciales, franja de credenciales, frase de confianza, lista numerada de servicios, Meet Me con cifras, tarjetas de enfoque que llevan a cada servicio y cierre con llamado a la acción.",
+                "Header que se recoge en pastilla flotante, menú mobile en tarjeta, selector de idioma y botón de reserva.",
+                "About con línea de tiempo, credenciales y fotos nuevas; FAQ en dos columnas; contacto con email, teléfono y link de reserva.",
+                "Blog con tiempo de lectura, caja de conclusiones clave y posts relacionados."
               ]
             },
             {
               "title": "Integraciones",
               "bullets": [
-                "Strapi 5 como CMS headless para el contenido del blog, filtrado por tenant.",
-                "Un widget de chat embebido en Shadow DOM, cargado desde el origen del CMS con un atributo de tenant.",
-                "Agenda externa de reservas y analytics montado de forma condicional."
+                "Plataforma de contenido multi-tenant para los artículos, que se publican sin despliegue.",
+                "Asistente de IA que responde consultas en todas las páginas.",
+                "Agenda externa en cada botón de llamada introductoria.",
+                "Google Analytics 4, montado solo cuando está configurado."
               ]
             },
             {
               "title": "Infraestructura y documentación",
               "bullets": [
-                "Dockerfile, archivo de Compose, script de despliegue remoto y configuración del pipeline de CI.",
-                "Server blocks de nginx para ambos entornos, más el snippet de real-IP de Cloudflare.",
-                "Una auditoría escrita de SEO y answer engines que documenta cinco defectos corregidos con evidencia del antes y el después, una tabla de verificación fase por fase, resultados de Lighthouse, afirmaciones marcadas explícitamente como no verificables y preguntas abiertas para la clienta.",
-                "Un runbook para activar el proxy de Cloudflare, con la justificación basada en la latencia medida y el orden obligatorio de los pasos."
+                "Dockerfile, archivo de Compose, script de despliegue remoto y pipeline de CI con flujos separados para dev y main.",
+                "Server blocks de nginx para staging y producción, más el snippet de real-IP de Cloudflare.",
+                "Una auditoría escrita de SEO y answer engines y un runbook para activar el proxy de Cloudflare."
               ]
             }
           ]
@@ -1378,10 +1371,10 @@
         "sector": "Mediación",
         "tags": [
           "7 idiomas",
-          "Escritura RTL",
-          "SEO multilingüe"
+          "Asistente IA",
+          "Rediseño"
         ],
-        "summary": "Sitio profesional de una mediadora en Canadá, en siete idiomas y con soporte RTL, con servicios, credenciales, artículos administrables mediante CMS y contacto. Incluye SEO y datos estructurados adaptados a cada idioma y página."
+        "summary": "Rediseño del sitio de una mediadora y coach de conflictos en Canadá, en siete idiomas con soporte de derecha a izquierda, con servicios, credenciales, artículos, asistente de IA y reserva de llamadas. Incluye SEO y datos estructurados adaptados a cada idioma y página."
       },
       "acer0": {
         "title": "Acer0",
@@ -1577,18 +1570,20 @@
       "grupo-el-triunfo": {
         "title": "Grupo El Triunfo",
         "subtitle": "Plataforma Corporativa de Agronegocios",
-        "description": "Sitio web corporativo para un holding de agronegocios multi-unidad ubicado en Oncativo, Córdoba, Argentina. Presenta seis unidades de negocio integradas (Acopio de Granos, Logística, Agronomía, Ganadería Bonsmara, Shell Combustibles y Bar/Café) con hero de video a pantalla completa, animaciones de scroll con GSAP, theming por unidad, páginas dinámicas de detalle de servicios y diseño responsive mobile-first.",
-        "whatIs": "Grupo El Triunfo es un sitio web corporativo para un holding de agronegocios con sede en Oncativo, Córdoba, Argentina, con más de 36 años de experiencia en el sector agropecuario.\nLa plataforma presenta seis unidades de negocio integradas — Acopio de Granos, Logística, Agronomía, Ganadería Bonsmara, Shell Combustibles y Bar/Café — mostrando sus servicios, historia e identidad de marca en una experiencia moderna y visualmente rica.\nLas funcionalidades incluyen un hero de video a pantalla completa con animaciones de entrada con GSAP, páginas dinámicas de detalle de servicios con galerías de fotos, un sistema de navegación por tabs con branding, formulario de contacto interactivo con mapa embebido, animaciones de revelado por scroll y diseño totalmente responsive mobile-first.",
-        "problemSolved": "Grupo El Triunfo necesitaba una presencia digital que reflejara la escala y profesionalismo de un grupo agropecuario multi-unidad, manteniendo la calidez y cercanía de una empresa fundada en familia.\nEl sitio resuelve esto unificando seis unidades de negocio distintas bajo una identidad visual cohesiva, con secciones dedicadas para cada servicio, un sistema de colores propio por unidad y un lenguaje de diseño anclado en la estética rural argentina — profesional pero cercano.",
+        "description": "Sitio web corporativo para un grupo agropecuario fundado en 1988 en Oncativo, Córdoba, Argentina. Presenta seis unidades de negocio (Acopio, Logística, Agronomía, Ganadería Bonsmara, Shell Combustibles y el Shop con bar y cafetería) con la marca nueva del grupo, hero de video a pantalla completa, páginas de servicio rediseñadas, animaciones de scroll con GSAP y diseño responsive mobile-first.",
+        "whatIs": "Grupo El Triunfo es el sitio web corporativo de un grupo agropecuario fundado en 1988 en Oncativo, Córdoba, Argentina.\nEl sitio presenta seis unidades de negocio — Acopio, Logística, Agronomía, Ganadería Bonsmara, Shell Combustibles y el Shop (bar y cafetería) — con sus servicios, su historia y su identidad, construido sobre el logo nuevo del grupo y la tipografía Poppins.\nLas funcionalidades incluyen un hero de video a pantalla completa con accesos directos a cada unidad, páginas de servicio con hero, introducción \"Qué ofrecemos\" y un cuerpo en formato bento de fotos y texto, una sub-navegación para pasar de una unidad a otra, una línea de tiempo vertical de la empresa, el pronóstico del clima de Oncativo en el encabezado, acceso al portal de clientes, página de contacto con formulario y mapa embebido, animaciones de revelado por scroll y diseño totalmente responsive mobile-first.",
+        "problemSolved": "Grupo El Triunfo necesitaba una presencia digital que reflejara la escala y profesionalismo de un grupo agropecuario multi-unidad, manteniendo la calidez y cercanía de una empresa fundada en familia.\nEl sitio resuelve esto unificando seis unidades de negocio bajo la marca nueva del grupo, con una página dedicada para cada servicio y un lenguaje de diseño anclado en la estética rural argentina — profesional y cercano.",
         "learnings": [
           "Diseño e implementación de una arquitectura de componentes escalable organizada por dominio (home, empresa, servicios, layout, primitivos de UI), con módulos SCSS co-ubicados por componente.",
-          "Páginas dinámicas de detalle de servicios construidas con Next.js App Router y ruteo [slug], con hero banners, galerías de fotos, secciones de contenido extendido y navegación por tabs con branding.",
-          "Sistema integral de design tokens (colores, tipografía, espaciado, sombras, breakpoints) en SCSS, con theming de color por unidad de negocio mediante CSS custom properties.",
-          "Hero de video a pantalla completa con animaciones GSAP activadas por scroll, fallback con spinner de carga y transiciones de entrada escalonadas.",
+          "Páginas dinámicas de detalle de servicios construidas con Next.js App Router y ruteo [slug], con hero alineado a la izquierda con subtítulo y llamado a la acción, introducción \"Qué ofrecemos\", cuerpo en formato bento que alterna fotos y texto, y sub-navegación sincronizada con el encabezado.",
+          "Implementación de la marca nueva: logos de El Triunfo en versiones color, blanco y bicolor como componente BrandLogo reutilizable, Poppins en títulos y navegación, y una barra de navegación transparente sobre las fotos que se vuelve sólida al hacer scroll.",
+          "Sistema integral de design tokens (colores, tipografía, espaciado, sombras, breakpoints) en SCSS, con todas las unidades de negocio unificadas en el verde de la marca.",
+          "Hero de video a pantalla completa con animaciones de entrada con GSAP, fallback con spinner de carga y una franja de accesos directos a las seis unidades de negocio.",
           "Librería de componentes UI reutilizables construida sobre primitivos de Radix UI (Accordion, Dialog, Alert, Checkbox, Progress, etc.) con estilos custom en SCSS.",
-          "Página institucional multi-sección con línea de tiempo histórica, misión/visión, estadísticas, galería y valores de marca.",
+          "Página institucional con línea de tiempo vertical desde 1988 hasta hoy, misión, visión y fortalezas.",
+          "Widget de clima en el encabezado con el estado actual y el pronóstico de 7 días para Oncativo, usando la API de Open-Meteo.",
           "Layout responsive mobile-first pixel-perfect con breakpoints custom, tipografía fluida y entrega optimizada de imágenes mediante Next.js <Image> — se ve impecable en cualquier dispositivo, desde teléfonos chicos hasta monitores 4K.",
-          "Página de contacto con formulario, tarjetas de información e integración de Google Maps embebido."
+          "Página de contacto con teléfono y email en el encabezado, un único panel de información, formulario e integración de Google Maps embebido."
         ],
         "role": "Full-stack · Sitio corporativo",
         "industry": "Agroindustria",
@@ -1596,10 +1591,10 @@
         "sector": "Agronegocios",
         "tags": [
           "Hero con video",
-          "Animaciones con scroll",
+          "Marca nueva",
           "6 unidades de negocio"
         ],
-        "summary": "Sitio corporativo para un holding agroindustrial de Córdoba con más de 36 años de trayectoria. Presenta seis unidades de negocio mediante páginas de servicio, hero en video, galerías, animaciones vinculadas al scroll y mapa integrado."
+        "summary": "Sitio corporativo para un grupo agropecuario de Córdoba con trayectoria desde 1988. Presenta seis unidades de negocio mediante páginas de servicio rediseñadas, un hero en video con accesos directos a cada unidad, línea de tiempo de la empresa, la marca nueva del grupo y mapa integrado."
       },
       "home-trades-online": {
         "title": "Home Trades Online",
@@ -2073,6 +2068,693 @@
           "Multi-marca"
         ],
         "summary": "Plataforma B2B multi-marca para el sector de la moda, con catálogos por temporada, preventas, inventario, pedidos y clientes. Incorpora contratos digitales con PDF automático, reportes de disponibilidad y márgenes, precios en tres monedas y experiencias de marca blanca."
+      },
+      "yellow": {
+        "title": "Yellow Cleaning Company",
+        "role": "Full-stack Engineer",
+        "industry": "Servicios para propiedades • Limpieza y mantenimiento",
+        "engagement": "Proyecto en alianza",
+        "credit": "Hecho en alianza con un estudio de Canadá",
+        "subtitle": "Sitio multilingüe con una casa en 3D para una empresa de entrega de propiedades",
+        "description": "Sitio de una empresa de Singapur que deja las propiedades listas para entregar, en inglés, malayo, tamil y chino. Un departamento en 3D hecho con three.js se limpia a medida que se scrollea, un servicio por capítulo, y un pedido de presupuesto en cuatro pasos se apoya en un backend de leads durable y cifrado.",
+        "summary": "Sitio de una empresa de limpieza y mantenimiento de Singapur, en cuatro idiomas, con un departamento en 3D que queda listo para entregar mientras se scrollea, una página por servicio, pedido de presupuesto en cuatro pasos y WhatsApp siempre a mano.",
+        "whatIs": "Yellow Cleaning Company deja las propiedades de Singapur listas para la entrega: limpieza de fin de alquiler, arreglos, pintura, informes de estado, limpieza de cortinas y service de aire acondicionado, coordinados por un mismo equipo. El sitio presenta los seis servicios con el mismo peso y lleva a cada visitante hasta un pedido de presupuesto en pocos pasos, desde el celular y en su idioma.\nDebajo del hero, una sección en 3D guiada por el scroll cuenta todo el servicio en un solo ambiente: un departamento en corte, armado en código con three.js, pasa de habitado a listo para entregar a medida que se baja, con el piso limpio, la pared pintada, el aire con service, las cortinas blancas, cada punto verificado y las llaves sobre la mesa.\nCada servicio tiene su propia página, y un pedido de presupuesto en cuatro pasos hace cada pregunta una sola vez aunque se elijan varios servicios. Todo el sitio está publicado en inglés, malayo, tamil y chino simplificado.",
+        "problemSolved": "Entregar una propiedad implica varios oficios a la vez, con fecha fija, y quien entrega las llaves suele coordinarlos uno por uno. El sitio tenía que dejar clara en segundos una sola propuesta — un equipo para todo lo que la entrega necesita — y convertirla en un pedido con el detalle suficiente para cotizar, en los cuatro idiomas de Singapur y mayormente desde el celular.\nLa sección 3D muestra los seis servicios ocurriendo en un mismo departamento, así la idea se ve antes de leerse. El pedido de presupuesto une los campos que comparten varios servicios y guarda el borrador sin datos personales. Las traducciones usan el texto en inglés como clave, con el inglés como respaldo.\nEl desarrollo además respeta las condiciones de lanzamiento del cliente: las reseñas aparecen sólo verificadas, los precios sólo con una tarifa aprobada, y el formulario queda detrás de un flag hasta que se aprueben la privacidad y la entrega de los pedidos, con una bandeja de leads cifrada lista detrás.",
+        "learnings": [
+          "Una escena 3D armada con primitivas y texturas de canvas, con una sola línea de tiempo de scroll que mueve la imagen y la tarjeta de texto a la vez.",
+          "three.js se carga recién cuando la página está libre, con una versión estática en equipos sin WebGL por hardware.",
+          "Traducciones con el texto en inglés como clave, verificadas en cuatro diccionarios para detectar faltantes y sobrantes.",
+          "Una bandeja de leads durable y cifrada, con idempotencia, reintentos por canal y alertas ante fallas definitivas.",
+          "Webhooks de WhatsApp Business verificados contra el cuerpo original y sin duplicados por id de mensaje.",
+          "Condiciones de lanzamiento como flags, para salir en vivo sin publicar ningún dato sin verificar."
+        ],
+        "architecture": {
+          "body": "Una aplicación Next.js 15 App Router renderizada en el servidor, con un único árbol de rutas localizado que sirve cuatro idiomas y un backend chico en el mismo código para recibir pedidos y webhooks. Los textos viven en módulos de contenido TypeScript tipados que siguen el handoff aprobado, así las páginas se arman con componentes de sección compartidos y cada texto visible pasa por una sola capa de traducción. La escena 3D y el reel del hero son las únicas piezas pesadas del cliente, y las dos cargan después de que la página es interactiva.",
+          "groups": [
+            {
+              "title": "Arquitectura de la aplicación",
+              "bullets": [
+                "El middleware sirve el inglés en la raíz con un rewrite interno, redirige las rutas /en a la URL sin prefijo y deja pasar /ms, /ta y /zh.",
+                "Módulos de contenido por página y por servicio, con los seis servicios en una lista ordenada que alimenta la navegación, el sitemap, el selector y los datos estructurados.",
+                "Unos veinticuatro tipos de ruta: home, seis páginas de servicio, entrega de propiedades, por qué Yellow, nosotros, trabajos, reseñas, partners, precios, zonas, ofertas, guías, FAQ, contacto, el pedido de presupuesto y las páginas legales.",
+                "Alrededor de 10.000 líneas de TypeScript en 77 componentes y páginas."
+              ]
+            },
+            {
+              "title": "Funcionalidades",
+              "bullets": [
+                "Sección 3D guiada por el scroll: un departamento en corte que se abre desde un panel redondeado al entrar, queda fijo mientras pasan seis capítulos y se vuelve a cerrar al salir.",
+                "Reel del hero en seis pasos animados con barras de progreso tipo historia, que se pausa fuera de pantalla, en pestañas en segundo plano y con movimiento reducido.",
+                "Pedido de presupuesto en cuatro pasos que une los campos compartidos entre servicios, guarda un borrador de sesión sin datos personales y lleva el foco a cada paso nuevo para teclado y lectores de pantalla.",
+                "WhatsApp a mano en todo el sitio y un asistente de chat que se abre en el lugar desde contacto y desde el pedido de presupuesto."
+              ]
+            },
+            {
+              "title": "Internacionalización",
+              "bullets": [
+                "Inglés, malayo, tamil y chino simplificado, con etiqueta de idioma, locale de Open Graph y el idioma guardado con cada pedido.",
+                "544 textos visibles por idioma, extraídos automáticamente del contenido y de las llamadas literales en los componentes.",
+                "Canonical y alternativas hreflang por ruta, con el inglés como x-default, y un sitemap que lista cada ruta indexable en cada idioma."
+              ]
+            },
+            {
+              "title": "SEO y datos estructurados",
+              "chips": [
+                "Schema LocalBusiness",
+                "OfferCatalog de servicios",
+                "Schema WebSite",
+                "BreadcrumbList",
+                "hreflang × 4",
+                "Sitemap generado",
+                "Crawlers de IA nombrados",
+                "Noindex hasta aprobar"
+              ]
+            }
+          ]
+        },
+        "infra": {
+          "body": "Desplegado como contenedor Docker detrás de nginx en el VPS propio del estudio, con desarrollo y producción como dos stacks independientes en el mismo servidor. La imagen siempre se construye fuera del servidor, porque un build de Next.js necesita varios gigas de memoria, y el servidor sólo la carga y la levanta.",
+          "groups": [
+            {
+              "title": "Contenedores y build",
+              "bullets": [
+                "Dockerfile de tres etapas sobre Node 20 con salida standalone, corriendo con un usuario sin privilegios.",
+                "Los valores públicos como la URL del sitio, el número de WhatsApp y el ID de analytics se pasan como argumentos de build, así desarrollo y producción son imágenes separadas.",
+                "La bandeja de leads se monta desde el servidor y nunca se borra al desplegar; los secretos viven en un archivo con permisos 600 que se crea en el primer despliegue con una clave de cifrado nueva.",
+                "Un endpoint de salud informa la cantidad de pedidos en la bandeja sin datos personales y arranca el worker de entrega después de un reinicio."
+              ]
+            },
+            {
+              "title": "CI/CD",
+              "bullets": [
+                "Bitbucket Pipelines corre chequeo de tipos y lint, y después construye, publica y despliega: develop a desarrollo, main a producción.",
+                "Un script local hace el mismo camino sin registry, no despliega si hay cambios sin commitear y mantiene encendidas por defecto las integraciones de producción.",
+                "El script de despliegue remoto sólo recrea el contenedor de este stack, sin tocar los demás sitios del servidor."
+              ]
+            },
+            {
+              "title": "Borde y seguridad",
+              "bullets": [
+                "Un script de nginx agrega el virtual host y un certificado de Let's Encrypt, y se revierte solo si la prueba de configuración falla.",
+                "El host de desarrollo suma un header noindex además de un robots que bloquea todo fuera de producción.",
+                "Política de seguridad de contenido y headers de seguridad en la configuración, que habilitan los orígenes del chat y de analytics sólo cuando esas integraciones están configuradas."
+              ]
+            }
+          ]
+        },
+        "deliverables": {
+          "body": "Un sitio en cuatro idiomas en producción, con su sección 3D, su backend de pedidos y su pipeline de despliegue, construido sobre el handoff del cliente con cada condición de lanzamiento resuelta en el código.",
+          "groups": [
+            {
+              "title": "Superficies de la aplicación",
+              "bullets": [
+                "Home con reel del recorrido, casa 3D con scroll, servicios, cómo funciona, galería de trabajos, banda de partners, FAQ y llamado final.",
+                "Seis páginas de servicio con subnavegación, secciones, preguntas frecuentes y acceso al presupuesto.",
+                "Entrega de propiedades, por qué Yellow, nosotros, trabajos, partners, precios, zonas, contacto, FAQ y páginas legales.",
+                "Pedido de presupuesto en cuatro pasos con página de confirmación y número de referencia."
+              ]
+            },
+            {
+              "title": "Integraciones",
+              "bullets": [
+                "Endpoints de pedidos y de partners con validación Zod, trampa anti-bots, límite por IP y entrega por bandeja durable a Postmark y a un webhook de CRM.",
+                "Webhook entrante de WhatsApp Business con verificación de firma y sin duplicados.",
+                "Asistente de chat embebido y Google Analytics 4 con eventos del embudo."
+              ]
+            },
+            {
+              "title": "Infraestructura y documentación",
+              "bullets": [
+                "Dockerfile, Compose, script de envío, script de despliegue remoto, script de nginx y pipeline de CI.",
+                "README con los entornos, dónde vive cada contenido, las reglas del handoff que impone el código y el backend de pedidos.",
+                "Script de extracción y chequeo de traducciones para los cuatro diccionarios."
+              ]
+            }
+          ]
+        },
+        "sector": "Limpieza",
+        "tags": [
+          "Casa en 3D",
+          "4 idiomas",
+          "Presupuesto online"
+        ]
+      },
+      "burnaby-windies": {
+        "title": "Burnaby Windies Cricket Club",
+        "role": "Full-stack Engineer",
+        "industry": "Deporte y comunidad • Club de cricket",
+        "engagement": "Proyecto en alianza",
+        "credit": "Hecho en alianza con un estudio de Canadá",
+        "subtitle": "Sitio de un club pensado para sumar jugadores, con fotos de socios en vivo",
+        "description": "Sitio de un club de cricket multicultural en Columbia Británica, diseñado como un día en el club. Las fotos de los socios llegan en vivo desde el celular al home y a páginas por evento, cada botón para sumarse abre un chat de reclutamiento, y los comentarios se leen en 25 idiomas.",
+        "whatIs": "Burnaby Windies es un club de cricket multicultural de Burnaby, Columbia Británica, fundado en 2008 con raíces caribeñas y cuatro equipos, uno de ellos para mayores de 40. La primera tarea del sitio es sumar jugadores — con experiencia, nuevos en el cricket de club o que vuelven después de un tiempo — y la segunda es mostrar cómo se vive el club, dentro y fuera de la cancha.\nEl sitio está pensado como un día en el club: el home abre al amanecer, cada página interna abre a otra hora y el footer cierra de noche. Se puede leer la historia y los valores del club, recorrer los equipos, ver la vida del club, seguir noticias y eventos, conocer a los sponsors y abrir una conversación para sumarse desde cualquier botón.\nLa parte viva del sitio es Moments: las fotos que los socios comparten de partidos y noches del club aparecen en el hero, en la línea de tiempo del home y en un feed filtrable por evento, con comentarios que se leen en 25 idiomas.",
+        "problemSolved": "Un club sostenido por voluntarios suma gente por el ambiente, y no tiene personal para mantener un sitio al día. El sitio tenía que mantenerse vivo por sí solo, resolver el reclutamiento sin formularios y no mostrar nunca nombres, fotos ni resultados inventados mientras se juntaba el contenido real.\nLos socios pasaron a ser la fuente de contenido nuevo: las fotos que comparten desde el celular, incluso con un link temporal que se reparte en un evento, llegan al hero, a la línea de tiempo del home y a las páginas de Moments en cinco minutos, sin recompilar. Los eventos salen del sitio solos cuando terminan, y las noticias vienen del blog de la plataforma del partner.\nCada llamado a sumarse abre un asistente conversacional que ya sabe qué busca la persona, así quien quiere jugar empieza una conversación en lugar de completar un formulario.",
+        "learnings": [
+          "Una capa de contenido detrás de una sola interfaz, que alterna en runtime entre contenido semilla, un CMS headless y feeds en vivo; si una fuente se cae, se pierde una sección y nunca la página.",
+          "Contenido en vivo sobre páginas renderizadas de forma estática, con los feeds leídos en el build y revalidados cada cinco minutos con cache tags.",
+          "Tarjetas para compartir completas en cada página, con las fotos de los socios recortadas a JPEG de 1200×630 por una ruta que sólo acepta los orígenes de imágenes del club.",
+          "Idioma de los comentarios tomado de la lista de idiomas del navegador y recordado por dispositivo, sin traducir el resto del sitio.",
+          "Tiempo de visualización de cada foto medido por visibilidad y enviado con sendBeacon, de forma anónima, sin cookies ni IP guardada.",
+          "Un proxy de clima en el servidor que prueba tres proveedores sin clave en orden y guarda el resultado diez minutos.",
+          "Imágenes sólo en WebP, después de comprobar que codificar en AVIF las fotos grandes era demasiado lento en el servidor.",
+          "El chat como único canal de contacto, con un estado honesto de no disponible en lugar de una confirmación falsa.",
+          "Estados vacíos honestos como regla: las páginas sin validar quedan noindex y las secciones vacías se ocultan."
+        ],
+        "architecture": {
+          "body": "Una aplicación Next.js 15 App Router renderizada en el servidor, con el diseño aprobado portado sección por sección a un sistema de diseño en CSS con orden fijo y Tailwind disponible sobre los tokens de la marca. La decisión central es una capa de contenido que las páginas consumen a través de una sola interfaz, así la misma página funciona con contenido semilla, un CMS headless o feeds en vivo de la plataforma. El contenido nuevo llega de los socios y de la plataforma del club, sin depender de despliegues: fotos, eventos y noticias se revalidan cada cinco minutos, y el resto son textos tipados y versionados tomados del handoff aprobado.",
+          "groups": [
+            {
+              "title": "Arquitectura de la aplicación",
+              "bullets": [
+                "Rutas públicas para home, club, equipos, detalle de equipo y de jugador, partidos, vida del club, moments y moments por evento, noticias y artículo, evento, sponsors, sumarse, contacto y tienda.",
+                "Componentes de servidor por defecto, con islas interactivas para el chat, el ticker, el marco de fotos del hero, el feed de moments, el clima y el carrito.",
+                "Accesos al contenido deduplicados por request, así una página y su metadata comparten una sola consulta.",
+                "Una capa de entorno validada con Zod que trata los valores vacíos como no definidos, para que una variable en blanco no rompa el build.",
+                "Interruptores para las partes en pausa — la tienda, la sección de partidos y los efectos de clima del hero — que sacan juntas las rutas, la navegación y las entradas del sitemap."
+              ]
+            },
+            {
+              "title": "Contenido en vivo",
+              "bullets": [
+                "Fotos de los socios desde el feed de la plataforma del partner, de la más nueva a la más vieja, con dimensiones, placeholder difuminado, punto focal y texto alternativo.",
+                "Páginas de evento armadas a partir de las mismas fotos: cada evento tiene su URL, ordenado por fecha y con la cantidad de fotos.",
+                "Los eventos salen del sitio solos cuando terminan, tanto en el servidor como en el navegador para las páginas cacheadas.",
+                "Noticias desde el blog de la plataforma, sanitizadas antes de renderizar, con el CMS o el contenido semilla como respaldo.",
+                "Un ticker lento y legible cuya velocidad se calcula a partir de su ancho real, para que avance al mismo ritmo en cualquier pantalla."
+              ]
+            },
+            {
+              "title": "Sistema de diseño",
+              "bullets": [
+                "Un día en el club: cada página abre a otra hora, desde el amanecer en el home hasta la noche en el footer.",
+                "Paisajes ilustrados en SVG por capas — cielo, sol, montañas, agua y palmera — renderizados en el servidor.",
+                "Una capa de efectos en canvas para los climas, que se pausa fuera de pantalla y en pestañas ocultas y no arranca con movimiento reducido.",
+                "Diez archivos de diseño importados en un orden fijo, más una hoja de estilos dedicada a mobile."
+              ]
+            },
+            {
+              "title": "Integraciones",
+              "chips": [
+                "Asistente de chat del partner",
+                "Feed de fotos",
+                "Feed de eventos",
+                "Feed del blog",
+                "Adaptador de Strapi",
+                "Shopify Storefront",
+                "Open-Meteo",
+                "MET Norway",
+                "wttr.in",
+                "Ruta de imagen OG"
+              ]
+            }
+          ]
+        },
+        "infra": {
+          "body": "Desplegado como un contenedor Docker en un host de Linode que comparte con los demás sitios Next.js del estudio partner, con producción y desarrollo corriendo lado a lado como destinos independientes. Los valores públicos quedan fijados en el build, así que el despliegue los pasa como build args, y los feeds de la plataforma se leen durante el build para que el primer prerender ya muestre contenido en vivo.",
+          "groups": [
+            {
+              "title": "Contenedores y build",
+              "bullets": [
+                "Dockerfile multi-etapa sobre node:22-alpine, con un runtime liviano que corre con un usuario no root.",
+                "Compose endurecido: sin capabilities, no-new-privileges, límite de procesos, tope de 512 MB de memoria y healthcheck cada 30 segundos.",
+                "Un volumen con nombre conserva los datos de visualización de fotos entre despliegues."
+              ]
+            },
+            {
+              "title": "CI/CD",
+              "bullets": [
+                "Bitbucket Pipelines: la rama main despliega producción y la rama dev despliega un sitio de staging.",
+                "Un script de despliegue remoto escribe el entorno y después recompila y reinicia el contenedor que corresponde.",
+                "Cada destino tiene su carpeta, imagen, contenedor y puerto, así nunca se pisan.",
+                "Cada valor viaja entre comillas por SSH, para que una variable vacía conserve su lugar y no corra a las demás."
+              ]
+            },
+            {
+              "title": "Seguridad y buscadores",
+              "bullets": [
+                "Content security policy, HSTS y headers de referrer, nosniff y permisos, con los orígenes permitidos derivados de la configuración.",
+                "Robots y sitemap generados desde las rutas; staging y las páginas de detalle sin validar quedan noindex.",
+                "Módulos sólo de servidor mantienen el token de la tienda y las claves de los feeds fuera del navegador."
+              ]
+            }
+          ]
+        },
+        "deliverables": {
+          "body": "Un sitio completo de reclutamiento y comunidad, entregado en producción con fotos de socios en vivo, páginas por evento, tarjetas para compartir y su pipeline de despliegue.",
+          "groups": [
+            {
+              "title": "Superficies de la aplicación",
+              "bullets": [
+                "Home con hero ilustrado, un marco que va rotando fotos de los socios, beneficios, presentación del club, equipos, vida del club y una línea de tiempo de fotos de \"un día en el club\".",
+                "Our Club, Teams con detalle de equipo y de jugador, Club Life, News & Events con detalle de artículo y de evento, Sponsors y Join.",
+                "Moments: un feed completo de fotos con filtro por evento, páginas por evento y comentarios en 25 idiomas.",
+                "Un ticker con el clima de Vancouver en vivo y los avisos del club.",
+                "Una tienda del club sobre la API Storefront de Shopify, con páginas de producto, variantes y carrito, lista y en pausa hasta definir precios."
+              ]
+            },
+            {
+              "title": "Integraciones",
+              "bullets": [
+                "El asistente de chat de la plataforma del partner detrás de cada botón para sumarse o consultar.",
+                "Feeds de fotos, eventos y blog de la misma plataforma, con un flujo especificado de link temporal y QR para subir fotos en cada evento.",
+                "Clima desde tres proveedores con respaldo automático."
+              ]
+            },
+            {
+              "title": "Infraestructura y documentación",
+              "bullets": [
+                "Dockerfile, archivo de Compose, script de despliegue y pipeline de CI para producción y staging.",
+                "Especificaciones de los feeds para la plataforma del partner: subida de fotos, moderación y comentarios automáticos, eventos y tiempo de visualización.",
+                "Un README con la estructura, las fuentes de contenido, las integraciones, los feature flags, SEO y seguridad."
+              ]
+            }
+          ]
+        },
+        "sector": "Club deportivo",
+        "tags": [
+          "Fotos en vivo",
+          "Chat para sumarse",
+          "25 idiomas"
+        ],
+        "summary": "Sitio de un club de cricket en Canadá, pensado para sumar jugadores y mostrar la vida del club. Las fotos de los socios aparecen en vivo en el sitio y en páginas por evento, y cada botón para sumarse abre un chat de reclutamiento."
+      },
+      "digital-whale": {
+        "title": "Digital Whale",
+        "role": "Full-stack Engineer",
+        "industry": "Tecnología de marketing • SaaS para pequeñas empresas",
+        "engagement": "Proyecto en alianza",
+        "credit": "Hecho en alianza con un estudio de Canadá",
+        "subtitle": "Sitio bilingüe con asistente de IA en vivo para un SaaS de crecimiento",
+        "description": "Sitio de marketing bilingüe para Growth Desk, un SaaS que ayuda a pequeñas empresas a aprender de quienes visitan su web. Tiene un asistente de IA en vivo con reglas y un guion de respaldo, la interfaz del producto recreada en código, precios en USD o CAD según el país, alta directa de la prueba en la plataforma y un panel privado para editar cada texto, imagen y precio.",
+        "whatIs": "Digital Whale es el sitio público de Growth Desk, un producto SaaS que ayuda a negocios de servicios a iniciar conversaciones con quienes visitan su web, captar contactos y entender qué necesitan sus clientes. El sitio lleva todo el recorrido comercial: explica la propuesta, presenta cuatro productos con precio mensual publicado, publica artículos y guías de puesta en marcha, y lleva al visitante desde la primera pregunta hasta una cuenta de prueba funcionando.\nEl visitante recorre 15 páginas principales en inglés y español, con el producto mostrado como su interfaz real recreada en código: pantallas de conversaciones, contactos, base de conocimiento e insights del negocio que pasan solas y se frenan con el puntero, el foco o la preferencia de movimiento reducido.\nEn cada página está Whilly, el asistente del sitio: responde en el idioma del visitante, cita los mismos precios que muestra la página, trabaja dentro de una lista de afirmaciones aprobadas y deriva la conversación al equipo cuando alguien pide hablar con una persona. El formulario de alta crea la cuenta y la prueba directamente en la plataforma, y cada texto, imagen y precio se edita desde un panel privado con borradores, vista previa, historial y copias diarias.",
+        "problemSolved": "Un producto como Growth Desk se puede confundir fácilmente con un chatbot más, y quienes lo compran son dueños de pequeños negocios que deciden rápido. El sitio tenía que mostrar el valor real, que las preguntas de los clientes revelan qué conviene mejorar en el negocio, usando el copy aprobado por el fundador, en dos idiomas, sin publicar ninguna afirmación que el producto no pudiera respaldar y con un mismo precio en todos lados, en CAD para Canadá y en USD para el resto.\nTodos los textos, imágenes y precios viven en un único registro tipado, con la traducción al español y lo editado en el panel encima, así que un precio cambiado una vez llega a todas las páginas, a los datos estructurados y a las instrucciones del asistente. Los ejemplos de la página usan la ciudad del visitante, mientras los buscadores siempre ven una ciudad de muestra fija, y los tests fallan si falta una traducción o quedó desactualizada.\nEl asistente corre en el servidor con límites por visitante y un guion local de respaldo que sigue respondiendo y completa la derivación, y cada contacto se guarda antes de mandar el mail al equipo, así ninguno se pierde.",
+        "learnings": [
+          "Una única fuente tipada para textos, precios y datos estructurados: un precio editado una vez llega a todas las páginas, al JSON-LD y a las instrucciones del asistente.",
+          "Un modelo de lenguaje con reglas: solo en el servidor, con tiempos máximos, límites por visitante e instrucciones armadas a partir del contenido publicado y las afirmaciones aprobadas.",
+          "Un guion de respaldo que sigue respondiendo, arma el resumen del contacto y completa la derivación a una persona cuando el modelo no está disponible.",
+          "Personalización con la ciudad del visitante sin afectar la indexación: los buscadores siempre reciben la misma ciudad de muestra.",
+          "Moneda según el país sin selector, con el precio del paquete mostrado contra la suma calculada de sus productos.",
+          "Traducciones desactualizadas detectadas por los tests y marcadas campo por campo en el panel.",
+          "Un panel sin base de datos, con escrituras atómicas, historial de 40 versiones y copias diarias.",
+          "Accesibilidad verificada en CI con axe en las páginas clave, en los dos temas y con el texto más grande."
+        ],
+        "architecture": {
+          "body": "Un sitio Next.js 16 App Router con un único árbol de rutas por idioma, generado de forma estática y regenerado al publicar. La decisión central es que el contenido del sitio son datos: un registro tipado guarda cada texto, imagen y precio en inglés, y lo que ve el visitante es ese registro combinado con la traducción al español y lo publicado desde el panel. Las páginas leen el contenido con un único acceso de servidor y uno de cliente, y nunca importan el copy directo; eso permite que alguien sin conocimientos técnicos cambie el sitio, y lo que el asistente sabe de él, sin hacer un deploy.",
+          "groups": [
+            {
+              "title": "Arquitectura de la aplicación",
+              "bullets": [
+                "Inglés sin prefijo y español bajo /es/; un proxy reescribe por dentro las rutas sin prefijo, redirige las URLs /en/ escritas a mano y lleva el subdominio de prueba y www al dominio principal en un solo salto.",
+                "El idioma elegido se recuerda con una cookie; a quien tiene el navegador en español se le sugiere el sitio en español, sin redirigirlo.",
+                "Páginas estáticas que se regeneran cuando el panel publica y cada 10 minutos como red; la vista previa del panel usa draft mode.",
+                "Componentes de sección reutilizables (hero, pasos, navegación de productos, planes, tarjetas) alimentados por el registro de contenido.",
+                "Las URLs de dos arquitecturas de información anteriores redirigen de forma permanente, en los dos idiomas, a la página actual más parecida en un solo salto."
+              ]
+            },
+            {
+              "title": "Sistema de diseño",
+              "bullets": [
+                "Dos capas de design tokens, primitivos y semánticos, y componentes que usan solo los semánticos: cambiar la marca es reapuntar tokens.",
+                "Temas claro y oscuro como el mismo set semántico apuntando a primitivos distintos, aplicados antes del primer pintado para evitar el parpadeo.",
+                "Tres tamaños de texto para el visitante, definidos como tokens, con el tamaño por defecto igual al diseño original.",
+                "Una ruta de styleguide viva que dibuja cada token y cada variante de componente para revisión."
+              ]
+            },
+            {
+              "title": "Asistente de conversación",
+              "bullets": [
+                "Una ruta de servidor llama al modelo con instrucciones armadas a partir de los productos y precios publicados; la clave nunca llega al navegador.",
+                "Responde en el idioma del visitante, con el idioma de la página como valor por defecto.",
+                "Un guion local en inglés y español como respaldo, que arma el contacto, el resumen y las señales que vería el dueño del negocio.",
+                "Una derivación a una persona que junta nombre, contacto y necesidad, y avisa al equipo por mail con la conversación."
+              ]
+            },
+            {
+              "title": "SEO y datos estructurados",
+              "chips": [
+                "hreflang EN / ES",
+                "Canonical por página",
+                "Sitemap generado",
+                "Robots generado",
+                "Organization",
+                "BreadcrumbList",
+                "SoftwareApplication",
+                "Imágenes Open Graph",
+                "Personalización estable para crawlers",
+                "URLs canónicas con barra final"
+              ]
+            }
+          ]
+        },
+        "infra": {
+          "body": "Se publica como una imagen Docker construida en los runners de CI y subida a un registry de contenedores, que después se baja y se levanta en el mismo servidor que aloja la plataforma Growth Desk, detrás de nginx y Cloudflare. El servidor de producción nunca compila: solo recibe una imagen terminada, así un build de Next.js que pide mucha memoria no corre en una máquina que sirve varios proyectos en vivo.",
+          "groups": [
+            {
+              "title": "Contenedores y build",
+              "bullets": [
+                "Dockerfile de tres etapas sobre Node 20 con salida standalone, corriendo con un usuario no root.",
+                "El contenedor tiene un tope de 256 MB de memoria y solo escucha en loopback, con nginx como única entrada.",
+                "El contenido del panel y las imágenes subidas viven en un volumen montado con el dueño del usuario del contenedor, así sobreviven a cada deploy.",
+                "Healthcheck en Node cada 30 segundos con período de arranque."
+              ]
+            },
+            {
+              "title": "CI/CD",
+              "bullets": [
+                "Bitbucket Pipelines: typecheck y lint en cada pull request y en main.",
+                "Main construye la imagen de producción con caché de capas, la etiqueta con el commit y la sube con reintentos.",
+                "El paso de deploy copia el archivo de compose y corre un script remoto que baja la imagen del commit y reinicia solo el stack de este sitio, sin tocar los demás proyectos del servidor.",
+                "Los secretos (la clave del modelo, la del mail, las credenciales del panel y el secreto de alta) viven solo en un archivo con permisos restringidos en el servidor, nunca en git ni en la imagen."
+              ]
+            },
+            {
+              "title": "Borde y seguridad",
+              "bullets": [
+                "Cloudflare adelante, con certificado de origen y los headers de país y ciudad del visitante alimentando la moneda y la personalización.",
+                "Un script de nginx que solo agrega su propio sitio, valida la configuración y deshace su symlink si la validación falla.",
+                "Headers de seguridad en cada respuesta: nosniff, política de referrer estricta, frames solo del mismo origen para la vista previa del panel, política de permisos restrictiva y HSTS.",
+                "Un script de verificación post-deploy que revisa páginas en los dos idiomas, canonical y hreflang, sitemap y robots, headers de seguridad, el panel oculto y los headers de ubicación."
+              ]
+            }
+          ]
+        },
+        "deliverables": {
+          "body": "Un sitio de marketing bilingüe completo para el producto, entregado en producción con su asistente de conversación, su panel de contenido, un plugin de WordPress para los clientes y el pipeline de deploy.",
+          "groups": [
+            {
+              "title": "Superficies de la aplicación",
+              "bullets": [
+                "15 páginas principales en inglés y español: home, Growth Desk, cómo funciona, demo, productos, Conversation Bot, AI Blogging, Website, precios, alta, insights, partners, nosotros, contacto, privacidad y términos.",
+                "Cuatro artículos y tres guías de puesta en marcha: instalar la app, agregar el bot y usar Growth Desk.",
+                "La interfaz del producto recreada en código para los heros y las secciones clave (conversaciones, contactos, base de conocimiento e insights), con un recorrido que avanza solo y vistas de escritorio y celular.",
+                "Un configurador de precios para cuatro productos con resumen en vivo y el precio del paquete contra la suma de sus productos.",
+                "Formularios de contacto y de alta, con creación directa de la cuenta y la prueba en la plataforma."
+              ]
+            },
+            {
+              "title": "Panel de contenido",
+              "bullets": [
+                "Login de un solo usuario con contraseña en scrypt y sesión en cookie firmada con HMAC que vence a las 12 horas; sin credenciales configuradas, el panel queda deshabilitado.",
+                "Editores de contenido en los dos idiomas, imágenes, colores y tipografía del tema con chequeo de contraste en vivo, y ajustes como la ciudad de muestra.",
+                "Borradores, vista previa sobre el sitio real, publicación, historial de 40 versiones y copias automáticas diarias.",
+                "Avisos por campo cuando cambió el texto en inglés, y una sugerencia de traducción opcional para que una persona la revise."
+              ]
+            },
+            {
+              "title": "Integraciones y herramientas",
+              "bullets": [
+                "Respuestas del asistente y sugerencias de traducción con un modelo de lenguaje, con guion de respaldo.",
+                "Avisos al equipo por Postmark en HTML con el mismo diseño que los mails de la plataforma, para derivaciones del bot, mensajes de contacto y altas.",
+                "Endpoint público de alta de Growth Desk para crear la cuenta directamente.",
+                "Un plugin de WordPress que suma el chat de Growth Desk al sitio de cada cliente, entregado como descarga ya configurada.",
+                "Una capa de eventos de analítica respetuosa de la privacidad (solo IDs y categorías, nunca el texto de una conversación ni datos personales), lista para conectarse detrás del consentimiento.",
+                "Tests unitarios con Vitest, end-to-end y de accesibilidad con Playwright y axe, y tests de cobertura de traducciones."
+              ]
+            }
+          ]
+        },
+        "sector": "SaaS",
+        "tags": [
+          "Asistente de IA",
+          "Inglés y español",
+          "Panel de contenido"
+        ],
+        "summary": "Sitio bilingüe para un SaaS que ayuda a pequeñas empresas a aprender de sus visitantes, con un asistente de IA en cada página, el producto mostrado en código, precios en USD o CAD, alta directa de la prueba y un panel para editar todo el contenido."
+      },
+      "chris-clarke": {
+        "title": "Chris Clarke Property Management",
+        "role": "Full-stack Engineer",
+        "industry": "Inmobiliario • Administración de alquileres",
+        "engagement": "Proyecto en alianza",
+        "credit": "Hecho en alianza con un estudio de Canadá",
+        "subtitle": "Sitio con control de evidencia para un administrador de alquileres matriculado",
+        "description": "Sitio de un administrador de propiedades en alquiler matriculado en Vancouver, rehecho a partir de un handoff editorial detallado. Los textos, las fichas de prueba, las páginas legales y el formulario de consultas pasan por compuertas de publicación aplicadas en el código, y una suite automática verifica cada línea de texto, cada enlace y la accesibilidad de cada tipo de página.",
+        "whatIs": "Chris Clarke Property Management es el sitio público de un administrador de propiedades en alquiler matriculado que atiende a propietarios de Vancouver y el Lower Mainland. Se dirige a quienes tienen una o pocas viviendas en alquiler y están evaluando delegar el día a día en un profesional con el que puedan hablar directamente.\nLos visitantes pueden leer qué cubre el servicio, encontrar la situación que se parece a la suya, recorrer un Landlord Decision Centre con nueve temas y los artículos más recientes, leer reseñas verificadas de Google, comprobar la matrícula ante el regulador provincial y llegar a una página de contacto con teléfono, email y formulario. Desde cada llamado a la acción se abre un asistente de IA.\nEl sitio se rehízo de punta a punta a partir de un handoff editorial de 26 fichas, y el trabajo de ingeniería se concentra en que sus reglas se cumplan desde el código.",
+        "problemSolved": "Un administrador de propiedades que trabaja con una matrícula regulada vende confianza, y cada afirmación pública pesa: una propiedad mostrada como administrada, la historia de un propietario, una respuesta sobre las normas de alquiler de Columbia Británica o una calificación tienen que ser verdaderas y contar con permiso. El desafío era convertir un documento de reglas en un sitio que las haga cumplir por sí solo.\nPropiedades, historias de clientes y respuestas son registros tipados cuya fuente, permiso y fecha de verificación son obligatorios pero nunca se muestran; un registro al que le falta alguno se descarta antes de llegar a la página. Los registros de ejemplo se rotulan, quedan fuera del índice y se apagan en producción, las páginas legales no se indexan hasta estar aprobadas y el endpoint de consultas permanece cerrado hasta que la política de privacidad esté lista.\nUna suite de Playwright construida a partir del handoff comprueba el título SEO exacto, la meta descripción y cada línea de texto de cada página, recorre el sitio buscando enlaces rotos, canonicals, datos estructurados y afirmaciones no permitidas, y corre controles WCAG 2.1 A/AA en escritorio y celular.",
+        "learnings": [
+          "El texto como contrato testeado: cada línea aprobada, el título SEO y la meta descripción se verifican por página en CI.",
+          "Reglas de marca aplicadas por un crawler que revisa cada página en busca de afirmaciones no permitidas, placeholders y enlaces rotos.",
+          "Control de evidencia en la capa de datos: un registro sin fuente o sin permiso se descarta en lugar de mostrarse incompleto.",
+          "Contenido de ejemplo rotulado, fuera del índice, excluido del sitemap y apagado en los builds de producción.",
+          "Entrega idempotente de consultas, con estado por canal, para que un reintento repita sólo el canal que falló.",
+          "Siete idiomas adicionales tipados contra el diccionario en inglés, que se activan sólo cuando existe una traducción revisada.",
+          "Reseñas de Google resueltas en el servidor, con caché de una hora y una copia textual de respaldo.",
+          "Medición con ocho eventos de GA4 que nunca llevan datos personales."
+        ],
+        "architecture": {
+          "body": "Una aplicación Next.js 15 App Router renderizada en el servidor y organizada en dos grupos de rutas: el sitio público, dentro de un único árbol localizado, y un área interna de exploración de diseño que queda fuera del índice. Los textos estables viven en diccionarios TypeScript tipados, el contenido estructural como los temas del Decision Centre y la navegación vive en módulos de contenido, y los registros que cambian con el tiempo (propiedades, historias de clientes, respuestas y artículos) llegan desde un CMS headless compartido mediante ISR y un webhook de revalidación bajo demanda.",
+          "groups": [
+            {
+              "title": "Arquitectura de la aplicación",
+              "bullets": [
+                "Diecisiete rutas de página: home, servicios, a quién ayudamos con una página dedicada a cambiar de administrador, propiedades e historias de clientes con sus detalles, un Decision Centre de nueve temas con páginas de respuesta, about, contacto, páginas legales y preferencias de privacidad.",
+                "Los datos del sitio (contacto, orden de navegación, datos de matrícula y flags de funcionalidades) se definen una sola vez en un módulo de contenido y todas las páginas los leen de ahí.",
+                "Un sistema de diseño propio, Keystone: tokens, primitivas de títulos, bloques de sección y un componente de aparición que respeta la preferencia de movimiento reducido.",
+                "Las URLs antiguas redirigen de forma permanente a su contenido equivalente, nunca al home."
+              ]
+            },
+            {
+              "title": "Contenido y compuertas de publicación",
+              "bullets": [
+                "Registros tipados para propiedades, historias de clientes y respuestas, con campos internos de fuente, permiso y verificación.",
+                "Las etiquetas de estado de una propiedad (administrada, disponible para alquilar, alquilada recientemente) se derivan de los hechos de base en lugar de guardarse como una etiqueta comercial.",
+                "Los enlaces de \"Read next\" aparecen sólo para respuestas ya escritas; un título propuesto nunca genera un enlace.",
+                "Las páginas legales quedan con noindex y fuera del sitemap hasta que se cargan un texto aprobado y una fecha de vigencia.",
+                "Las secciones opcionales desaparecen cuando están vacías, y el texto nunca se muestra con tokens de plantilla sin reemplazar."
+              ]
+            },
+            {
+              "title": "Consultas y asistente",
+              "bullets": [
+                "Endpoint de consultas validado con Zod, protegido con un campo trampa y un límite de pedidos por IP.",
+                "Entrega por email con Postmark más un webhook opcional a un CRM con su propio header de idempotencia, secreto bearer y timeout.",
+                "Cada llamado a la acción de chat abre el asistente de IA y, si no está disponible, lleva a contacto; teléfono, email y formulario funcionan siempre.",
+                "La atribución del primer contacto se captura al llegar y viaja junto con la consulta."
+              ]
+            },
+            {
+              "title": "SEO y datos estructurados",
+              "chips": [
+                "Canonical propio por página",
+                "Listo para hreflang",
+                "Organization",
+                "Person",
+                "ProfilePage",
+                "EducationalOccupationalCredential",
+                "BreadcrumbList",
+                "Article",
+                "Sitemap generado",
+                "robots generado"
+              ]
+            }
+          ]
+        },
+        "infra": {
+          "body": "Desplegado como un contenedor Docker en el servidor propio del estudio, detrás de Cloudflare, con tres entornos de despliegue manejados desde Bitbucket Pipelines y todos los secretos inyectados al momento de desplegar.",
+          "groups": [
+            {
+              "title": "Contenedores y build",
+              "bullets": [
+                "Dockerfile multi-etapa sobre node:21-alpine con targets de desarrollo y producción elegidos según el entorno.",
+                "Healthcheck de Compose que consulta la app cada 30 segundos, con un start period.",
+                "Los artefactos de build anteriores se borran antes de cada build para que cada imagen arranque limpia."
+              ]
+            },
+            {
+              "title": "CI/CD",
+              "bullets": [
+                "Pipelines por rama para producción, staging y desarrollo, cada uno enviando un script de despliegue por SSH a su host.",
+                "El script de despliegue hace hard reset contra la rama y reescribe el archivo de entorno en cada despliegue, así ninguna credencial vive en el repositorio.",
+                "Un comando de test que compila con el contenido de ejemplo y el formulario activados y después corre la suite end-to-end completa contra ese build."
+              ]
+            },
+            {
+              "title": "Edge, seguridad y frescura del contenido",
+              "bullets": [
+                "Content security policy con una allowlist explícita para el asistente, el CMS, analytics y Cloudflare Insights, más headers de HSTS, frames, referrer y permisos.",
+                "Los registros del CMS se cachean diez minutos bajo un tag compartido, los artículos del Decision Centre se refrescan cada cinco minutos, y un webhook protegido con secreto revalida el contenido al publicar sin necesidad de redesplegar.",
+                "Si el CMS no responde, las páginas muestran estados vacíos en lugar de romperse."
+              ]
+            }
+          ]
+        },
+        "deliverables": {
+          "body": "Un sitio público rehecho y en producción, con su sistema de diseño, sus compuertas de contenido, la suite de tests automáticos y el pipeline de despliegue.",
+          "groups": [
+            {
+              "title": "Superficies de la aplicación",
+              "bullets": [
+                "Home con hero, situaciones de propietarios, presentación del administrador con verificación de matrícula, carrusel de reseñas de Google, preguntas frecuentes y llamado a la acción final.",
+                "Página de servicios organizada en cinco áreas de trabajo, más a quién ayudamos con cuatro situaciones de propietarios y una página dedicada a quienes cambian de administrador.",
+                "Landlord Decision Centre con nueve temas, plantillas de respuesta y los artículos más recientes del CMS con un botón para ver todos.",
+                "Propiedades e historias de clientes con plantillas de listado y detalle, about, contacto con formulario, privacidad, términos, preferencias de privacidad y una página 404 propia."
+              ]
+            },
+            {
+              "title": "Integraciones",
+              "bullets": [
+                "CMS headless compartido para artículos y registros, filtrado por proyecto.",
+                "Google Places API para la calificación y las reseñas, con una copia textual de respaldo.",
+                "Email transaccional con Postmark, webhook opcional a un CRM, asistente de IA y Google Analytics 4 con página para desactivarlo."
+              ]
+            },
+            {
+              "title": "Calidad y documentación",
+              "bullets": [
+                "Suites de Playwright para fidelidad del texto, integridad del sitio, interacciones, accesibilidad y preparación para otros idiomas.",
+                "Un README que indica dónde vive cada contenido, qué reglas del handoff aplica el código, los pasos para lanzar un idioma nuevo y las compuertas de publicación pendientes.",
+                "Once exploraciones de diseño internas guardadas en el repositorio como referencia, fuera del índice."
+              ]
+            }
+          ]
+        },
+        "sector": "Administración de alquileres",
+        "tags": [
+          "Textos testeados",
+          "Control de publicación",
+          "WCAG 2.1 AA"
+        ],
+        "summary": "Sitio de un administrador de alquileres en Vancouver, con servicios, situaciones de propietarios, un centro de decisiones con artículos, reseñas de Google y contacto. Cada página se verifica de forma automática en textos, enlaces y accesibilidad."
+      },
+      "washme": {
+        "title": "WashMe Property Services",
+        "role": "Full-stack Engineer",
+        "industry": "Servicios para propiedades • Limpieza de exteriores",
+        "engagement": "Proyecto en alianza",
+        "credit": "Hecho en alianza con un estudio de Canadá",
+        "subtitle": "Sitio de una empresa de limpieza de exteriores y cuidado de propiedades",
+        "description": "Sitio de una empresa de limpieza de exteriores que trabaja con casas y edificios en régimen strata en el Gran Vancouver, reconstruido a partir de un handoff de desarrollo escrito. Fotos reales de trabajos en un comparador antes/después, reseñas de Google en vivo, presupuestos derivados al software de gestión de la empresa y una capa de contenido que publica solo lo verificado.",
+        "whatIs": "WashMe Property Services es una empresa de limpieza de exteriores y cuidado de propiedades que trabaja con casas y edificios administrados en régimen strata en el Gran Vancouver. Su sitio presenta la empresa, explica cada servicio, separa sus dos públicos —propietarios de casas y los administradores y consejos que gestionan edificios strata— y lleva a cada visitante calificado al flujo de pedido de presupuesto que la empresa ya usa en su software de gestión de servicios.\nEl sitio se reconstruyó a partir de un handoff de desarrollo escrito, con identificadores de página, estado de publicación, textos, configuración, SEO y criterios para las imágenes. El visitante recorre páginas para casas y para edificios strata, un hub de servicios con seis páginas de servicio, Our Work, About, recursos con preguntas frecuentes y guías de mantenimiento, zonas de servicio, contacto y un blog. Las fotos de trabajos de la propia empresa aparecen en todo el sitio, y los pares antes/después tomados desde el mismo punto muestran resultados reales en un comparador.\nLa home abre con un panel de fotos redondeado que alterna cuatro imágenes con fundido y un control de pausa. También se construyó una escena en Three.js con una casa que se lava por zonas a medida que el visitante hace scroll; hoy está en pausa a pedido del dueño, lista para volver a activarse.",
+        "problemSolved": "A una empresa de cuidado de propiedades se la elige por confianza: el visitante va a dejar subir a un equipo a su techo o a su edificio, y quiere ver pruebas del trabajo y entender el proceso antes de pedir un presupuesto. El handoff sumó un segundo requisito: el sitio solo podía publicar lo que la empresa pudiera respaldar.\nEl sistema lo resuelve con un control de contenido integrado en la capa de rutas. Cada página tiene un estado de publicación que decide si se enlaza, si se indexa y si entra en el sitemap. Los datos del negocio que todavía no están verificados quedan ocultos hasta que se cargan por configuración, y los datos estructurados incluyen solo hechos confirmados. Las páginas que esperan evidencia existen y compilan, pero quedan sin enlaces y con noindex hasta que el dueño las habilita.\nLos pedidos de presupuesto van al portal de clientes que la empresa ya usa, con la URL validada al compilar y el contacto como respaldo. Las reseñas llegan directo de Google, en el orden de Google, y el módulo se oculta cuando no hay datos.",
+        "learnings": [
+          "El estado de publicación como única fuente de verdad de las rutas: un solo campo decide si una página se publica, se indexa y entra en el sitemap.",
+          "Contenido separado de la presentación: un módulo de contenido tipado y una sola ruta catch-all que arma cada página a partir de una unión de tipos de bloque.",
+          "Datos estructurados acotados a hechos verificados, sin calificaciones, precios, teléfono ni dirección hasta que estén confirmados.",
+          "Redirecciones en un solo salto: las URLs heredadas y la barra final se resuelven en la misma pasada del middleware.",
+          "Un comparador antes/después donde el arrastre horizontal mueve el control y el deslizamiento vertical sigue haciendo scroll, con un input de rango oculto para teclado y lectores de pantalla.",
+          "Un pipeline de imágenes que genera cada foto en AVIF con anchos fijos, para que el servidor nunca redimensione al momento del pedido.",
+          "Analytics que se carga solo con consentimiento, con anonimización de IP y limpieza de cookies si el consentimiento se retira.",
+          "Movimiento accesible: rotación del hero con pausa, respeto por la preferencia de movimiento reducido y un velo medido para mantener contraste 4,5:1 sobre cada foto.",
+          "Una escena 3D con shaders GLSL propios para el lavado, ajustada por dispositivo y cargada solo cuando su sección se acerca a la pantalla."
+        ],
+        "architecture": {
+          "body": "Un sitio Next.js 15 App Router renderizado en el servidor y sin base de datos propia. La decisión central es una capa de contenido tipada: un registro de rutas que replica el manifiesto del handoff —identificador, URL, estado, título, descripción y página padre— y un módulo de contenido que guarda cada página como una lista de bloques tipados. Una sola ruta catch-all resuelve cada URL contra su entrada del registro, renderiza sus bloques y deriva del mismo registro la metadata, las migas de pan y los datos estructurados, así la navegación, el sitemap y el JSON-LD no pueden desalinearse del contenido.",
+          "groups": [
+            {
+              "title": "Arquitectura de la aplicación",
+              "bullets": [
+                "Next.js 15 App Router con una sola ruta catch-all para el sitio y grupos de rutas aparte para el blog y las páginas heredadas ocultas.",
+                "Un registro de 34 rutas con siete estados de publicación, del que se derivan la publicación, la indexación, el sitemap y las migas de pan.",
+                "El contenido de cada página como una unión discriminada de tipos de bloque que renderiza un único componente de vista, con los textos tal cual los entregó el handoff.",
+                "Un middleware que resuelve en un solo salto las redirecciones heredadas y la barra final.",
+                "Componentes de cliente limitados a la interacción concreta: rotación del hero, comparador antes/después, menú mobile, consentimiento, botón del chat y la escena 3D."
+              ]
+            },
+            {
+              "title": "Funcionalidades",
+              "bullets": [
+                "Hero de la home con cuatro fotos que se alternan con fundido, una tarjeta de servicio con una barra de progreso por foto y control de pausa.",
+                "Comparador antes/después con fotos de trabajos de la propia empresa en la home y en las páginas de servicio.",
+                "Páginas por público para casas y edificios strata, un hub de servicios con seis páginas, recursos con preguntas frecuentes y guías de mantenimiento, y zonas de servicio.",
+                "Blog leído desde un CMS headless, actualizado cada 10 minutos, con tiempo de lectura y fechas en hora de Vancouver.",
+                "Reseñas de Google en vivo mediante la Places API, cacheadas por un día y ocultas cuando no hay datos.",
+                "Cada botón de presupuesto lleva al portal de clientes que la empresa ya usa, validado al compilar y con el contacto como respaldo."
+              ]
+            },
+            {
+              "title": "Escena 3D",
+              "bullets": [
+                "Una casa de dos plantas con garaje, porche y jardín a la hora dorada, armada en Three.js con texturas y cielo CC0.",
+                "GLSL propio para la suciedad según el tipo de superficie —revestimiento, chorreaduras del techo, musgo, canaletas, vidrio, hormigón y madera—, con estados de mojado y recién lavado.",
+                "Cinco zonas de lavado en el orden real del trabajo, guiadas por el scroll y suavizadas para que la limpieza nunca se adelante a la página.",
+                "Oclusión ambiental y postprocesado en desktop; texturas más chicas, menos hojas y menor densidad de píxeles en celulares; una imagen fija cuando no hay WebGL."
+              ]
+            },
+            {
+              "title": "Capa de SEO y confianza",
+              "chips": [
+                "Metadata por página",
+                "Sitemap generado",
+                "robots generado",
+                "Organization",
+                "Service",
+                "BreadcrumbList",
+                "FAQPage",
+                "Noindex en páginas en espera",
+                "Interruptor noindex para staging",
+                "Analytics con consentimiento"
+              ]
+            }
+          ]
+        },
+        "infra": {
+          "body": "Desplegado como contenedor Docker en los servidores del estudio partner detrás de Cloudflare, con producción y staging alimentados desde ramas distintas. El comportamiento en runtime se controla con un contrato de configuración chico y valores por defecto seguros, así una variable faltante deja el sitio funcionando.",
+          "groups": [
+            {
+              "title": "Contenedores y build",
+              "bullets": [
+                "Dockerfile multi-etapa sobre node:21-alpine con targets de desarrollo y producción, elegidos desde el entorno en Compose.",
+                "Healthcheck de Compose que consulta la app cada 30 segundos, con un start period.",
+                "Fotos generadas de antemano con anchos fijos por un script, para que el servidor en marcha nunca redimensione imágenes."
+              ]
+            },
+            {
+              "title": "CI/CD",
+              "bullets": [
+                "Bitbucket Pipelines: la rama main despliega a producción y la rama develop a staging.",
+                "Cada despliegue envía un script por SSH a la cuenta de despliegue, que actualiza el código, escribe un archivo de entorno nuevo desde las variables del despliegue y reconstruye el contenedor.",
+                "Sin credenciales en el repositorio."
+              ]
+            },
+            {
+              "title": "Configuración y edge",
+              "bullets": [
+                "Un contrato de configuración para la URL de presupuestos, el dominio, los datos de contacto, el ID de analytics, el tenant del chat y la indexación.",
+                "Un solo interruptor pone staging en noindex y hace que robots bloquee todo, así staging nunca compite con producción.",
+                "Una política de seguridad de contenido en producción que habilita solo los orígenes de pagos, analytics, mapas, CMS y chat que el sitio usa.",
+                "Los archivos 3D se sirven con caché inmutable de un año y URLs versionadas, para que un cambio igual se propague."
+              ]
+            }
+          ]
+        },
+        "deliverables": {
+          "body": "Una reconstrucción completa del sitio de la empresa sobre la dirección de diseño aprobada, entregada en producción con su modelo de contenido, su contrato de configuración y un registro de implementación con cada decisión tomada junto al dueño.",
+          "groups": [
+            {
+              "title": "Superficies de la aplicación",
+              "bullets": [
+                "Home, Residential, Strata, Services con seis páginas de servicio, Our Work, About, Our People & Standards, Resources con preguntas frecuentes y dos guías de mantenimiento, Service Areas, Contact, Privacy, Terms y Blog.",
+                "Header transparente sobre el hero que pasa a sólido al hacer scroll, menú mobile a pantalla completa, subnavegación de servicios, migas de pan y footer con la navegación completa.",
+                "Versión mobile donde los grupos de tarjetas pasan a filas horizontales con snap, lo que bajó la home en un celular de 375px de 13.588px a 7.673px de alto.",
+                "Páginas en espera —por ciudad, de proyectos y de planes— construidas y listas, sin enlaces y con noindex hasta verificar su contenido."
+              ]
+            },
+            {
+              "title": "Integraciones",
+              "bullets": [
+                "Portal de clientes del software de gestión de servicios para los pedidos de presupuesto.",
+                "Google Places API para las reseñas en vivo.",
+                "CMS headless para el blog y un asistente de chat con IA embebido, con panel de respaldo.",
+                "Google Analytics 4 detrás de un banner de consentimiento."
+              ]
+            },
+            {
+              "title": "Documentación y control de calidad",
+              "bullets": [
+                "Un registro de implementación con cada decisión del dueño y su fecha, cada desvío respecto del handoff y los controles de lanzamiento pendientes.",
+                "Registro de origen y licencia de cada foto de stock, separado de las fotos de trabajos de la propia empresa.",
+                "Verificado sobre un build de producción: 32 rutas que responden 200 con un único H1, sin enlaces internos rotos ni páginas en espera enlazadas, y 17 páginas en seis anchos de 320 a 1440px sin scroll horizontal y con áreas táctiles de al menos 44px."
+              ]
+            }
+          ]
+        },
+        "sector": "Servicios para propiedades",
+        "tags": [
+          "Antes/después",
+          "Contenido verificado",
+          "Casas y edificios"
+        ],
+        "summary": "Sitio de una empresa de limpieza de exteriores en el Gran Vancouver, con servicios, páginas para casas y edificios strata, fotos reales de antes y después, reseñas de Google en vivo, blog y pedidos de presupuesto conectados al software de gestión de la empresa."
       }
     },
     "tabOverview": "Overview",

@@ -264,8 +264,10 @@
     padding-top: 0rem;
     width: 100%;
     box-sizing: border-box;
-    overflow-x: hidden;
-    overflow-y: visible;
+    // clip, no hidden: hidden convierte el bloque en contenedor de scroll
+    // (overflow-y visible pasa a auto) y en el celu el dedo queda trabado
+    // en la tarjeta en vez de mover la página.
+    overflow-x: clip;
     position: relative;
   }
 
@@ -273,8 +275,10 @@
     width: 100%;
     padding: 0.5rem;
     box-sizing: border-box;
-    overflow-x: hidden;
-    overflow-y: visible;
+    // clip, no hidden: hidden convierte el bloque en contenedor de scroll
+    // (overflow-y visible pasa a auto) y en el celu el dedo queda trabado
+    // en la tarjeta en vez de mover la página.
+    overflow-x: clip;
   }
 
   .projectsGrid {
@@ -286,8 +290,10 @@
     gap: 1.75rem;
     width: 100%;
     box-sizing: border-box;
-    overflow-x: hidden;
-    overflow-y: visible;
+    // clip, no hidden: hidden convierte el bloque en contenedor de scroll
+    // (overflow-y visible pasa a auto) y en el celu el dedo queda trabado
+    // en la tarjeta en vez de mover la página.
+    overflow-x: clip;
     min-height: auto;
   }
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import ProjectShopCard from '../../components/ProjectShopCard/ProjectShopCard';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '../../hooks/Scroll';
@@ -20,9 +20,9 @@ interface Props {
 
 const Projects = ({ initialProjects }: Props) => {
   const [projects, setProjects] = useState<ProjectCardData[]>(initialProjects);
-  // Arranca en 'all': entrar a case studies y ver un subconjunto filtrado
-  // esconde la mayor parte del trabajo. El destacado queda a un clic, al lado.
-  const [activeTab, setActiveTab] = useState<TabKey>('all');
+  // Arranca en 'featured': lo primero que se ve es lo mejor del estudio.
+  const [activeTab, setActiveTab] = useState<TabKey>('featured');
+  const restoredRef = useRef(false);
   const elementsRef = useScrollAnimation();
   const { t } = useLanguage();
 
@@ -33,12 +33,39 @@ const Projects = ({ initialProjects }: Props) => {
     setProjects(initialProjects);
   }, [initialProjects]);
 
+  /* Volver desde un case study tiene que dejarte donde estabas: mismo filtro y
+     mismo scroll. El tab se guarda en sessionStorage al cambiarlo y el scroll
+     al tocar una tarjeta; al montar se restauran los dos (layout effect para
+     que el filtro cambie antes de pintar y no se vea el salto). */
+  useLayoutEffect(() => {
+    const saved = sessionStorage.getItem('projects:tab') as TabKey | null;
+    if (saved && ['featured', 'all', 'platform', 'landing'].includes(saved)) setActiveTab(saved);
+  }, []);
+
+  useEffect(() => {
+    if (!restoredRef.current) {
+      restoredRef.current = true;
+      const y = Number(sessionStorage.getItem('projects:scroll'));
+      sessionStorage.removeItem('projects:scroll');
+      if (y > 0) {
+        // Dos intentos: el router puede mandar arriba después del primer frame.
+        requestAnimationFrame(() => window.scrollTo(0, y));
+        setTimeout(() => window.scrollTo(0, y), 120);
+      }
+      return;
+    }
+    sessionStorage.setItem('projects:tab', activeTab);
+  }, [activeTab]);
+
+  const rememberScroll = () => {
+    sessionStorage.setItem('projects:tab', activeTab);
+    sessionStorage.setItem('projects:scroll', String(window.scrollY));
+  };
+
   const tabs: { key: TabKey; labelKey: string }[] = [
-    // 'all' primero porque es el estado por defecto: el tab activo al entrar
-    // tiene que ser el de la izquierda, si no se lee como que algo se saltó.
-    { key: 'all', labelKey: 'projects.tabs.all' },
+    // El tab por defecto va a la izquierda: si no, se lee como que algo se saltó.
     { key: 'featured', labelKey: 'projects.tabs.featured' },
-    { key: 'product', labelKey: 'projects.badges.product' },
+    { key: 'all', labelKey: 'projects.tabs.all' },
     { key: 'platform', labelKey: 'projects.badges.platform' },
     { key: 'landing', labelKey: 'projects.badges.landing' },
   ];
@@ -98,7 +125,7 @@ const Projects = ({ initialProjects }: Props) => {
               </div>
             </div>
 
-            <div className={styles.projectsGrid}>
+            <div className={styles.projectsGrid} onClickCapture={rememberScroll}>
               {filteredProjects.map((project, index) => (
                 <motion.div
                   key={`${activeTab}-${project.title}-${index}`}
