@@ -712,6 +712,72 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--navy)}
 .drop b{color:var(--navy)}
 .ai-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:1px 7px}
 .ai-badge svg{width:11px;height:11px}
+.aihero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:14px;background:linear-gradient(120deg,#f4f8fd 0%,#eaf2fb 55%,#e4f5f7 100%);border:1px solid #d6e3f3;color:#475467;box-shadow:0 1px 2px rgba(16,24,40,.04);position:relative;overflow:hidden}
+.aihero::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(95,221,229,.22),rgba(95,221,229,0) 70%);pointer-events:none}
+.aihero .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);font-weight:600;margin-bottom:3px}
+.aihero b{color:var(--navy);font-size:15.5px;font-family:Lora,serif;display:block;line-height:1.35}
+.aihero .btn{position:relative;z-index:1}
+.aix{position:absolute;top:8px;right:8px;z-index:2;border:0;background:none;padding:4px;border-radius:6px;color:#98a2b3;cursor:pointer;line-height:0}.aix:hover{color:var(--navy);background:rgba(31,42,68,.06)}.aix svg{width:14px;height:14px}
+.aihero.done{background:#f7f9fc}
+@media(max-width:640px){.aihero{padding:16px}.aihero>div{flex:1 1 calc(100% - 66px)}.aihero b{font-size:14.5px}.aihero .btn{flex:1 1 100%;justify-content:center}}
+@media(max-width:760px){#modal .rv-sum .spacer,#modal .rv-sum>.small{display:none}#modal .rv-sum.on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.rv-sum .l{font-size:10.5px}}
+.btn.airev{background:linear-gradient(120deg,#1f2a44,#0753b1);border-color:transparent;color:#fff}.btn.airev:hover{filter:brightness(1.1)}
+/* AI review: split view */
+#modal .mb.xwide{max-width:1120px}
+#modal .mb.xwide .mbd{padding:0}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);height:min(68vh,640px)}
+.rv-doc{background:#eef1f6;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.rv-tabs{display:flex;gap:4px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:none;flex:none}
+.rv-tabs span{white-space:nowrap;font-size:11.5px;padding:5px 8px;border-radius:8px 8px 0 0;color:var(--faint);background:#e2e7ef;transition:.25s}
+.rv-tabs span.on{background:#fff;color:var(--navy);font-weight:600}
+.rv-tabs span.seen:not(.on){color:#475467}
+.rv-tabs span.seen:not(.on)::after{content:' \2713';color:var(--green)}
+.rv-pane{flex:1;overflow:auto;position:relative;min-height:0;scroll-behavior:smooth}
+.rv-page{background:#fff;margin:0 12px 12px;padding:22px 24px;font-family:Lora,Georgia,serif;font-size:13px;line-height:1.7;color:#2b3444;min-height:100%;box-shadow:0 1px 2px rgba(16,24,40,.06);position:relative;animation:fade .25s}
+.rv-page h4{font-size:15px;margin-bottom:2px}.rv-page .sub{font-family:Geist,sans-serif;font-size:11px;color:var(--faint);margin-bottom:16px;letter-spacing:.02em}
+.rv-page h5{font-family:Geist,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 4px}
+.rv-page p{margin:0 0 6px}
+.rv-page mark{background:none;color:inherit;border-radius:3px;padding:1px 2px;background-image:linear-gradient(#fff1a8,#fff1a8);background-repeat:no-repeat;background-size:0% 100%;transition:background-size .5s ease,box-shadow .3s}
+.rv-page mark.lit{background-size:100% 100%;box-shadow:0 0 0 2px #ffe27a}
+.rv-page mark.warn.lit{background-image:linear-gradient(#ffdcc2,#ffdcc2);box-shadow:0 0 0 2px #f6b78b}
+.rv-scan{position:absolute;left:0;right:0;height:60px;pointer-events:none;background:linear-gradient(180deg,rgba(95,214,226,0),rgba(95,214,226,.22),rgba(95,214,226,0));border-bottom:2px solid rgba(7,83,177,.35);animation:scan 1.1s ease-in-out infinite}
+@keyframes scan{0%{top:0}100%{top:calc(100% - 60px)}}
+.rv-qa{display:flex;flex-direction:column;min-height:0}
+.rv-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line-2);flex:none}
+.rv-top .bar{flex:1;height:6px;border-radius:9px;background:var(--gray-bg);overflow:hidden}
+.rv-top .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5fdde5,#0753b1);transition:width .35s}
+.rv-top .tm{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);min-width:44px;text-align:right}
+.rv-list{flex:1;overflow:auto;padding:6px 10px 12px;scroll-behavior:smooth}
+.rv-q{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 10px;padding:9px 8px;border-radius:10px;font-size:13px;opacity:.45;transition:opacity .3s,background .3s}
+.rv-q.go,.rv-q.done{opacity:1}.rv-q.go{background:var(--blue-soft)}
+.rv-q.done{cursor:pointer}.rv-q.done:hover,.rv-q.sel{background:#f2f6fc}
+.rv-q .ix{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;background:var(--gray-bg);color:var(--muted)}
+.rv-q.done .ix{background:var(--green-bg);color:var(--green)}.rv-q.done .ix svg{width:11px;height:11px}
+.rv-q .qt{color:#475467}.rv-q:not(.go):not(.done) .an{display:none}.rv-q .an{grid-column:2;font-weight:600;color:var(--navy);min-height:1.2em}
+.rv-q .an:empty::before{content:'';display:inline-block;width:70px;height:9px;border-radius:5px;background:linear-gradient(90deg,#e6ebf2,#f4f6f9,#e6ebf2);background-size:200% 100%;animation:shim 1s linear infinite}
+.rv-q:not(.go) .an:empty::before{animation:none}
+@keyframes shim{to{background-position:-200% 0}}
+.rv-q .sr{grid-column:2;font-size:11px;color:var(--blue);display:none;align-items:center;gap:4px}
+.rv-q .sr svg{width:11px;height:11px}.rv-q.done .sr{display:inline-flex;animation:fade .3s}
+.rv-flags{margin:8px 8px 0;display:none}
+.rv-flags.on{display:block;animation:pop .25s}
+.rv-flags h5{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 6px;font-family:Geist,sans-serif}
+.rv-f{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;font-size:12.5px;margin-bottom:6px;cursor:pointer;line-height:1.45}
+.rv-f svg{width:16px;height:16px;flex:none;margin-top:1px}
+.rv-f.w{background:var(--amber-bg);color:#7a4a08}.rv-f.k{background:var(--green-bg);color:#1a644f}
+.rv-f b{display:block;font-size:13px}
+.rv-sum{display:none;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line-2);background:linear-gradient(120deg,#f2fafc,#eef4fc);flex:none}
+.rv-sum.on{display:flex;animation:fade .3s}
+.rv-sum .n{font-family:Lora,serif;font-size:22px;font-weight:600;color:var(--navy);line-height:1}
+.rv-sum .l{font-size:11px;color:var(--muted)}
+.rv-sum s{color:var(--faint)}
+@media(max-width:760px){
+  #modal .mb.xwide .mbd{padding:0}
+  .rv-doc,.rv-qa{min-width:0}.rv{grid-template-columns:minmax(0,1fr);grid-template-rows:230px minmax(0,1fr);height:calc(100dvh - 12vh - 140px);min-height:520px}
+  .rv-doc{border-right:0;border-bottom:1px solid var(--line)}
+  .rv-page{padding:16px 16px;font-size:12.5px}
+  .rv-sum{gap:10px}.rv-sum .n{font-size:18px}
+}
 .vam{display:grid;grid-template-columns:minmax(0,860px) 270px;justify-content:center;gap:24px 48px;align-items:center}
 .vamap{width:100%;max-width:860px;height:auto;display:block;margin:0 auto}
 .vamap .st{fill:url(#vag);stroke:#b3c2d8;stroke-width:1.1;stroke-linejoin:round;filter:drop-shadow(0 10px 18px rgba(31,42,68,.10))}
@@ -1149,7 +1215,7 @@ function sendEmail(tpl,o,extra){S.emails.push(Object.assign({id:'e'+Date.now()+M
 /* ---------- UI primitives ---------- */
 function toast(msg,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.innerHTML=(err?I.warn:I.ok)+'<span>'+msg+'</span>';$('#toasts').appendChild(t);setTimeout(()=>{t.style.transition='opacity .3s';t.style.opacity='0';setTimeout(()=>t.remove(),300)},3400)}
 function modal(title,body,foot,wide){$('#modal').innerHTML=`<div class="ov" onclick="if(event.target===this)closeModal()"><div class="mb ${wide?'wide':''}" role="dialog" aria-modal="true"><div class="mh"><h3>${title}</h3><button class="x" onclick="closeModal()" aria-label="Close">${I.x}</button></div><div class="mbd">${body}</div>${foot?`<div class="mf">${foot}</div>`:''}</div></div>`;const f=$('#modal input:not([type=checkbox]),#modal textarea');if(f&&window.innerWidth>700)setTimeout(()=>f.focus(),30)}
-function closeModal(){$('#modal').innerHTML=''}
+function closeModal(){$('#modal').innerHTML='';if(typeof RV!=='undefined')RV=null}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal').innerHTML)closeModal();else if(typeof VW!=='undefined'&&VW)closeViewer()}});
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 const opt=(v,l,sel)=>`<option value="${esc(v)}" ${sel?'selected':''}>${esc(l)}</option>`;
@@ -1299,6 +1365,7 @@ function vCover(){
     ['E','Workflow dashboard','Pending \u2192 In Progress \u2192 Completed',"enter('admin','#/admin/orders')"],
     ['F','Virginia CIC certificate','Stored, auto-included, attachable',"enter('admin','#/admin/documents')"],
     ['G','One-click package','Review, sign and release, plus a real ZIP',`enter('admin','#/admin/order/${(S.orders.find(o=>o.status==='In Progress'&&o.cid==='c6')||S.orders[S.orders.length-1]).id}')`],
+    ['\u2726','AI review','Watch AI fill in a lender questionnaire',"aiDemo()"],
     ['H','Payments & pricing','Stripe cards + ACH, fees per community',"enter('admin','#/admin/settings')"],
     ['I','Email notifications','Every branded email, ready to preview',"enter('admin','#/admin/emails')"],
     ['J','Ledger, refunds, reports','Transactions, refunds, revenue, CSV',"enter('admin','#/admin/reports')"]
@@ -1583,7 +1650,7 @@ function admin(p){
     
     <div class="me"><span class="avatar">${initials(S.staff)}</span><div style="flex:1;min-width:0"><b>${S.staff}</b><small>Admin \u00b7 Bellum staff</small></div><button class="x" title="Sign out" onclick="logout('admin')" style="color:#8792ad">${I.x}</button></div></aside>
   <div class="main">
-    <div class="topbar"><button class="burger" onclick="sideToggle()" aria-label="Menu" title="Menu ( [ )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="search">${I.search}<input class="in" placeholder="Search orders, addresses, names\u2026" value="${esc(F.q)}" onkeydown="if(event.key==='Enter'){F.q=this.value;F.status='all';go('#/admin/orders');render()}"></div><span class="spacer"></span><button class="btn sm ai" onclick="aiToggle()">${I.spark}<span class="lbl">Ask AI</span></button><a class="btn primary sm" href="javascript:void 0" onclick="staffNewOrder()">${I.plus}<span class="lbl">New order</span></a></div>
+    <div class="topbar"><button class="burger" onclick="sideToggle()" aria-label="Menu" title="Menu ( [ )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="search">${I.search}<input class="in" placeholder="Search orders, addresses, names\u2026" value="${esc(F.q)}" onkeydown="if(event.key==='Enter'){F.q=this.value;F.status='all';go('#/admin/orders');render()}"></div><span class="spacer"></span><button class="btn sm dark airev" onclick="aiDemo()">${I.spark}<span class="lbl">AI review</span></button><button class="btn sm ai" onclick="aiToggle()">${I.spark}<span class="lbl">Ask your assistant</span></button><a class="btn primary sm" href="javascript:void 0" onclick="staffNewOrder()">${I.plus}<span class="lbl">New order</span></a></div>
     <div class="content">${body}</div></div></div>`;
 }
 function staffNewOrder(){W=newW();enter('client','#/portal/new');toast('Orders are placed from the client portal \u2014 the same form your clients use')}
@@ -1609,6 +1676,7 @@ function vDash(){
   const months=[];for(let i=5;i>=0;i--){const d=new Date(TODAY);d.setDate(1);d.setMonth(d.getMonth()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');months.push({label:d.toLocaleDateString('en-US',{month:'short'}),value:netOf(S.txns.filter(t=>t.kind!=='failed'&&t.at.slice(0,7)===k))})}
   const cnt=s=>S.orders.filter(o=>o.status===s).length;
   return`<div class="ph"><div><h1>Good ${new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening'}, ${S.staff.split(' ')[0]}</h1><p>${TODAY.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} \u00b7 here\u2019s what needs you today.</p></div><span class="spacer"></span><button class="btn sm" onclick="simMonday()">${I.clock}<span>Watch a Monday morning</span></button></div>
+  ${(()=>{const lo=aiDemoOrder();return lo&&!localStorage.getItem('bellum-aiban')?`<div class="aihero" style="margin-bottom:16px"><button class="aix" aria-label="Close" onclick="localStorage.setItem('bellum-aiban','1');this.parentNode.remove()">${I.x}</button><span class="ai-ico big">${I.spark}</span><div style="flex:1;min-width:0"><div class="k">New · AI review</div><b>Watch AI fill in a lender questionnaire from ${esc(comm(lo.cid).name)}’s records</b><div class="small">It reads the declaration, budget, insurance and owner ledger, cites every answer and flags what a lender will ask.</div></div><button class="btn primary" onclick="aiDemo()">${I.spark} Run AI review</button></div>`:''})()}
   <div class="grid4">
     <div class="card kpi link" onclick="F.status='all';F.view='board';go('#/admin/orders')"><span class="ki t-blue">${I.orders}</span><div class="l">Open orders</div><div class="v">${open.length}</div><div class="s">${cnt('Awaiting Information')} awaiting information \u00b7 ${S.orders.filter(o=>o.rush&&o.status!=='Completed').length} rush</div></div>
     <div class="card kpi link" onclick="go('#/admin/payments')"><span class="ki t-green">${I.card}</span><div class="l">Revenue this month</div><div class="v">${money0(rev)}</div><div class="s">${money0(revLast)} last month \u00b7 collected directly by Bellum</div></div>
@@ -1709,6 +1777,7 @@ function vOrder(id){
     <button class="btn sm green" ${o.status==='Completed'?'disabled':''} onclick="complete('${o.id}')">${I.check} Mark complete</button>
   </div></div>
   <div class="od"><div style="display:grid;gap:16px;min-width:0">
+    ${o.types.includes('lender')?`<div class="aihero ${o.aiLender?'done':''}"><span class="ai-ico big">${I.spark}</span><div style="flex:1;min-width:0"><div class="k">Lender questionnaire · AI review</div>${o.aiLender?`<b>All 11 answers filled from ${esc(comm(o.cid).name)}’s records</b><div class="small">Approved by ${esc(o.aiLender.by)} on ${fmtDT(o.aiLender.at)}. Each answer cites its source document.</div>`:o.aiDraft?`<b>AI draft ready: 11 answers, each with its source</b><div class="small">Waiting for staff review.</div>`:`<b>AI reads the declaration, budget, insurance and owner ledger, and fills in all 11 answers</b><div class="small">It also flags what a lender will ask about. You review and approve.</div>`}</div>${o.aiLender?`<button class="btn sm" onclick="aiLender('${o.id}')">${I.spark} Replay review</button><button class="btn sm" onclick="openViewer('${o.id}','staff',1)">View</button>`:`<button class="btn primary" onclick="aiLender('${o.id}')">${I.spark} ${o.aiDraft?'Review AI draft':'Run AI review'}</button>`}</div>`:''}
     ${checks.length?`<div class="notice ${blocking.length?'red':'amber'}">${I.warn}<div><b>${blocking.length?'Package can\u2019t be generated yet':'Heads-up before generating'}</b>${checks.map(x=>`<div class="small">${DT[x.t]} \u2014 ${x.s==='miss'?'missing for this community':x.s==='out'?'out of date (expired '+fmtD(x.d.expires)+')':'expires '+fmtD(x.d.expires)} \u00b7 <a href="javascript:void 0" onclick="uploadDoc('${o.cid}','${x.t}')" style="color:inherit;text-decoration:underline">Upload ${x.s==='miss'?'document':'new version'}</a></div>`).join('')}</div></div>`:''}
     <div class="card"><div class="hd"><h3>Package documents</h3><span class="spacer"></span><button class="btn sm" onclick="attachDoc('${o.id}')">${I.plus} Attach</button></div><div class="bd flush">
       ${va?`<div class="docrow"><span class="fi">PDF</span><div style="flex:1;min-width:0"><div class="nm">Virginia CIC Resale Certificate</div><div class="small muted">Official DPOR form \u00b7 ${o.types.includes('resale')?'included automatically in every resale certificate order':'attached manually'}</div></div><span class="badge b-green">Included</span></div>`:''}
@@ -1718,7 +1787,6 @@ function vOrder(id){
       ${o.types.includes('escrow')?`<div class="docrow"><span class="fi">PDF</span><div style="flex:1"><div class="nm">Dues Verification &amp; Escrow Instructions</div><div class="small muted">Generated from the owner ledger</div></div><span class="badge b-blue nodot">Auto</span></div>`:''}
       ${o.pkg?`<div class="docrow" style="background:#f8fafd"><span class="fi zip">ZIP</span><div style="flex:1"><div class="nm">Final package</div><div class="small muted">Generated ${fmtDT(o.pkg.at)} \u00b7 secure link until ${fmtD(o.pkg.expires)}</div></div><button class="btn sm" onclick="openViewer('${o.id}','staff')">Review</button><button class="btn sm" onclick="downloadPkg('${o.id}')">${I.down}</button></div>`:''}
     </div></div>
-    ${o.types.includes('lender')?`<div class="card"><div class="hd"><h3>Lender questionnaire</h3><span class="spacer"></span>${o.aiLender?`<span class="ai-badge">${I.spark} Drafted by AI \u00b7 approved</span>`:o.aiDraft?`<span class="ai-badge">${I.spark} AI draft ready</span>`:''}</div><div class="bd row" style="gap:14px"><span class="ai-ico">${I.spark}</span><div style="flex:1">${o.aiLender?`<b>All 11 answers filled from ${esc(comm(o.cid).name)}\u2019s records</b><div class="small muted">Approved by ${esc(o.aiLender.by)} on ${fmtDT(o.aiLender.at)}. Each answer cites its source document.</div>`:o.aiDraft?`<b>Draft ready: every answer filled from ${esc(comm(o.cid).name)}\u2019s records</b><div class="small muted">Waiting for staff review. Each answer cites its source document.</div>`:`<b>Let AI fill it in from the community\u2019s records</b><div class="small muted">Budget, insurance, declaration and owner ledger. You review and approve.</div>`}</div>${o.aiLender?`<button class="btn sm" onclick="openViewer('${o.id}','staff',1)">View</button>`:`<button class="btn sm primary" onclick="aiLender('${o.id}')">${o.aiDraft?'Review draft':'Draft with AI'}</button>`}</div></div>`:''}
     <div class="card"><div class="hd"><h3>Property &amp; contacts</h3></div><div class="bd">
       <dl class="kv" style="margin-bottom:16px"><dt>Property</dt><dd>${esc(a.line)}, ${c.city}</dd><dt>Community</dt><dd><a href="#/admin/community/${c.id}">${esc(c.name)}</a> \u00b7 ${c.kind}</dd><dt>Services</dt><dd>${o.types.map(t=>TYPES[t].name).join(', ')}${o.rush?' \u00b7 Rush':''}</dd><dt>Closing date</dt><dd style="${o.status!=='Completed'&&dl<=10?'color:var(--red)':''}">${fmtD(o.closing)}${o.status!=='Completed'?` \u00b7 ${dl<=0?'today':'in '+dl+' days'}`:''}</dd><dt>Requested by</dt><dd>${esc(o.requester.name)} \u00b7 ${o.requester.role}</dd></dl>
       <div class="grid2">${contacts.map(([r,x])=>`<div class="contact"><div class="r">${r}</div><b>${esc(x.name)}</b>${x.company?`<div class="small">${esc(x.company)}</div>`:''}<div class="small muted">${esc(x.email||'')}${x.phone?' \u00b7 '+esc(x.phone):''}</div></div>`).join('')}</div>
@@ -2324,10 +2392,65 @@ function aiSample(cid){AI_UP.sample='Insurance_Certificate_2027_'+slug(comm(cid)
 function lenderQA(o){const c=comm(o.cid),own=70+(c.totalUnits%22),b=curDoc(c.id,'budget'),ins=curDoc(c.id,'insurance'),cc=curDoc(c.id,'ccr'),bl=curDoc(c.id,'bylaws');
   const v=d=>d?' v'+d.version:'';
   return[['Total units in the project',c.totalUnits,'Declaration'+v(cc)],['Units sold and closed',c.totalUnits,'Unit records'],['Owner-occupied units',own+'%','Owner ledger'],['Units 60+ days delinquent','1.6%','Owner ledger'],['Any single entity owns more than 10%','No','Unit records'],['Commercial space in the project','None','Declaration'+v(cc)],['Association party to pending litigation','No','Board minutes'],['Reserves funded in the current budget','Yes \u2014 12% of income','Budget'+v(b)],['Master insurance in force',ins?'Yes \u2014 through '+fmtD(ins.expires):'Certificate missing','Insurance Certificate'+v(ins)],['Fidelity coverage',ins?'Yes \u2014 $250,000':'\u2014','Insurance Certificate'+v(ins)],['Project is a condo-hotel or timeshare','No','Bylaws'+v(bl)]]}
-function aiLender(id){const o=order(id),c=comm(o.cid);const srcs=[...new Set(lenderQA(o).map(r=>r[2].replace(/ v\d+$/,'')))];
-  modal(`${I.spark.replace('<svg','<svg width="18" height="18" style="vertical-align:-3px;color:var(--blue)"')} Drafting the lender questionnaire`,`<p class="muted" style="margin-top:0">Reading ${esc(c.name)}\u2019s records and filling in each answer.</p><div class="ai-read" id="alr">${srcs.map((s,i)=>`<div class="st" id="al${i}"><span class="spin2"></span>${esc(s)}</div>`).join('')}</div><div id="alout"></div>`,`<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="alok" disabled onclick="aiLenderOk('${id}')">${I.check} Approve answers</button>`,1);
-  (async()=>{for(let i=0;i<srcs.length;i++){await sleep(380);const e=$('#al'+i);if(!e)return;e.classList.add('done');e.querySelector('span').outerHTML=`<span class="okc">${I.check}</span>`}
-    const out=$('#alout');if(!out)return;out.innerHTML=`<table class="tbl mt16" style="font-size:13px"><thead><tr><th>Question</th><th>Answer</th><th>Source</th></tr></thead><tbody>${lenderQA(o).map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="small muted">${esc(r[2])}</td></tr>`).join('')}</tbody></table><p class="small muted" style="margin:10px 0 0">11 of 11 answers drafted. Review them; you stay the one who approves.</p>`;$('#alok').disabled=false})()}
+function aiEvidence(o){const c=comm(o.cid),N=c.totalUnits,own=70+(N%22),own_n=Math.round(N*own/100),dl=Math.max(1,Math.round(N*.016)),ins=curDoc(c.id,'insurance'),n=esc(c.name),inc=c.dues*12*N;
+  const D={
+    decl:{t:'Declaration',sub:`${n} \u00b7 recorded instrument`,ps:[['Article I \u00b7 Definitions',`"Association" means ${n}, its successors and assigns. "Common Elements" means all portions of the Property other than the Units.`],['Article II \u00b7 Use restrictions','<mark id="ev5">All Units are restricted to residential use. No portion of the Property is designated for commercial purposes.</mark> Home occupations that bring no customer traffic are permitted.'],['Article III \u00b7 Units','<mark id="ev0">The Property is divided into '+N+' Units</mark>, as shown on the recorded plats, each with an undivided interest in the Common Elements.'],['Article IV \u00b7 Assessments','Each Owner covenants to pay annual and special assessments. Assessments not paid within thirty (30) days bear interest at the rate permitted by law.']]},
+    units:{t:'Unit records',sub:`${n} \u00b7 export ${fmtD(day(0))}`,ps:[['Conveyances','<mark id="ev1">Units conveyed by declarant: '+N+' of '+N+'.</mark> Last declarant sale recorded in 2019.'],['Ownership concentration','<mark id="ev4">Largest single owner: 2 units ('+(200/N).toFixed(1)+'%). No entity holds more than 10%.</mark>'],['Rentals','Units registered as rentals: '+(N-own_n)+'.']]},
+    ledger:{t:'Owner ledger',sub:`${n} \u00b7 as of ${fmtD(day(0))}`,ps:[['Occupancy','<mark id="ev2">Mailing address matches unit address: '+own_n+' of '+N+' owners ('+own+'%).</mark>'],['Delinquency','Accounts 30\u201359 days past due: '+(dl+1)+'. <mark id="ev3">Accounts 60+ days past due: '+dl+' of '+N+' (1.6%).</mark>'],['Collections','No accounts referred to counsel this fiscal year.']]},
+    minutes:{t:'Board minutes',sub:`${n} \u00b7 regular meeting, ${fmtD(day(-38))}`,ps:[['Call to order','President called the meeting to order at 7:02 p.m. Quorum present.'],['Legal report','<mark id="ev6">Counsel reported that the Association is not a party to any pending or threatened litigation.</mark>'],['New business','<mark id="evw2" class="warn">The Board approved a roof replacement study for Buildings A\u2013C. No special assessment has been voted.</mark>'],['Adjournment','Meeting adjourned at 8:14 p.m.']]},
+    budget:{t:'Budget',sub:`${n} \u00b7 FY ${new Date().getFullYear()+1}`,ps:[['Income','Assessments ('+N+' units \u00d7 '+money0(c.dues)+' \u00d7 12): '+money0(inc)+'.'],['Expenses','Landscaping '+money0(inc*.18)+' \u00b7 Repairs '+money0(inc*.15)+' \u00b7 Utilities '+money0(inc*.11)+'.'],['Reserves','<mark id="ev7">Reserve contribution: '+money0(inc*.12)+', 12% of total income.</mark>']]},
+    ins:{t:'Insurance Certificate',sub:`${n} \u00b7 Blue Ridge Mutual (sample)`,ps:[['Policy',ins?'<mark id="ev8">Policy period: '+fmtD(ins.effective)+' \u2013 <span id="evw1" class="">'+fmtD(ins.expires)+'</span>.</mark>':'<mark id="ev8">No current certificate on file.</mark>'],['Coverage','Master property (replacement cost): '+money0(N*42000)+'. General liability: $1,000,000 / $2,000,000.'],['Crime','<mark id="ev9">Fidelity / crime: $250,000.</mark>']]},
+    bylaws:{t:'Bylaws',sub:`${n}`,ps:[['Article I \u00b7 Name','The name of the corporation is '+n+'.'],['Article IX \u00b7 Leasing','<mark id="ev10">No Unit may be used for hotel, transient or time-share purposes.</mark> Leases must be for an initial term of at least twelve months.']]}};
+  const map=['decl','units','ledger','ledger','units','decl','minutes','budget','ins','ins','bylaws'];
+  const insDays=ins&&ins.expires?Math.round((parse(ins.expires)-TODAY)/DAY):null;
+  const flags=[];
+  if(insDays!=null&&insDays<120)flags.push({w:1,d:'ins',m:'ev8',t:`Master insurance renews in ${insDays} days`,x:`Policy ends ${fmtD(ins.expires)}. Lenders usually ask for the renewal before closing, so it\u2019s worth requesting it now.`});
+  else if(!ins)flags.push({w:1,d:'ins',m:'ev8',t:'No current insurance certificate',x:'Lenders will not accept the questionnaire without it. Upload the renewal before sending.'});
+  flags.push({w:1,d:'minutes',m:'evw2',t:'Roof study approved at the last board meeting',x:'No special assessment yet, but a lender may ask whether one is expected. Worth a line in the answers.'});
+  flags.push({w:0,d:'ledger',m:'ev3',t:'Delinquency at 1.6%',x:'Well under the 15% limit most conventional lenders apply.'});
+  flags.push({w:0,d:'ledger',m:'ev2',t:`${own}% owner-occupied`,x:'Comfortably above what lenders look for.'});
+  return{D,map,flags}}
+let RV=null;
+function rvShow(k,mark){const E=RV.E,d=E.D[k];
+  if(RV.cur!==k){RV.cur=k;$('#rvpane').innerHTML=`<div class="rv-page"><h4>${d.t}</h4><div class="sub">${d.sub}</div>${d.ps.map(p=>`<h5>${p[0]}</h5><p>${p[1]}</p>`).join('')}</div>`;
+    document.querySelectorAll('.rv-tabs span').forEach(s=>s.classList.toggle('on',s.dataset.k===k))}
+  if(mark){const m=$('#'+mark),pane=$('#rvpane');if(m){pane.scrollTop=Math.max(0,m.offsetTop-60);requestAnimationFrame(()=>m.classList.add('lit'))}}}
+function rvPick(i){if(!RV||!RV.done)return;document.querySelectorAll('.rv-q').forEach((q,j)=>q.classList.toggle('sel',j===i));rvShow(RV.E.map[i],'ev'+i)}
+function rvFlag(i){if(!RV||!RV.done)return;const f=RV.E.flags[i];rvShow(f.d,f.m)}
+function aiLender(id){const o=order(id),c=comm(o.cid),qa=lenderQA(o),E=aiEvidence(o);RV={E,cur:null,done:false,id};const run=RV;
+  const keys=[...new Set(E.map)];
+  modal(`${I.spark.replace('<svg','<svg width="18" height="18" style="vertical-align:-3px;color:var(--blue)"')} AI review \u00b7 lender questionnaire`,
+  `<div class="rv"><div class="rv-doc"><div class="rv-tabs">${keys.map(k=>`<span data-k="${k}" onclick="RV&&RV.done&&rvShow('${k}')">${E.D[k].t}</span>`).join('')}</div><div class="rv-pane" id="rvpane"></div></div>
+   <div class="rv-qa"><div class="rv-top"><span class="ai-ico sm">${I.spark}</span><span class="small" id="rvst" style="color:var(--navy);font-weight:600">Reading ${esc(c.name)}\u2019s records</span><span class="bar"><i id="rvbar"></i></span><span class="tm" id="rvtm">0.0 s</span></div>
+   <div class="rv-list" id="rvlist">${qa.map((r,i)=>`<div class="rv-q" id="rq${i}" onclick="rvPick(${i})"><span class="ix">${i+1}</span><span class="qt">${r[0]}</span><span class="an"></span><span class="sr">${I.doc} ${esc(r[2])}</span></div>`).join('')}
+   <div class="rv-flags" id="rvflags"><h5>What the AI noticed</h5>${E.flags.map((f,i)=>`<div class="rv-f ${f.w?'w':'k'}" onclick="rvFlag(${i})">${f.w?I.warn:I.ok}<div><b>${f.t}</b>${f.x}</div></div>`).join('')}</div></div>
+   <div class="rv-sum" id="rvsum"></div></div></div>`,
+  `<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="alok" disabled onclick="aiLenderOk('${id}')">${I.check} Approve answers</button>`,1);
+  $('#modal .mb').classList.add('xwide');
+  const t0=performance.now(),tick=setInterval(()=>{const e=$('#rvtm');if(!e||RV!==run){clearInterval(tick);return}e.textContent=((performance.now()-t0)/1000).toFixed(1)+' s'},100);
+  (async()=>{
+    for(let i=0;i<qa.length;i++){if(RV!==run||!$('#rq'+i))return;
+      const k=E.map[i],q=$('#rq'+i);q.classList.add('go');$('#rvlist').scrollTop=Math.max(0,q.offsetTop-90);
+      const sw=RV.cur!==k;rvShow(k);
+      document.querySelectorAll('.rv-tabs span').forEach(s=>{if(s.dataset.k===k)s.classList.add('seen')});
+      if(sw){$('#rvpane').insertAdjacentHTML('beforeend','<div class="rv-scan" id="rvscan"></div>');await sleep(650);const sc=$('#rvscan');if(sc)sc.remove()}
+      rvShow(k,'ev'+i);
+      await sleep(260);
+      const an=q.querySelector('.an'),txt=String(qa[i][1]);for(let j=1;j<=txt.length;j+=2){if(RV!==run)return;an.textContent=txt.slice(0,j);await sleep(18)}an.textContent=txt;
+      q.classList.remove('go');q.classList.add('done');q.querySelector('.ix').innerHTML=I.check;
+      $('#rvbar').style.width=((i+1)/qa.length*100)+'%';await sleep(160)}
+    if(RV!==run)return;
+    $('#rvst').textContent='Checking what a lender will ask';await sleep(500);
+    $('#rvflags').classList.add('on');$('#rvlist').scrollTop=1e6;
+    const f0=E.flags[0];rvShow(f0.d,f0.m);
+    await sleep(600);if(RV!==run)return;
+    clearInterval(tick);const secs=((performance.now()-t0)/1000).toFixed(1);run.done=true;
+    $('#rvst').textContent='Review complete';$('#rvtm').textContent=secs+' s';
+    const nw=E.flags.filter(f=>f.w).length;
+    $('#rvsum').innerHTML=`<div><div class="n">11/11</div><div class="l">answers, each with its source</div></div><div><div class="n" style="color:var(--amber)">${nw}</div><div class="l">things to look at</div></div><div><div class="n">${secs} s</div><div class="l"><s>about 2 h by hand</s></div></div><span class="spacer"></span><span class="small muted">Tap any answer to see where it came from.</span>`;
+    $('#rvsum').classList.add('on');$('#alok').disabled=false})()}
+function aiDemoOrder(){return S.orders.find(o=>o.types.includes('lender')&&o.status!=='Completed'&&!o.aiLender)||S.orders.find(o=>o.types.includes('lender')&&o.status!=='Completed')||S.orders.find(o=>o.types.includes('lender'))}
+function aiDemo(){const o=aiDemoOrder();if(!o)return;enter('admin','#/admin/order/'+o.id);setTimeout(()=>aiLender(o.id),350)}
 function aiLenderOk(id){const o=order(id);o.aiLender={at:nowISO(),by:S.staff};log(o,'Lender questionnaire drafted by AI from community records \u2014 approved by '+S.staff);closeModal();rerender();toast('Lender questionnaire ready')}
 
 /* --- 4. shareable status link --- */
@@ -2444,7 +2567,7 @@ function tourSteps(){
     {r:'#/admin',pre:admin,el:()=>tq('.grid4'),t:'The order reaches Bellum\u2019s team',x:'The order appears in the staff dashboard already paid, invoiced and automatically assigned to the team member with the fewest open orders. At a glance, the team can track open orders, monthly revenue, turnaround times and documents requiring attention.',why:'No manual data entry from emails or separate systems.'},
     {r:'#/admin/orders',pre:()=>{admin();F.view='board';F.status='all';F.q=''},el:()=>tq('.content .ph'),with:()=>tq('.board'),t:'Every order, one board',x:'Orders move through a single board, with each column representing a status, from Pending Payment to Completed. Cards are prioritized by the time remaining before their 14-day deadline. Staff simply drag and drop them as work progresses. <b>Prefer a table?</b> Switch to <b>List</b> to sort, filter and page through every order.',why:'Everyone knows where each order stands and what needs attention next.'},
     {r:'#/admin/order/'+aw.id,pre:admin,el:()=>{const h=tq('.card .hd h3','Delivery deadline');return h&&h.closest('.card')},t:'The Virginia 14-day deadline',x:`Every order displays its due date and progress against Virginia\u2019s 14-day deadline. ${aw.id} is running short on time, so the platform automatically escalates it to the community manager.`,why:'Deadlines are tracked automatically, not left to someone\u2019s memory.'},
-    {r:'#/admin/order/'+aw.id,pre:admin,el:()=>{const h=tq('.card .hd h3','Lender questionnaire');return h&&h.closest('.card')},t:'AI prepares the lender questionnaire',x:'Lender questionnaires can take hours to complete. AI reviews the community\u2019s declaration, budget, insurance records and owner ledger to draft each answer, with references showing exactly where the information comes from.',why:'Every answer is reviewed and approved by staff before submission.'},
+    {r:'#/admin/order/'+aw.id,pre:admin,el:()=>$('.aihero'),t:'AI prepares the lender questionnaire',x:'Lender questionnaires can take hours to complete. AI reviews the community\u2019s declaration, budget, insurance records and owner ledger to draft each answer, with references showing exactly where the information comes from.',why:'Every answer is reviewed and approved by staff before submission.'},
     {r:'#/admin/order/'+aw.id,pre:admin,el:()=>tq('.btn.dark','package'),t:'The complete package, one click away',x:'One click generates the complete resale package: the Virginia CIC Resale Certificate, all required association documents and the lender questionnaire. Staff can review every page in the document viewer and sign the certificate before releasing the package.',why:'A complete, reviewed and signed package, ready in minutes.'},
     {r:'#/admin',pre:admin,ai:true,el:()=>$('#aidrawer'),t:'Ask the platform anything',x:'Staff can ask questions in plain English: Which orders are at risk? What\u2019s the transfer fee for a particular community? Which insurance policies expire next? Every answer links back to the underlying order or document.',why:'Answers are grounded exclusively in Bellum\u2019s own records.'},
     {r:'#/admin/communities',pre:admin,el:()=>{const m=tq('.vam');return m&&m.closest('.card')},t:'Every community, at a glance',x:'Each numbered indicator represents a community. Green means its documents are current, amber signals an upcoming renewal, and red flags a missing or expired document. Open any community with a single click to see the details.',why:'Issues are flagged before they hold up an order.'},
@@ -2547,7 +2670,7 @@ function simMonday(){
       t:'A deadline gets escalated',x:()=>`${urg.id} now has just ${sla(urg).left} days remaining before its 14-day deadline. Bellum alerts the community manager and moves the order to the top of the team\u2019s priority list.`,why:'Nothing gets close to the limit unnoticed.'},
     {clock:11*60+10,run:()=>{soon=allAlerts().find(a=>a.s==='soon')},r:'#/admin',el:()=>card('Document alerts'),
       t:'An upcoming renewal is flagged',x:()=>soon?`The ${DT[soon.t]} for ${esc(soon.c.name)} is approaching its expiration date. Bellum notifies the community manager by email, prompting them to upload the renewed document before it delays an order.`:'Bellum notifies the community manager before a document expires.',why:'Expired documents never reach a buyer.'},
-    {clock:11*60+40,run:()=>{const o=lend?lend.o:first.o;o.aiDraft={at:nowISO()};log(o,'Lender questionnaire drafted by AI from community records \u2014 ready for staff review','Automation')},r:()=>'#/admin/order/'+(lend?lend.o.id:first.o.id),el:()=>card('Lender questionnaire'),
+    {clock:11*60+40,run:()=>{const o=lend?lend.o:first.o;o.aiDraft={at:nowISO()};log(o,'Lender questionnaire drafted by AI from community records \u2014 ready for staff review','Automation')},r:()=>'#/admin/order/'+(lend?lend.o.id:first.o.id),el:()=>$('.aihero'),
       t:'AI prepares a questionnaire',x:()=>`${lend?lend.o.id:first.o.id} includes a lender questionnaire. AI drafts the answers using the community\u2019s existing records, with supporting references. The completed draft is ready for staff review and approval.`,why:'Hours of form-filling become a quick review.'},
     {clock:12*60,end:'sim',r:'#/admin',
       t:'Noon. Here\u2019s what Bellum handled.',x:()=>`<span class="sim-sum"><span><b>${st.orders}</b>Orders received and paid</span><span><b>${money0(st.money)}</b>Total collected by Bellum</span><span><b>${st.orders}</b>Orders assigned automatically</span><span><b>${st.reminders+2}</b>Reminders and alerts sent</span></span><span class="sim-fin">While the team focused on preparing resale packages, Bellum handled the operational workload in the background. No manual intervention needed for any of the actions above.</span>`}
