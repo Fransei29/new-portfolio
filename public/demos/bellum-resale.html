@@ -721,7 +721,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--navy)}
 .aihero.done{background:#f7f9fc}
 @media(max-width:640px){.aihero{padding:16px}.aihero>div{flex:1 1 calc(100% - 66px)}.aihero b{font-size:14.5px}.aihero .btn{flex:1 1 100%;justify-content:center}}
 @media(max-width:760px){#modal .rv-sum .spacer,#modal .rv-sum>.small{display:none}#modal .rv-sum.on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.rv-sum .l{font-size:10.5px}}
-.btn.airev{background:linear-gradient(120deg,#1f2a44,#0753b1);border-color:transparent;color:#fff}.btn.airev:hover{filter:brightness(1.1)}
+.btn.airev{background:linear-gradient(120deg,#1f2a44,#0753b1);border-color:transparent;color:#fff}.btn.airev:hover{background:linear-gradient(120deg,#1f2a44,#0753b1);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(7,83,177,.28)}.btn.airev{transition:box-shadow .2s}
 /* AI review: split view */
 #modal .mb.xwide{max-width:1120px}
 #modal .mb.xwide .mbd{padding:0}
@@ -2360,7 +2360,12 @@ function aiAnswer(raw){
   if(/unpaid|owe|due|pending payment/.test(q)){const a=S.orders.filter(o=>!o.completed&&pay(o).due>0);t=a.length?a.map(o=>`\u2022 <a href="#/admin/order/${o.id}">${o.id}</a> ${money(pay(o).due)} due (${o.status})`).join('<br>'):'No open balances.';src.push('Stripe transactions');return{t,src}}
   return{t:'I can answer from Bellum\u2019s own records: order status (\u201cWhere is BR-1208?\u201d), fees, dues and transfer costs per community, insurance coverage, expiring documents, deadlines at risk, open balances and revenue.',src:[]};
 }
-function aiToggle(open){AI.open=open==null?!AI.open:open;drawAI();if(AI.open)setTimeout(()=>{const i=$('#aiq');i&&i.focus()},60)}
+function aiToggle(open){AI.open=open==null?!AI.open:open;drawAI();if(AI.open){if(!AI.msgs.length&&!AI.busy)aiGreet();setTimeout(()=>{const i=$('#aiq');i&&i.focus()},60)}}
+async function aiGreet(){AI.busy=true;const r=aiAnswer('at risk this week'),al=allAlerts().length,h=new Date().getHours();
+  const full=`Good ${h<12?'morning':h<18?'afternoon':'evening'}, ${esc(S.staff.split(' ')[0])}. Here’s what I’d look at first:<br><br>${r.t}${al?`<br><br>Also, <b>${al} document${al>1?'s':''}</b> need${al>1?'':'s'} attention before some packages can go out.`:''}<br><br>Ask me anything about orders, fees or communities.`;
+  const m={t:'<span class="ai-dots"><i></i><i></i><i></i></span>',src:[]};AI.msgs.push(m);drawAI();await sleep(600);
+  const words=full.split(/(\s+)/);for(let i=0;i<words.length;i+=3){if(!AI.open)break;m.t=words.slice(0,i+3).join('');const tx=$('#aibody .ai-bot:last-child .ai-txt');if(tx){tx.innerHTML=m.t;$('#aibody').scrollTop=1e6}await sleep(24)}
+  m.t=full;m.src=['Orders','Documents'];AI.busy=false;drawAI()}
 function drawAI(){let el=$('#aidrawer');if(!AI.open){if(el)el.remove();return}
   if(!el){el=document.createElement('div');el.id='aidrawer';document.body.appendChild(el)}
   el.innerHTML=`<div class="ai-head"><span class="ai-ico">${I.spark}</span><div style="flex:1"><b>Bellum Assistant</b><div class="small" style="color:#8f9bb6">Answers from your orders, documents and payments</div></div><button class="x" style="color:#c4cce0;margin:0" onclick="aiToggle(false)">${I.x}</button></div>
