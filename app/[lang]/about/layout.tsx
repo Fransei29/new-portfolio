@@ -4,12 +4,12 @@ import { routeMetadata } from '../../../lib/seo';
 
 const META = {
   en: {
-    title: 'Nearshore Software Studio in Córdoba, Argentina',
+    title: 'About Our Software Studio in Argentina | Franco Seiler',
     description:
       'Nearshore software studio based in Córdoba, Argentina, working with teams across the US, Canada and Europe. We take projects end to end — you work directly with the team building your software.',
   },
   es: {
-    title: 'Empresa de Desarrollo de Software en Córdoba | Franco Seiler',
+    title: 'Quiénes Somos: Estudio de Software Argentino | Franco Seiler',
     description:
       'Empresa de desarrollo de software con base en Córdoba, Argentina, que trabaja con equipos de Estados Unidos, Canadá y Europa. Tomamos proyectos de punta a punta: trabajás directamente con el equipo que construye tu software.',
   },

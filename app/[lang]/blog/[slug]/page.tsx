@@ -19,12 +19,12 @@ interface Props {
 
 const resolveLanguage = (value?: string): BlogLanguage => (value === 'es' ? 'es' : 'en');
 
-export async function generateStaticParams({ params }: { params: { lang: string } }) {
-  // Los posts de ese idioma: /es/blog/x solo si existe la versión en español.
-  const language = resolveLanguage(params.lang);
-  return getAllPostParams()
-    .filter((param) => param.language === language)
-    .map(({ slug }) => ({ slug }));
+export function generateStaticParams() {
+  // Todos los slugs en los dos idiomas. Un post que solo existe en inglés se
+  // sirve en inglés también bajo /es (canonical a la original y fuera del
+  // sitemap): quien navega en español llega por el selector o por la cookie de
+  // idioma, y sin esto veía un 404.
+  return Array.from(new Set(getAllPostParams().map(({ slug }) => slug))).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

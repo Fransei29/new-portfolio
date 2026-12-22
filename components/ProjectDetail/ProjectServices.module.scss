@@ -1,0 +1,50 @@
+// Mismo estilo que los enlaces entre páginas de servicio (ServiceLanding).
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1rem 2rem 3.5rem;
+
+  @media (max-width: 768px) {
+    padding: 1rem 0.5rem 3rem;
+  }
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.9rem;
+  color: var(--gris-medio);
+
+  :global(html.dark) & {
+    color: rgba(235, 235, 235, 0.6);
+  }
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--br);
+  border: 1px solid rgba(142, 122, 230, 0.35);
+  color: var(--lila-profundo);
+  font-size: 0.88rem;
+  text-decoration: none;
+
+  &:hover {
+    background-color: rgba(142, 122, 230, 0.1);
+  }
+
+  :global(html.dark) & {
+    color: rgba(235, 235, 235, 0.9);
+  }
+}

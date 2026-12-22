@@ -357,7 +357,7 @@ export const Services = () => {
 
         <div className={`${styles.ctaContainer} piece-pop piece-delay-5`}>
           <Button
-            href={toLocale('/services')}
+            href="/services"
             label={t('services.cta')}
             variant="secondary"
           />

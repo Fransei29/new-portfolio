@@ -1,6 +1,7 @@
 // app/projects/[slug]/page.tsx
 
 import ProjectDetailWrapper from '../../../../components/ProjectDetail/ProjectDetailWrapper';
+import ProjectServices from '../../../../components/ProjectDetail/ProjectServices';
 import { projects } from '../../../data/projects';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '../../../../components/Seo/Breadcrumbs';
@@ -135,6 +136,7 @@ export default async function ProjectPage({ params }: Props) {
       />
       <ClientLayout>
         <ProjectDetailWrapper slug={slug} />
+        <ProjectServices slug={project.slug ?? ''} locale={locale} />
       </ClientLayout>
     </>
   );

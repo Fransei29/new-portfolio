@@ -39,14 +39,23 @@ interface Props {
   initialContent: ServicesPageContent;
 }
 
-/* Servicio de la grilla → su página de búsqueda (/services/<slug>). Enlace
-   interno para SEO: el texto del link es el H1 de la página destino. */
-const LANDING_FOR: Record<string, { slug: string; es: string; en: string }> = {
-  aiIntegration: { slug: 'ai-automation', es: 'Automatización de procesos con IA para empresas', en: 'AI process automation for businesses' },
-  businessAutomation: { slug: 'ai-automation', es: 'Automatización de procesos con IA para empresas', en: 'AI process automation for businesses' },
-  webDevelopment: { slug: 'custom-web-development', es: 'Página web a medida para empresas', en: 'Custom web development for businesses' },
-  webApplications: { slug: 'custom-crm-development', es: 'Sistema de gestión y CRM a medida para empresas', en: 'Custom CRM development for businesses' },
-  ecommerceSolutions: { slug: 'custom-web-development', es: 'Página web a medida para empresas', en: 'Custom web development for businesses' },
+/* Servicio de la grilla → sus páginas de búsqueda (/services/<slug>). Enlaces
+   internos para SEO: el texto dice la búsqueda principal de la página destino. */
+type LandingLink = { slug: string; es: string; en: string };
+const WEB: LandingLink = { slug: 'custom-web-development', es: 'Página web a medida para empresas', en: 'Custom web development for businesses' };
+const AUTOMATION: LandingLink = { slug: 'ai-automation', es: 'Automatización de procesos con IA para empresas', en: 'Business process automation services' };
+const LANDINGS_FOR: Record<string, LandingLink[]> = {
+  aiIntegration: [{ slug: 'custom-ai-solutions', es: 'Soluciones de IA a medida para empresas', en: 'Custom AI solutions for businesses' }],
+  businessAutomation: [AUTOMATION],
+  webDevelopment: [
+    { slug: 'custom-software-development', es: 'Software a medida para empresas', en: 'Custom software development' },
+    { slug: 'custom-crm-development', es: 'Sistema de gestión y CRM a medida', en: 'Custom CRM development' },
+  ],
+  webApplications: [
+    { slug: 'mvp-development', es: 'Desarrollo de MVP para startups', en: 'MVP development for startups' },
+    { slug: 'saas-development', es: 'Desarrollo de plataformas SaaS', en: 'SaaS development' },
+  ],
+  ecommerceSolutions: [WEB],
 };
 
 export default function ServicesView({ initialContent }: Props) {
@@ -210,14 +219,19 @@ export default function ServicesView({ initialContent }: Props) {
                       <p className={styles.fitText}>{service.fit}</p>
                     </div>
 
-                    {LANDING_FOR[service.key] && (
-                      <Link
-                        href={toLocale(`/services/${LANDING_FOR[service.key].slug}`)}
-                        className={styles.landingLink}
-                      >
-                        {lang === 'es' ? LANDING_FOR[service.key].es : LANDING_FOR[service.key].en}
-                        <ArrowRight size={14} />
-                      </Link>
+                    {LANDINGS_FOR[service.key] && (
+                      <div className={styles.landingLinks}>
+                        {LANDINGS_FOR[service.key].map((landing) => (
+                          <Link
+                            key={landing.slug}
+                            href={toLocale(`/services/${landing.slug}`)}
+                            className={styles.landingLink}
+                          >
+                            {lang === 'es' ? landing.es : landing.en}
+                            <ArrowRight size={14} />
+                          </Link>
+                        ))}
+                      </div>
                     )}
 
                     <div className={styles.footRow}>

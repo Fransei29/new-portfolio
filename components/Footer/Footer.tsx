@@ -17,10 +17,14 @@ const SOCIALS = [
 
 // Enlaces a las páginas de servicio (SEO: sin esto quedaban huérfanas).
 const SERVICE_LINKS = [
+  { slug: 'custom-software-development', es: 'Software a medida', en: 'Custom software development' },
+  { slug: 'custom-ai-solutions', es: 'Soluciones de IA y chatbots', en: 'Custom AI solutions' },
+  { slug: 'mvp-development', es: 'Desarrollo de MVP', en: 'MVP development' },
+  { slug: 'saas-development', es: 'Desarrollo SaaS', en: 'SaaS development' },
   { slug: 'custom-web-development', es: 'Páginas web a medida', en: 'Custom web development' },
   { slug: 'custom-crm-development', es: 'Sistemas de gestión a medida', en: 'Custom CRM development' },
-  { slug: 'ai-automation', es: 'Automatización con IA', en: 'AI process automation' },
-  { slug: 'software-development-cordoba', es: 'Software a medida en Córdoba', en: 'Software development in Córdoba' },
+  { slug: 'ai-automation', es: 'Automatización con IA', en: 'Business process automation' },
+  { slug: 'software-development-cordoba', es: 'Desarrollo de software en Córdoba', en: 'Software development in Córdoba' },
   { slug: 'nearshore-software-development', es: 'Desarrollo nearshore', en: 'Nearshore software development' },
 ];
 

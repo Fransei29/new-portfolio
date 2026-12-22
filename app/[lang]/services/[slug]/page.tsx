@@ -69,7 +69,7 @@ export default async function ServiceLandingPage({ params }: Props) {
         url: SITE_URL,
         address: { '@type': 'PostalAddress', addressRegion: 'Córdoba', addressCountry: 'AR' },
       },
-      areaServed: ['AR', 'US', 'CA', 'EU'],
+      areaServed: ['AR', 'US', 'CA', 'GB', 'EU'],
     },
     {
       '@context': 'https://schema.org',
@@ -100,7 +100,7 @@ export default async function ServiceLandingPage({ params }: Props) {
         content={content}
         cases={cases}
         related={related}
-        relatedTitle={locale === 'es' ? 'Otros servicios' : 'Other services'}
+        relatedTitle={locale === 'es' ? 'También te puede servir' : 'You may also need'}
       />
     </>
   );

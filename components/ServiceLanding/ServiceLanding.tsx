@@ -103,6 +103,14 @@ export default function ServiceLanding({ content, cases, related, relatedTitle }
           <div className={styles.container}>
             <h2 className={styles.relatedTitle}>{relatedTitle}</h2>
             <ul className={styles.related}>
+              {content.guide && (
+                <li>
+                  <Link href={toLocale(`/blog/${content.guide.slug}`)} className={styles.relatedLink}>
+                    {content.guide.name}
+                    <ArrowRight size={14} />
+                  </Link>
+                </li>
+              )}
               {related.map((item) => (
                 <li key={item.slug}>
                   <Link href={toLocale(`/services/${item.slug}`)} className={styles.relatedLink}>

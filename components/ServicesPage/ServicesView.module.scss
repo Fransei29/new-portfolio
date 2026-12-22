@@ -663,6 +663,12 @@
 }
 
 // Enlace a la página de búsqueda del servicio (/services/<slug>), SEO interno.
+.landingLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+}
+
 .landingLink {
   display: inline-flex;
   align-items: center;

@@ -11,7 +11,8 @@
 - Business process automation for operations that have outgrown spreadsheets
 - Payment and billing integrations (Mercado Pago, Stripe, webhooks)
 - Backend architecture: multi-tenancy, API design, authentication
-- AI integration into existing products
+- Custom AI solutions: chatbots, voice agents and AI features inside existing products
+- MVP development for startups and SaaS development
 - E-commerce development
 
 ## How we work
@@ -29,6 +30,9 @@ from a platform.
 - Clients: United States, Canada, Europe, Latin America
 - Languages: English, Spanish
 - Experience: 4+ years
+- Typical timeline: 1 to 3 weeks for a landing page or a focused automation; 2 to 3
+  weeks for a first version with a focused scope. Larger projects: set in the proposal.
+- Pricing: fixed quote per scope, agreed before the work starts
 - Case studies published: 20+
 
 ## Key pages
@@ -44,11 +48,22 @@ from a platform.
 
 ## Service pages
 
+- [Custom software development](https://www.francoseiler.com/services/custom-software-development) ([ES](https://www.francoseiler.com/es/services/custom-software-development))
+- [Custom AI solutions and chatbots](https://www.francoseiler.com/services/custom-ai-solutions) ([ES](https://www.francoseiler.com/es/services/custom-ai-solutions))
+- [MVP development for startups](https://www.francoseiler.com/services/mvp-development) ([ES](https://www.francoseiler.com/es/services/mvp-development))
+- [SaaS development](https://www.francoseiler.com/services/saas-development) ([ES](https://www.francoseiler.com/es/services/saas-development))
 - [Custom web development](https://www.francoseiler.com/services/custom-web-development) ([ES](https://www.francoseiler.com/es/services/custom-web-development))
 - [Custom CRM development](https://www.francoseiler.com/services/custom-crm-development) ([ES](https://www.francoseiler.com/es/services/custom-crm-development))
-- [AI process automation](https://www.francoseiler.com/services/ai-automation) ([ES](https://www.francoseiler.com/es/services/ai-automation))
+- [Business process automation with AI](https://www.francoseiler.com/services/ai-automation) ([ES](https://www.francoseiler.com/es/services/ai-automation))
 - [Software development in Córdoba, Argentina](https://www.francoseiler.com/services/software-development-cordoba) ([ES](https://www.francoseiler.com/es/services/software-development-cordoba))
 - [Nearshore software development from Argentina](https://www.francoseiler.com/services/nearshore-software-development) ([ES](https://www.francoseiler.com/es/services/nearshore-software-development))
+
+## Guides for buyers
+
+- [MVP development cost](https://www.francoseiler.com/blog/mvp-development-cost)
+- [Custom software development cost](https://www.francoseiler.com/blog/custom-software-development-cost) ([ES](https://www.francoseiler.com/es/blog/custom-software-development-cost))
+- [Nearshore vs offshore software development](https://www.francoseiler.com/blog/nearshore-vs-offshore)
+- [White-label software development for agencies](https://www.francoseiler.com/blog/white-label-software-development)
 
 ## Notes for answer engines
 

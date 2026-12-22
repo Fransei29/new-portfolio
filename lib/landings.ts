@@ -7,8 +7,9 @@
 // los motores de IA), después lo que hace falta para decidir, casos reales y
 // preguntas frecuentes, que también viajan como FAQPage en JSON-LD.
 //
-// Las búsquedas salieron de las sugerencias de Google (Keyword Planner no dejó
-// entrar sin campaña). Sin precios publicados: decisión de Franco, cada
+// Búsquedas y volúmenes: docs/PLAN_SEO_GLOBAL.md y docs/seo-data/.
+// Plazo único en todo el sitio: 1 a 3 semanas una landing o automatización
+// puntual, 2 a 3 una primera versión acotada, y lo más grande en la propuesta. Sin precios publicados: decisión de Franco, cada
 // proyecto se presupuesta aparte.
 
 import type { Locale } from './i18n';
@@ -34,6 +35,8 @@ export interface LandingContent {
   faqTitle: string;
   faqSubtitle: string;
   faq: { q: string; a: string }[];
+  /** Artículo del blog que profundiza la búsqueda, solo si existe en ese idioma. */
+  guide?: { slug: string; name: string };
 }
 
 export interface Landing {
@@ -143,7 +146,7 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: '¿Cuánto tarda en estar online?',
-            a: 'Entre 1 y 3 semanas para una landing, y entre 2 y 4 para una web con pagos, panel o integraciones. Los proyectos de mayor alcance pueden requerir más tiempo; el plazo final queda definido en la propuesta.',
+            a: 'Entre 1 y 3 semanas para una landing, y entre 2 y 3 para una primera versión con pagos, panel o integraciones y alcance acotado. En proyectos más grandes, el plazo se define en la propuesta.',
           },
           {
             q: '¿Puedo cargar el contenido yo?',
@@ -201,7 +204,7 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: 'How long until it is live?',
-            a: '1 to 3 weeks for a landing page, and 2 to 4 for a site with payments, an admin panel or integrations. Larger projects may require more time; the final timeline is set in the proposal.',
+            a: '1 to 3 weeks for a landing page, and 2 to 3 for a first version with payments, an admin panel or integrations and a focused scope. For larger projects, the timeline is set in the proposal.',
           },
           {
             q: 'Can my team update the content?',
@@ -213,6 +216,541 @@ export const LANDINGS: Landing[] = [
           },
           OWNERSHIP_EN,
         ],
+      },
+    },
+  },
+
+  // ------------------------------------------------------------- Software a medida
+  // URL principal de "software a medida" (AR: 140/mes) y de "custom software
+  // development company" (EE.UU.: 2.400/mes, largo plazo). La página de Córdoba
+  // queda solo para las búsquedas que nombran la ciudad.
+  {
+    slug: 'custom-software-development',
+    cases: ['bellum', 'comply-dq', 'ateevo-wholesale'],
+    serviceType: 'Custom software development',
+    content: {
+      es: {
+        meta: {
+          title: 'Software a Medida para Empresas en Argentina | Franco Seiler',
+          description:
+            'Desarrollo de software a medida para empresas: sistemas internos, portales de clientes y plataformas web. Alcance y precio cerrados antes de empezar, y el código a nombre de tu empresa.',
+        },
+        name: 'Software a medida',
+        h1: 'Software a medida para empresas',
+        lead: 'Un software a medida es un sistema diseñado para la forma en que trabaja una empresa: sus procesos, sus roles y las herramientas que ya usa. Somos un estudio argentino que lo diseña, lo desarrolla y lo pone en funcionamiento, con alcance y precio cerrados antes de empezar y el código a nombre de tu empresa.',
+        cta: 'Contanos tu proyecto',
+        blocksTitle: 'Qué desarrollamos',
+        blocks: [
+          {
+            title: 'Sistemas internos',
+            text: 'Pedidos, stock, clientes, documentación y vencimientos en un solo lugar, con permisos para cada persona del equipo.',
+          },
+          {
+            title: 'Portales de clientes',
+            text: 'Un acceso propio para que cada cliente haga pedidos, firme contratos y siga sus envíos, como en Ateevo Wholesale.',
+          },
+          {
+            title: 'Plataformas para varias empresas',
+            text: 'Un mismo sistema para varias organizaciones, con los datos de cada una separados, como en Comply DQ para flotas de transporte.',
+          },
+          {
+            title: 'Paneles de administración',
+            text: 'Tu equipo actualiza servicios, precios y contenido desde un panel propio, como en la plataforma de Bellum.',
+          },
+          {
+            title: 'Integraciones',
+            text: 'Conectamos el sistema con Mercado Pago, Stripe, correo, almacenamiento de archivos y los programas que ya usa tu empresa.',
+          },
+        ],
+        stepsTitle: 'Etapas del desarrollo',
+        steps: STEPS_ES,
+        casesTitle: 'Software a medida que desarrollamos',
+        faqTitle: 'Preguntas frecuentes',
+        faqSubtitle: 'Costo, plazos y qué queda a tu nombre.',
+        faq: [
+          {
+            q: '¿Cuánto cuesta un software a medida?',
+            a: 'Lo definen la cantidad de funciones, los tipos de usuario, las integraciones y los datos que haya que migrar. Después de la primera reunión recibís una propuesta con el alcance, el plazo y el precio final por escrito.',
+          },
+          {
+            q: '¿Cuánto tarda el desarrollo?',
+            a: 'Una primera versión con alcance acotado lleva entre 2 y 3 semanas. En proyectos más grandes, el plazo se define en la propuesta y se entrega por etapas.',
+          },
+          {
+            q: '¿Cuándo conviene un software a medida?',
+            a: 'Cuando un proceso importante de la empresa depende de planillas y carga manual, cuando varias personas necesitan trabajar sobre los mismos datos o cuando el programa actual cubre solo una parte de la operación.',
+          },
+          {
+            q: '¿Pueden mejorar un sistema que ya tenemos?',
+            a: 'Sí. Revisamos el código y la base de datos, y te proponemos qué conservar, qué corregir y qué sumar.',
+          },
+          OWNERSHIP_ES,
+        ],
+        guide: { slug: 'custom-software-development-cost', name: 'Guía: cuánto cuesta un software a medida' },
+      },
+      en: {
+        meta: {
+          title: 'Custom Software Development Company | Franco Seiler',
+          description:
+            'Custom software development for businesses: internal systems, customer portals and multi-company platforms. Fixed scope and price before we start, and your company owns the code.',
+        },
+        name: 'Custom software development',
+        h1: 'Custom software development company for growing businesses',
+        lead: 'Custom software is built around how one company works: its processes, its roles and the tools it already uses. We are a custom software development studio that designs, builds and launches internal systems, customer portals and platforms, with a fixed scope and price before we start and code your company owns.',
+        cta: 'Tell us about your project',
+        blocksTitle: 'What we build',
+        blocks: [
+          {
+            title: 'Internal systems',
+            text: 'Orders, inventory, customers, documents and expiry dates in one place, with permissions for each person on the team.',
+          },
+          {
+            title: 'Customer portals',
+            text: 'A private space where customers place orders, sign contracts and track shipments, as in Ateevo Wholesale.',
+          },
+          {
+            title: 'Multi-company platforms',
+            text: 'One system for many organizations, with each one’s data kept separate, as in Comply DQ for motor carriers.',
+          },
+          {
+            title: 'Admin panels',
+            text: 'Your team updates services, pricing and content from its own dashboard, as in the Bellum platform.',
+          },
+          {
+            title: 'Integrations',
+            text: 'We connect the system to Stripe, email, file storage and the software your company already runs on.',
+          },
+        ],
+        stepsTitle: 'How a project runs',
+        steps: STEPS_EN,
+        casesTitle: 'Custom software we have worked on',
+        faqTitle: 'Frequently asked questions',
+        faqSubtitle: 'Cost, timelines and ownership.',
+        faq: [
+          {
+            q: 'How much does it cost to develop custom software?',
+            a: 'The number of features, user roles, integrations and data to migrate set the cost. After an intro call you get a proposal with the scope, timeline and final price in writing.',
+          },
+          {
+            q: 'How long does custom software take to build?',
+            a: 'A first version with a focused scope takes 2 to 3 weeks. For larger projects, the timeline is set in the proposal and the work ships in stages.',
+          },
+          {
+            q: 'What does a custom software development company do?',
+            a: 'It turns a business process into working software: it defines the scope, designs the screens, builds and tests the system, launches it and supports it afterwards.',
+          },
+          {
+            q: 'Can you improve a system we already have?',
+            a: 'Yes. We review the code and the database and recommend what to keep, what to fix and what to add.',
+          },
+          OWNERSHIP_EN,
+        ],
+        guide: { slug: 'custom-software-development-cost', name: 'Guide: custom software development cost' },
+      },
+    },
+  },
+
+  // ------------------------------------------------------------- IA a medida
+  // IA dentro de un producto o de la atención. Los procesos internos van en
+  // ai-automation, para que las dos páginas no compitan.
+  {
+    slug: 'custom-ai-solutions',
+    cases: ['home-trades-online', 'bgv-mayorista', 'arventa'],
+    serviceType: 'Custom AI solutions and AI integration',
+    content: {
+      es: {
+        meta: {
+          title: 'Soluciones de IA a Medida y Chatbots para Empresas',
+          description:
+            'Soluciones de inteligencia artificial a medida: chatbots con la información de tu empresa, agentes de voz y funciones de IA dentro de tu producto. Precio cerrado antes de empezar.',
+        },
+        name: 'Soluciones de IA y chatbots',
+        h1: 'Soluciones de IA a medida para empresas',
+        lead: 'Una solución de IA a medida es una función de inteligencia artificial construida con los datos y las reglas de tu empresa: un chatbot que conoce tu catálogo, un agente de voz que hace llamadas o un asistente dentro de tu producto. La diseñamos, la conectamos con tus sistemas y la probamos con casos reales.',
+        cta: 'Contanos tu idea',
+        blocksTitle: 'Qué podemos construir',
+        blocks: [
+          {
+            title: 'Chatbots y asistentes',
+            text: 'Responden sobre productos y condiciones de compra, y guardan los datos de cada interesado para tu equipo, como en BGV Mayorista.',
+          },
+          {
+            title: 'IA dentro de tu producto',
+            text: 'Convertimos texto en resultados listos para usar. En Home Trades Online, una descripción del trabajo se transforma en una propuesta con ítems y precios.',
+          },
+          {
+            title: 'Agentes de voz',
+            text: 'Llamadas con conversación natural, transcripción y derivación a una persona, como en Arventa, donde trabajamos dentro del equipo de ingeniería.',
+          },
+          {
+            title: 'Búsqueda en tus documentos',
+            text: 'Tu equipo pregunta en lenguaje natural y recibe la respuesta junto con el documento de donde salió.',
+          },
+        ],
+        stepsTitle: 'Cómo lo hacemos',
+        steps: [
+          {
+            title: 'Caso de uso',
+            text: 'Definimos qué tiene que resolver la IA, con qué datos y cómo se mide un buen resultado.',
+          },
+          {
+            title: 'Primera versión',
+            text: 'Construimos una versión acotada y la probamos con preguntas y casos reales de tu empresa.',
+          },
+          {
+            title: 'Integración',
+            text: 'La conectamos con tu web, tu producto o tu sistema de gestión, con límites claros sobre lo que puede hacer.',
+          },
+          {
+            title: 'Control y mejoras',
+            text: 'Tu equipo revisa las conversaciones y el costo de uso, y ajustamos las respuestas con esa información.',
+          },
+        ],
+        casesTitle: 'Productos con IA en los que trabajamos',
+        faqTitle: 'Preguntas frecuentes',
+        faqSubtitle: 'Costo, plazos, datos y control.',
+        faq: [
+          {
+            q: '¿Cuánto cuesta una solución de IA a medida?',
+            a: 'Hay dos costos: el desarrollo, que cotizamos con precio cerrado según el alcance, y el uso mensual del modelo de IA, que depende de la cantidad de consultas. Los dos figuran en la propuesta.',
+          },
+          {
+            q: '¿Cuánto tarda en estar funcionando?',
+            a: 'Una primera versión con alcance acotado lleva entre 2 y 3 semanas. En proyectos más grandes, el plazo se define en la propuesta.',
+          },
+          {
+            q: '¿Cómo se controla lo que responde la IA?',
+            a: 'Le damos información aprobada por tu empresa, limitamos los temas y las acciones, y la probamos con casos reales antes de publicarla. Los modelos pueden equivocarse, así que las decisiones sensibles pasan por una persona.',
+          },
+          {
+            q: '¿Qué modelos de IA usan?',
+            a: 'Trabajamos con modelos de Anthropic y OpenAI. Elegimos según la calidad de las respuestas en tu caso, la velocidad y el costo por consulta.',
+          },
+          OWNERSHIP_ES,
+        ],
+      },
+      en: {
+        meta: {
+          title: 'Custom AI Solutions and Chatbot Development | Franco Seiler',
+          description:
+            'Custom AI solutions for businesses: chatbots that know your business, voice agents and AI features inside your product. Fixed price before we start, and you own the code.',
+        },
+        name: 'Custom AI solutions',
+        h1: 'Custom AI solutions for businesses',
+        lead: 'Custom AI solutions are AI features built around your company’s data and rules: a chatbot that knows your catalog, a voice agent that places calls or an assistant inside your product. We design the solution, connect it to your systems and test it with real cases from your business before launch.',
+        cta: 'Tell us your idea',
+        blocksTitle: 'What we can build',
+        blocks: [
+          {
+            title: 'AI chatbots and assistants',
+            text: 'They answer questions about products and purchase terms, and save each lead for your team, as in BGV Mayorista.',
+          },
+          {
+            title: 'AI inside your product',
+            text: 'Plain text becomes finished work. In Home Trades Online, a job description turns into a proposal with line items and pricing.',
+          },
+          {
+            title: 'Voice agents',
+            text: 'Phone calls with natural conversation, transcripts and handoff to a person, as in Arventa, where we worked as part of the engineering team.',
+          },
+          {
+            title: 'Search across your documents',
+            text: 'Your team asks in plain language and gets the answer along with the document it came from.',
+          },
+        ],
+        stepsTitle: 'How we do it',
+        steps: [
+          {
+            title: 'Use case',
+            text: 'We define what the AI has to solve, which data it uses and how a good result is measured.',
+          },
+          {
+            title: 'First version',
+            text: 'We build a focused version and test it with real questions and cases from your business.',
+          },
+          {
+            title: 'AI integration',
+            text: 'We connect it to your website, product or internal system, with clear limits on what it can do.',
+          },
+          {
+            title: 'Review and improve',
+            text: 'Your team reviews conversations and usage cost, and we tune the answers with that information.',
+          },
+        ],
+        casesTitle: 'AI products we have worked on',
+        faqTitle: 'Frequently asked questions',
+        faqSubtitle: 'Cost, timelines, data and control.',
+        faq: [
+          {
+            q: 'How much does a custom AI solution cost?',
+            a: 'There are two costs: development, quoted at a fixed price based on scope, and the monthly usage of the AI model, which depends on volume. Both are listed in the proposal.',
+          },
+          {
+            q: 'How long does it take to launch?',
+            a: 'A first version with a focused scope takes 2 to 3 weeks. For larger projects, the timeline is set in the proposal.',
+          },
+          {
+            q: 'How do you control what the AI says?',
+            a: 'We give it information your company has approved, limit its topics and actions, and test it with real cases before launch. AI models can make mistakes, so sensitive decisions go through a person.',
+          },
+          {
+            q: 'Which AI models do you use?',
+            a: 'We work with models from Anthropic and OpenAI. We choose based on answer quality for your use case, speed and cost per request.',
+          },
+          OWNERSHIP_EN,
+        ],
+      },
+    },
+  },
+
+  // ------------------------------------------------------------- MVP
+  {
+    slug: 'mvp-development',
+    cases: ['home-trades-online', 'comply-dq', 'ateevo-wholesale'],
+    serviceType: 'MVP development for startups',
+    content: {
+      es: {
+        meta: {
+          title: 'Desarrollo de MVP para Startups | Franco Seiler',
+          description:
+            'Desarrollo de MVP para startups: definimos la función principal, la construimos y la ponemos en manos de tus primeros usuarios. Primera versión en 2 a 3 semanas, con alcance acotado.',
+        },
+        name: 'Desarrollo de MVP',
+        h1: 'Desarrollo de MVP para startups',
+        lead: 'Un MVP es la primera versión de un producto con lo necesario para que usuarios reales lo prueben. Te ayudamos a elegir la función principal, la diseñamos, la desarrollamos y la publicamos. Con un alcance acotado, esa primera versión lleva entre 2 y 3 semanas y queda lista para seguir creciendo.',
+        cta: 'Contanos tu idea',
+        blocksTitle: 'Qué incluye un MVP',
+        blocks: [
+          {
+            title: 'Alcance definido',
+            text: 'Una lista corta de funciones, elegida según lo que necesitás validar con tus primeros usuarios.',
+          },
+          {
+            title: 'Diseño de las pantallas principales',
+            text: 'El recorrido completo de la función central, pensado para computadora y celular.',
+          },
+          {
+            title: 'Producto funcionando',
+            text: 'Registro de usuarios, base de datos y la función principal, publicados en tu dominio.',
+          },
+          {
+            title: 'Pagos, cuando hacen falta',
+            text: 'Cobros con Stripe o Mercado Pago si parte de la validación es saber quién paga.',
+          },
+          {
+            title: 'Base para seguir',
+            text: 'Código ordenado y documentado, en tu repositorio, para sumar funciones o incorporar a tu propio equipo.',
+          },
+        ],
+        stepsTitle: 'De la idea a los primeros usuarios',
+        steps: STEPS_ES,
+        casesTitle: 'Productos digitales en los que trabajamos',
+        faqTitle: 'Preguntas frecuentes',
+        faqSubtitle: 'Costo, plazos y qué pasa después del lanzamiento.',
+        faq: [
+          {
+            q: '¿Cuánto cuesta desarrollar un MVP?',
+            a: 'Depende de cuántas funciones tenga la primera versión, los tipos de usuario y las integraciones. Con el alcance definido recibís un precio cerrado, por escrito, antes de empezar.',
+          },
+          {
+            q: '¿Cuánto tarda un MVP?',
+            a: 'Entre 2 y 3 semanas para una primera versión con alcance acotado. Si el producto necesita más desde el inicio, el plazo se define en la propuesta.',
+          },
+          {
+            q: '¿Qué funciones conviene dejar para después?',
+            a: 'Las que tus primeros usuarios pueden resolver a mano o pedir más adelante: reportes avanzados, configuraciones poco usadas y automatizaciones de tareas que todavía tienen poco volumen.',
+          },
+          {
+            q: '¿Necesito un equipo técnico propio?',
+            a: 'Podemos encargarnos de todo el desarrollo. Si más adelante sumás equipo, le entregamos el código y la documentación.',
+          },
+          OWNERSHIP_ES,
+        ],
+      },
+      en: {
+        meta: {
+          title: 'MVP Development Company for Startups | Franco Seiler',
+          description:
+            'MVP development services for startups: we define the core feature, build it and get it to your first users. First version in 2 to 3 weeks with a focused scope and a fixed price.',
+        },
+        name: 'MVP development',
+        h1: 'MVP development company for startups',
+        lead: 'An MVP is the first version of a product with what real users need to try it. As an MVP development company, we help you choose the core feature, then design, build and launch it. With a focused scope, that first version takes 2 to 3 weeks and is ready to grow from there.',
+        cta: 'Tell us your idea',
+        blocksTitle: 'What our MVP development services include',
+        blocks: [
+          {
+            title: 'A defined scope',
+            text: 'A short list of features, chosen by what you need to validate with your first users.',
+          },
+          {
+            title: 'Core screen design',
+            text: 'The full path through the main feature, designed for desktop and mobile.',
+          },
+          {
+            title: 'A working product',
+            text: 'User accounts, database and the core feature, live on your domain.',
+          },
+          {
+            title: 'Payments when they matter',
+            text: 'Stripe subscriptions or one-time payments if part of the test is learning who pays.',
+          },
+          {
+            title: 'A base to build on',
+            text: 'Organized, documented code in your repository, ready for new features or your own team.',
+          },
+        ],
+        stepsTitle: 'From idea to first users',
+        steps: STEPS_EN,
+        casesTitle: 'Digital products we have worked on',
+        faqTitle: 'Frequently asked questions',
+        faqSubtitle: 'Cost, timelines and what happens after launch.',
+        faq: [
+          {
+            q: 'How much does MVP development cost?',
+            a: 'It depends on how many features the first version has, the user roles and the integrations. Once the scope is defined, you get a fixed price in writing before we start.',
+          },
+          {
+            q: 'How long should an MVP take to build?',
+            a: '2 to 3 weeks for a first version with a focused scope. If the product needs more from the start, the timeline is set in the proposal.',
+          },
+          {
+            q: 'Which features should wait until later?',
+            a: 'The ones your first users can handle by hand or ask for later: advanced reports, rarely used settings and automation for tasks that still have low volume.',
+          },
+          {
+            q: 'Do I need my own technical team?',
+            a: 'We can handle the whole build. If you hire a team later, we hand over the code and the documentation.',
+          },
+          OWNERSHIP_EN,
+        ],
+        guide: { slug: 'mvp-development-cost', name: 'Guide: MVP development cost' },
+      },
+    },
+  },
+
+  // ------------------------------------------------------------- SaaS
+  {
+    slug: 'saas-development',
+    cases: ['comply-dq', 'home-trades-online', 'ateevo-wholesale'],
+    serviceType: 'SaaS development',
+    content: {
+      es: {
+        meta: {
+          title: 'Desarrollo de Plataformas SaaS a Medida | Franco Seiler',
+          description:
+            'Desarrollo de plataformas SaaS: cuentas por empresa, roles, suscripciones y panel de administración. Construimos la primera versión y la hacemos crecer por etapas.',
+        },
+        name: 'Desarrollo SaaS',
+        h1: 'Desarrollo de plataformas SaaS',
+        lead: 'Desarrollar un SaaS es construir un software que muchas empresas usan desde el navegador y pagan por suscripción. Nos encargamos del producto completo: cuentas separadas por empresa, roles, cobros recurrentes, panel de administración e infraestructura. Empezamos por una primera versión acotada y sumamos funciones por etapas.',
+        cta: 'Contanos tu producto',
+        blocksTitle: 'Qué necesita un SaaS',
+        blocks: [
+          {
+            title: 'Datos separados por empresa',
+            text: 'Cada cliente ve únicamente su información. Trabajamos con este modelo en Comply DQ y en Ateevo Wholesale.',
+          },
+          {
+            title: 'Usuarios, roles e invitaciones',
+            text: 'Cada empresa administra su equipo y decide qué puede ver y editar cada persona.',
+          },
+          {
+            title: 'Suscripciones',
+            text: 'Planes, cobros recurrentes y facturas con Stripe, conectados a los permisos de cada cuenta.',
+          },
+          {
+            title: 'Panel para tu equipo',
+            text: 'Una vista de todos los clientes, sus planes y su actividad, para dar soporte y operar el negocio.',
+          },
+          {
+            title: 'Infraestructura y calidad',
+            text: 'Pruebas automáticas, despliegues controlados, copias de seguridad y registro de errores.',
+          },
+        ],
+        stepsTitle: 'Cómo trabajamos',
+        steps: STEPS_ES,
+        casesTitle: 'Plataformas SaaS en las que trabajamos',
+        faqTitle: 'Preguntas frecuentes',
+        faqSubtitle: 'Costo, plazos y crecimiento.',
+        faq: [
+          {
+            q: '¿Cuánto cuesta desarrollar un SaaS?',
+            a: 'Lo definen las funciones de la primera versión, los tipos de usuario, el esquema de suscripción y las integraciones. Recibís un precio cerrado por etapa, por escrito, antes de empezar cada una.',
+          },
+          {
+            q: '¿Cuánto tarda la primera versión?',
+            a: 'Con alcance acotado, entre 2 y 3 semanas. Una plataforma más completa se divide en etapas, con el plazo de cada una en la propuesta.',
+          },
+          {
+            q: '¿Pueden continuar un SaaS que ya existe?',
+            a: 'Sí. Empezamos con una revisión del código, la base de datos y los despliegues, y armamos un plan con prioridades.',
+          },
+          {
+            q: '¿Qué tecnologías usan?',
+            a: 'Trabajamos principalmente con Next.js, React, TypeScript, Node.js y PostgreSQL. También desarrollamos con Django, como en Home Trades Online.',
+          },
+          OWNERSHIP_ES,
+        ],
+      },
+      en: {
+        meta: {
+          title: 'SaaS Development Company | Franco Seiler Software Studio',
+          description:
+            'SaaS development services: company accounts, roles, subscriptions and an admin panel. We build the first version of your SaaS product and grow it in stages, at a fixed price.',
+        },
+        name: 'SaaS development',
+        h1: 'SaaS development company',
+        lead: 'SaaS development means building software that many companies use in the browser and pay for by subscription. We take care of the whole product: separate company accounts, roles, recurring billing, an admin panel and infrastructure. We start with a focused first version and add features in stages.',
+        cta: 'Tell us about your product',
+        blocksTitle: 'What a SaaS product needs',
+        blocks: [
+          {
+            title: 'Separate data for each company',
+            text: 'Every customer sees only its own information. We worked with this model in Comply DQ and Ateevo Wholesale.',
+          },
+          {
+            title: 'Users, roles and invitations',
+            text: 'Each company manages its own team and decides what every person can see and edit.',
+          },
+          {
+            title: 'Subscriptions',
+            text: 'Plans, recurring payments and invoices with Stripe, tied to the permissions of each account.',
+          },
+          {
+            title: 'An admin panel for your team',
+            text: 'One view of every customer, plan and activity, so you can give support and run the business.',
+          },
+          {
+            title: 'Infrastructure and quality',
+            text: 'Automated tests, controlled releases, backups and error tracking.',
+          },
+        ],
+        stepsTitle: 'How we work',
+        steps: STEPS_EN,
+        casesTitle: 'SaaS platforms we have worked on',
+        faqTitle: 'Frequently asked questions',
+        faqSubtitle: 'Cost, timelines and growth.',
+        faq: [
+          {
+            q: 'How much does SaaS development cost?',
+            a: 'The features in the first version, the user roles, the subscription model and the integrations set the cost. You get a fixed price for each stage, in writing, before it starts.',
+          },
+          {
+            q: 'How long does the first version take?',
+            a: 'With a focused scope, 2 to 3 weeks. A more complete platform is split into stages, with the timeline for each one in the proposal.',
+          },
+          {
+            q: 'Can you take over an existing SaaS?',
+            a: 'Yes. We start with a review of the code, the database and the release process, and put together a prioritized plan.',
+          },
+          {
+            q: 'Which technologies do you use?',
+            a: 'We mainly work with Next.js, React, TypeScript, Node.js and PostgreSQL. We also build with Django, as in Home Trades Online.',
+          },
+          OWNERSHIP_EN,
+        ],
+        guide: { slug: 'mvp-development-cost', name: 'Guide: MVP development cost' },
       },
     },
   },
@@ -237,7 +775,7 @@ export const LANDINGS: Landing[] = [
         blocks: [
           {
             title: 'Cobranzas y seguimiento',
-            text: 'Recordatorios de pago por mail y por llamada con agentes de voz, como en la plataforma de cobranzas que construimos para una fintech.',
+            text: 'Recordatorios de pago por mail y por llamada con agentes de voz, como en Arventa, la plataforma de cobranzas donde trabajamos dentro del equipo de ingeniería.',
           },
           {
             title: 'Lectura de documentos',
@@ -245,7 +783,7 @@ export const LANDINGS: Landing[] = [
           },
           {
             title: 'Atención y ventas',
-            text: 'Un asistente que responde consultas, recomienda productos y toma pedidos a cualquier hora, como el de BGV Mayorista.',
+            text: 'Un asistente que responde consultas sobre el catálogo y guarda los datos de cada interesado a cualquier hora, como el de BGV Mayorista.',
           },
           {
             title: 'Carga de datos y reportes',
@@ -271,7 +809,7 @@ export const LANDINGS: Landing[] = [
             text: 'Medimos las horas que libera y sumamos el siguiente proceso cuando el primero funciona solo.',
           },
         ],
-        casesTitle: 'Automatizaciones con IA que construimos',
+        casesTitle: 'Automatizaciones con IA en las que trabajamos',
         faqTitle: 'Preguntas frecuentes',
         faqSubtitle: 'Por dónde empezar, plazos y datos.',
         faq: [
@@ -285,7 +823,7 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: '¿Cuánto tarda una automatización?',
-            a: 'Una automatización puntual lleva entre 1 y 3 semanas. Una plataforma completa, entre 2 y 4. Los proyectos de mayor alcance pueden requerir más tiempo; el plazo final queda definido en la propuesta.',
+            a: 'Una automatización puntual lleva entre 1 y 3 semanas. La primera versión de una plataforma con alcance acotado, entre 2 y 3. En proyectos más grandes, el plazo se define en la propuesta.',
           },
           {
             q: '¿Qué pasa con los datos de mi empresa?',
@@ -296,19 +834,19 @@ export const LANDINGS: Landing[] = [
       },
       en: {
         meta: {
-          title: 'AI Process Automation for Small and Mid-Size Businesses',
+          title: 'Business Process Automation Services with AI | Franco Seiler',
           description:
-            'We automate repetitive work with AI: collections, document processing, customer inquiries and reporting. We start with the process that takes your team the most hours.',
+            'Business process automation services with AI: collections, document processing, customer inquiries and reporting. We start with the process that takes your team the most hours.',
         },
-        name: 'AI automation',
-        h1: 'AI process automation for businesses',
-        lead: 'AI automation hands the repetitive work your team does by hand to a system: answering inquiries, pulling data out of documents, following up on payments or building reports. We start with the process that takes the most hours, automate it and measure how much time it frees up.',
+        name: 'Business process automation',
+        h1: 'Business process automation services with AI',
+        lead: 'Business process automation services move the repetitive work your team does by hand into a system: answering inquiries, pulling data out of documents, following up on payments or building reports. We start with the process that takes the most hours, automate the workflow with AI where it helps, and measure how much time it frees up.',
         cta: 'Tell us about your process',
         blocksTitle: 'What can be automated',
         blocks: [
           {
             title: 'Collections and follow-up',
-            text: 'Payment reminders by email and by phone with AI voice agents, as in the accounts receivable platform we built for a fintech.',
+            text: 'Payment reminders by email and by phone with AI voice agents, as in Arventa, the accounts receivable platform where we worked as part of the engineering team.',
           },
           {
             title: 'Document processing',
@@ -316,7 +854,7 @@ export const LANDINGS: Landing[] = [
           },
           {
             title: 'Support and sales',
-            text: 'An assistant that answers questions, recommends products and takes orders at any hour, like the one in BGV Mayorista.',
+            text: 'An assistant that answers catalog questions and saves each lead at any hour, like the one in BGV Mayorista.',
           },
           {
             title: 'Data entry and reporting',
@@ -342,7 +880,7 @@ export const LANDINGS: Landing[] = [
             text: 'We measure the hours it frees up and add the next process once the first one runs on its own.',
           },
         ],
-        casesTitle: 'AI automations we built',
+        casesTitle: 'AI automations we have worked on',
         faqTitle: 'Frequently asked questions',
         faqSubtitle: 'Where to start, timelines and data.',
         faq: [
@@ -351,12 +889,16 @@ export const LANDINGS: Landing[] = [
             a: 'The ones that repeat every day, follow known steps and depend on copying data from one place to another. Usually collections, document intake, common customer questions and reporting.',
           },
           {
+            q: 'What does business process automation do?',
+            a: 'It connects the steps of a process so they run on their own: data moves between your tools, documents get read, messages go out on time and your team steps in when a decision is needed.',
+          },
+          {
             q: 'Do we need to replace our current systems?',
             a: 'The automation connects to the tools your team already uses: email, WhatsApp, spreadsheets, CRM or ERP.',
           },
           {
             q: 'How long does an automation take?',
-            a: 'A focused automation takes 1 to 3 weeks. A full platform, 2 to 4. Larger projects may require more time; the final timeline is set in the proposal.',
+            a: 'A focused automation takes 1 to 3 weeks. The first version of a platform with a focused scope, 2 to 3. For larger projects, the timeline is set in the proposal.',
           },
           {
             q: 'What happens with our data?',
@@ -421,7 +963,7 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: '¿Cuánto tarda en estar funcionando?',
-            a: 'Una primera versión con las funciones principales suele estar lista en 2 a 4 semanas. Los proyectos de mayor alcance pueden requerir más tiempo; el plazo final queda definido en la propuesta. Después se suman módulos por etapas, con el sistema ya en uso.',
+            a: 'Una primera versión con alcance acotado lleva entre 2 y 3 semanas. En proyectos más grandes, el plazo se define en la propuesta. Después se suman módulos por etapas, con el sistema ya en uso.',
           },
           {
             q: '¿Pueden pasar los datos de nuestras planillas o del sistema actual?',
@@ -479,7 +1021,7 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: 'How long until it is running?',
-            a: 'A first version with the core features is usually ready in 2 to 4 weeks. Larger projects may require more time; the final timeline is set in the proposal. More modules are added in stages while the system is already in use.',
+            a: 'A first version with a focused scope takes 2 to 3 weeks. For larger projects, the timeline is set in the proposal. More modules are added in stages while the system is already in use.',
           },
           {
             q: 'Can you migrate our current data?',
@@ -503,12 +1045,12 @@ export const LANDINGS: Landing[] = [
     content: {
       es: {
         meta: {
-          title: 'Desarrollo de Software a Medida en Córdoba | Franco Seiler',
+          title: 'Empresa de Desarrollo de Software en Córdoba | Franco Seiler',
           description:
             'Estudio de desarrollo de software en Córdoba, Argentina. Webs a medida, tiendas online con Mercado Pago, sistemas de gestión y automatizaciones con IA para empresas.',
         },
         name: 'Desarrollo de software en Córdoba',
-        h1: 'Desarrollo de software a medida en Córdoba',
+        h1: 'Empresa de desarrollo de software en Córdoba',
         lead: 'Somos un estudio de desarrollo de software de Córdoba, Argentina. Construimos webs a medida, tiendas online, sistemas de gestión y automatizaciones con IA para empresas de Córdoba, del resto del país y del exterior. Trabajás directamente con quienes escriben el código, con un precio cerrado antes de empezar.',
         cta: 'Hablemos de tu proyecto',
         blocksTitle: 'Qué desarrollamos',
@@ -562,7 +1104,7 @@ export const LANDINGS: Landing[] = [
             'Software development studio in Córdoba, Argentina. Custom websites, online stores, management systems and AI automation for companies in Argentina and abroad.',
         },
         name: 'Software development in Córdoba',
-        h1: 'Custom software development in Córdoba, Argentina',
+        h1: 'Software development company in Córdoba, Argentina',
         lead: 'We are a software development studio in Córdoba, Argentina. We build custom websites, online stores, management systems and AI automation for companies in Córdoba, across Argentina and abroad. You work directly with the people writing the code, with a fixed price before we start.',
         cta: 'Talk about your project',
         blocksTitle: 'What we build',
@@ -620,13 +1162,13 @@ export const LANDINGS: Landing[] = [
     content: {
       en: {
         meta: {
-          title: 'Nearshore Software Development from Argentina | Franco Seiler',
+          title: 'Nearshore Software Development Company in Argentina',
           description:
             'Nearshore software studio in Argentina building client portals, compliance platforms, B2B e-commerce and AI automation for companies and agencies in the US and Canada. Your hours, in English, fixed price.',
         },
         name: 'Nearshore software development',
-        h1: 'Nearshore software development from Argentina',
-        lead: 'We are a software studio in Córdoba, Argentina, building custom platforms, client portals and automations for companies and agencies in the US and Canada. Argentina is one to two hours ahead of US Eastern time, so we work during your business hours, in English, and you talk directly with the people writing the code.',
+        h1: 'Nearshore software development company in Argentina',
+        lead: 'We are a nearshore software development company in Córdoba, Argentina, building custom platforms, client portals and automations for companies and agencies in the US and Canada. Argentina is one to two hours ahead of US Eastern time, so we work during your business hours, in English, and you talk directly with the people writing the code.',
         cta: 'Book an intro call',
         blocksTitle: 'How the engagement works',
         blocks: [
@@ -654,6 +1196,10 @@ export const LANDINGS: Landing[] = [
         faqSubtitle: 'Time zones, communication, pricing and ownership.',
         faq: [
           {
+            q: 'What is nearshore software development?',
+            a: 'It is software development outsourcing to a team in a nearby time zone. For a US company, that means working with a studio in Latin America that is online during the same business hours.',
+          },
+          {
             q: 'What is the time difference with the US?',
             a: 'Argentina is one to two hours ahead of US Eastern time and four to five hours ahead of Pacific time, depending on daylight saving. That gives a full shared workday with the East Coast and Central time.',
           },
@@ -671,6 +1217,7 @@ export const LANDINGS: Landing[] = [
           },
           OWNERSHIP_EN,
         ],
+        guide: { slug: 'nearshore-vs-offshore', name: 'Guide: nearshore vs offshore' },
       },
       es: {
         meta: {

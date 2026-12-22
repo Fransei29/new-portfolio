@@ -21,12 +21,12 @@ interface Props {
 
 const META = {
   en: {
-    title: 'Custom CRM, Automation & AI Integration Services',
+    title: 'Software Development and AI Services | Franco Seiler',
     description:
       'Custom software and CRM development, business process automation, AI integration services, immersive 3D websites, web applications, e-commerce and scalable architecture. Fixed scope, fixed price, and you work directly with the developer building it.',
   },
   es: {
-    title: 'Automatización de Procesos con IA y Software para Empresas',
+    title: 'Servicios de Desarrollo de Software e IA | Franco Seiler',
     description:
       'Desarrollo de software a medida para empresas, automatización de procesos con IA, integración de inteligencia artificial, sitios 3D inmersivos, aplicaciones web, e-commerce y arquitectura escalable. Alcance cerrado, precio cerrado, y trabajás directamente con quien lo construye.',
   },
