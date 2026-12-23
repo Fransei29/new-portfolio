@@ -30,7 +30,7 @@ import '../../app/styles/utilities.scss';
 // Un ícono por tarjeta, en el mismo orden que `blocks` en lib/landings.ts
 // (es igual en los dos idiomas).
 const BLOCK_ICONS: Record<string, LucideIcon[]> = {
-  'custom-web-development': [MonitorSmartphone, CreditCard, LayoutDashboard, Languages, Boxes],
+  'custom-web-development': [MonitorSmartphone, ShoppingCart, LayoutDashboard, Languages, Boxes],
   'custom-software-development': [Database, Users, Building2, LayoutDashboard, Plug],
   'custom-ai-solutions': [Bot, Sparkles, PhoneCall, FileSearch],
   'mvp-development': [Target, PenTool, Rocket, CreditCard, TrendingUp],

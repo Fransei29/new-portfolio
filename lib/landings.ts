@@ -112,29 +112,29 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Página web a medida',
         h1: 'Página web a medida para empresas',
-        lead: 'El presupuesto de una página web a medida depende de cuatro cosas: cuántas pantallas tiene, si cobra online, si tu equipo necesita un panel para cargar contenido y con qué sistemas se conecta. Con eso definido armamos un precio cerrado antes de empezar, y ese número se mantiene durante todo el proyecto.',
+        lead: 'Diseñamos y desarrollamos páginas web a medida para empresas que quieren una presencia digital a la altura de su negocio. Desde sitios institucionales hasta tiendas online con funciones propias, con un presupuesto cerrado antes de empezar.',
         cta: 'Pedí tu presupuesto',
-        blocksTitle: 'Qué define el presupuesto',
+        blocksTitle: 'Qué puede incluir tu web',
         blocks: [
           {
-            title: 'Pantallas y contenido',
-            text: 'Una web institucional de cinco a ocho secciones es el punto de partida. Cada sección con diseño propio suma tiempo de diseño y desarrollo.',
+            title: 'Diseño y páginas',
+            text: 'Secciones pensadas para presentar tu empresa, tus servicios y tus productos con claridad, en computadora y celular.',
           },
           {
-            title: 'Pagos online',
-            text: 'Cobrar con Mercado Pago o Stripe suma carrito, checkout, mails de confirmación y el registro de cada pago.',
+            title: 'Tienda online',
+            text: 'Vendé desde tu web con catálogo, carrito y pagos con Mercado Pago o Stripe, como en Acer0.',
           },
           {
             title: 'Panel de administración',
-            text: 'Si tu equipo va a cargar productos, precios o novedades, la web lleva un panel propio con usuarios y permisos.',
+            text: 'Actualizá productos, precios, imágenes y novedades cuando lo necesites, sin tocar código.',
           },
           {
             title: 'Integraciones e idiomas',
-            text: 'Conectar la web con tu sistema de gestión, un CRM o Google Calendar, o sumar un segundo idioma, se presupuesta por integración.',
+            text: 'Conectá tu web con tu sistema de gestión, un CRM o Google Calendar, y sumá otros idiomas.',
           },
           {
-            title: '3D y animaciones',
-            text: 'Escenas 3D y animaciones que acompañan el scroll llevan un modelo hecho a medida, como en la web de Tecnomar.',
+            title: 'Experiencias 3D y animaciones',
+            text: 'Mostrá tu producto con escenas 3D y animaciones que acompañan el recorrido, como en la web de Tecnomar.',
           },
         ],
         stepsTitle: 'Cómo trabajamos',
@@ -145,7 +145,7 @@ export const LANDINGS: Landing[] = [
         faq: [
           {
             q: '¿Cuánto cuesta una página web a medida?',
-            a: 'Depende del alcance: cantidad de pantallas, pagos online, panel de administración e integraciones. Después de una primera reunión te enviamos un presupuesto cerrado, con el precio final y los plazos por escrito.',
+            a: 'Depende de cuántas secciones con diseño propio tenga, si cobra online, si lleva panel de administración y con qué sistemas se conecta. Después de una primera reunión te enviamos un presupuesto cerrado, con el precio final y los plazos por escrito.',
           },
           {
             q: '¿Cuánto tarda en estar online?',
@@ -170,29 +170,29 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Custom web development',
         h1: 'Custom web development for businesses',
-        lead: 'The cost of a custom website comes down to four things: how many screens it has, whether it takes payments, whether your team needs an admin panel to manage content, and which systems it connects to. Once those are defined we set a fixed price before we start, and that number holds for the whole project.',
+        lead: 'We design and build custom websites for companies that want an online presence that matches their business. From company websites to online stores with their own features, our custom web development comes with a fixed price before we start.',
         cta: 'Get a quote',
-        blocksTitle: 'What drives the price',
+        blocksTitle: 'What your website can include',
         blocks: [
           {
-            title: 'Screens and content',
-            text: 'A company website with five to eight sections is the starting point. Every section with its own design adds design and development time.',
+            title: 'Design and pages',
+            text: 'Sections designed to present your company, services and products clearly, on desktop and mobile.',
           },
           {
-            title: 'Online payments',
-            text: 'Taking payments with Stripe or Mercado Pago adds a cart, checkout, confirmation emails and a record of every payment.',
+            title: 'Online store',
+            text: 'Sell from your own site with a catalog, a cart and payments through Stripe or Mercado Pago, as in Acer0.',
           },
           {
             title: 'Admin panel',
-            text: 'If your team will manage products, prices or news, the site gets its own panel with users and permissions.',
+            text: 'Update products, prices, images and news yourself, whenever you need to.',
           },
           {
             title: 'Integrations and languages',
-            text: 'Connecting the site to your ERP, a CRM or Google Calendar, or adding a second language, is quoted per integration.',
+            text: 'Connect your site to your ERP, a CRM or Google Calendar, and add more languages.',
           },
           {
-            title: '3D and motion',
-            text: '3D scenes and scroll-driven animation need a custom-built model, as in the Tecnomar website.',
+            title: '3D experiences and motion',
+            text: 'Show your product with 3D scenes and scroll-driven animation, as in the Tecnomar website.',
           },
         ],
         stepsTitle: 'How we work',
@@ -203,7 +203,7 @@ export const LANDINGS: Landing[] = [
         faq: [
           {
             q: 'How much does a custom website cost?',
-            a: 'It depends on the scope: number of screens, online payments, an admin panel and integrations. After an intro call we send a fixed quote with the final price and timeline in writing.',
+            a: 'It depends on how many custom-designed sections it has, whether it takes payments, whether it needs an admin panel and which systems it connects to. After an intro call we send a fixed quote with the final price and timeline in writing.',
           },
           {
             q: 'How long until it is live?',
@@ -833,25 +833,25 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Automatización con IA',
         h1: 'Automatización de procesos con IA para empresas',
-        lead: 'Automatizar con IA es pasarle a un sistema las tareas repetitivas que hoy tu equipo hace a mano: responder consultas, sacar datos de documentos, hacer el seguimiento de cobranzas o armar reportes. Empezamos por el proceso que más horas consume, lo automatizamos y medimos cuánto tiempo libera.',
-        cta: 'Contanos tu proceso',
-        blocksTitle: 'Qué se puede automatizar',
+        lead: 'Automatizamos con IA los procesos que hoy consumen el tiempo de tu equipo: responder consultas, leer documentos, seguir cobranzas y armar reportes. Todo conectado con las herramientas que ya usa tu empresa.',
+        cta: 'Analicemos tus procesos',
+        blocksTitle: 'Procesos que podemos automatizar',
         blocks: [
           {
             title: 'Cobranzas y seguimiento',
-            text: 'Recordatorios de pago por mail y por llamada con agentes de voz, como en Arventa, la plataforma de cobranzas donde trabajamos dentro del equipo de ingeniería.',
+            text: 'Automatizá recordatorios de pago por mail y llamadas con agentes de voz, como en Arventa, donde trabajamos dentro del equipo de ingeniería.',
           },
           {
             title: 'Lectura de documentos',
-            text: 'Extraer datos de licencias, facturas o certificados y avisar antes de que venzan, como en ComplyDQ para flotas de transporte.',
+            text: 'Extraé los datos de facturas, licencias y certificados, y recibí avisos antes de que venzan, como en Comply DQ para flotas de transporte.',
           },
           {
             title: 'Atención y ventas',
-            text: 'Un asistente que responde consultas sobre el catálogo y guarda los datos de cada interesado a cualquier hora, como el de BGV Mayorista.',
+            text: 'Respondé consultas sobre tus productos a cualquier hora y registrá a cada interesado, como en BGV Mayorista.',
           },
           {
-            title: 'Carga de datos y reportes',
-            text: 'Los datos pasan solos entre planillas, mails y tu sistema de gestión, y los reportes se arman sin copiar y pegar.',
+            title: 'Datos y reportes',
+            text: 'Conectá planillas, mails y tu sistema de gestión para reducir la carga manual y recibir los reportes armados.',
           },
         ],
         stepsTitle: 'Cómo lo hacemos',
@@ -869,14 +869,18 @@ export const LANDINGS: Landing[] = [
             text: 'Lo integramos con lo que ya usás: mail, WhatsApp, planillas, tu CRM o tu sistema de gestión.',
           },
           {
-            title: 'Medición y ajustes',
-            text: 'Medimos las horas que libera y sumamos el siguiente proceso cuando el primero funciona solo.',
+            title: 'Medición y mejoras',
+            text: 'Medimos los resultados, ajustamos lo que haga falta y avanzamos con el siguiente proceso.',
           },
         ],
         casesTitle: 'Automatizaciones con IA en las que trabajamos',
         faqTitle: 'Preguntas frecuentes',
         faqSubtitle: 'Por dónde empezar, plazos y datos.',
         faq: [
+          {
+            q: '¿Qué es la automatización de procesos con IA?',
+            a: 'Es pasarle a un sistema las tareas repetitivas que tu equipo hace a mano. La IA lee, clasifica o responde, y una persona interviene cuando hay que tomar una decisión.',
+          },
           {
             q: '¿Qué procesos conviene automatizar primero?',
             a: 'Los que se repiten todos los días, siguen pasos conocidos y hoy dependen de copiar datos de un lugar a otro. Suelen ser cobranzas, carga de documentos, respuestas a consultas frecuentes y reportes.',
@@ -904,25 +908,25 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Business process automation',
         h1: 'Business process automation services with AI',
-        lead: 'Business process automation services move the repetitive work your team does by hand into a system: answering inquiries, pulling data out of documents, following up on payments or building reports. We start with the process that takes the most hours, automate the workflow with AI where it helps, and measure how much time it frees up.',
-        cta: 'Tell us about your process',
-        blocksTitle: 'What can be automated',
+        lead: 'Our business process automation services take on the work that uses up your team’s time: answering inquiries, reading documents, following up on payments and building reports. All of it connected to the tools your company already uses.',
+        cta: 'Let’s review your processes',
+        blocksTitle: 'Processes we can automate',
         blocks: [
           {
             title: 'Collections and follow-up',
-            text: 'Payment reminders by email and by phone with AI voice agents, as in Arventa, the accounts receivable platform where we worked as part of the engineering team.',
+            text: 'Automate payment reminders by email and phone calls with AI voice agents, as in Arventa, where we worked as part of the engineering team.',
           },
           {
             title: 'Document processing',
-            text: 'Pulling data from licenses, invoices or certificates and flagging them before they expire, as in ComplyDQ for trucking fleets.',
+            text: 'Pull data from invoices, licenses and certificates, and get alerts before they expire, as in Comply DQ for trucking fleets.',
           },
           {
             title: 'Support and sales',
-            text: 'An assistant that answers catalog questions and saves each lead at any hour, like the one in BGV Mayorista.',
+            text: 'Answer questions about your products at any hour and save the details of each lead, as in BGV Mayorista.',
           },
           {
-            title: 'Data entry and reporting',
-            text: 'Data moves on its own between spreadsheets, email and your ERP, and reports build themselves.',
+            title: 'Data and reporting',
+            text: 'Connect spreadsheets, email and your ERP to cut manual data entry and get your reports ready to read.',
           },
         ],
         stepsTitle: 'How we do it',
@@ -940,8 +944,8 @@ export const LANDINGS: Landing[] = [
             text: 'We integrate it with what you already use: email, WhatsApp, spreadsheets, your CRM or ERP.',
           },
           {
-            title: 'Measure and expand',
-            text: 'We measure the hours it frees up and add the next process once the first one runs on its own.',
+            title: 'Measure and improve',
+            text: 'We measure the results, adjust what needs it and move on to the next process.',
           },
         ],
         casesTitle: 'AI automations we have worked on',
@@ -991,29 +995,29 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Sistemas de gestión y CRM a medida',
         h1: 'Sistema de gestión y CRM a medida para empresas',
-        lead: 'Desarrollamos sistemas de gestión y CRM a medida para empresas que ya no entran en planillas ni en un software genérico. Reunimos clientes, pedidos, stock, turnos o documentación en una sola plataforma web, con los permisos, reportes e integraciones que necesita tu equipo. Precio cerrado antes de empezar y el código queda a nombre de tu empresa.',
-        cta: 'Contanos cómo trabaja tu equipo',
-        blocksTitle: 'Qué puede incluir tu sistema',
+        lead: 'Centralizá clientes, ventas y operaciones en un sistema de gestión diseñado para la forma en que trabaja tu empresa. Todo en un solo lugar, con los permisos y reportes que necesitás, y con precio cerrado antes de empezar.',
+        cta: 'Hablemos de tu sistema',
+        blocksTitle: 'Tu empresa organizada en un solo sistema',
         blocks: [
           {
             title: 'Clientes y ventas',
-            text: 'Fichas de clientes, oportunidades, presupuestos e historial de cada contacto, con el embudo de venta que usa tu empresa.',
+            text: 'Organizá contactos, oportunidades, presupuestos y el historial de cada cliente, con tu propio proceso de venta.',
           },
           {
             title: 'Operación diaria',
-            text: 'Pedidos, stock, turnos, expedientes o documentación, con estados, vencimientos y avisos automáticos.',
+            text: 'Gestioná pedidos, stock, turnos y documentación, con estados, responsables y avisos de vencimiento.',
           },
           {
-            title: 'Roles y permisos',
-            text: 'Cada persona ve y edita lo que le corresponde. Varias sucursales o empresas pueden convivir en la misma plataforma.',
+            title: 'Usuarios y permisos',
+            text: 'Definí qué puede ver y modificar cada persona, también si tenés varias sucursales o empresas.',
           },
           {
-            title: 'Reportes y tableros',
-            text: 'Indicadores en tiempo real y exportaciones a Excel o PDF para la dirección y el contador.',
+            title: 'Reportes y métricas',
+            text: 'Seguí los indicadores del negocio en tiempo real y exportalos a Excel o PDF.',
           },
           {
             title: 'Integraciones',
-            text: 'Mercado Pago, Stripe, Gmail, Telegram y los sistemas que ya usás.',
+            text: 'Conectá Mercado Pago, Stripe, Gmail, Telegram y los sistemas que ya usás.',
           },
         ],
         stepsTitle: 'Cómo trabajamos',
@@ -1022,6 +1026,10 @@ export const LANDINGS: Landing[] = [
         faqTitle: 'Preguntas frecuentes',
         faqSubtitle: 'Plazos, migración de datos y qué queda a tu nombre.',
         faq: [
+          {
+            q: '¿Qué es un CRM a medida?',
+            a: 'Es un sistema para gestionar clientes y ventas, construido según el proceso de tu empresa. Puede sumar pedidos, stock, turnos y documentación en la misma plataforma.',
+          },
           {
             q: '¿Cuándo conviene un sistema a medida?',
             a: 'Cuando tu equipo resuelve el trabajo con varias planillas y herramientas sueltas, cuando un software genérico te obliga a cambiar cómo trabajás, o cuando pagás licencias por usuario que crecen con la empresa.',
@@ -1049,29 +1057,29 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Custom CRM development',
         h1: 'Custom CRM development for businesses',
-        lead: 'We build custom CRMs and business management systems for companies that have outgrown spreadsheets and off-the-shelf tools. Clients, orders, inventory, bookings or documents live in one web platform, with the permissions, reports and integrations your team needs. Fixed price before we start, and the code belongs to your company.',
-        cta: 'Tell us how your team works',
-        blocksTitle: 'What your system can include',
+        lead: 'Bring customers, sales and operations together in a custom CRM designed for the way your company works. Everything in one place, with the permissions and reports you need, and a fixed price before we start.',
+        cta: 'Let’s talk about your system',
+        blocksTitle: 'Your business organized in one system',
         blocks: [
           {
             title: 'Clients and sales',
-            text: 'Client records, deals, quotes and the full history of every contact, following your own sales pipeline.',
+            text: 'Organize contacts, deals, quotes and the history of every client, following your own sales process.',
           },
           {
             title: 'Daily operations',
-            text: 'Orders, inventory, bookings, case files or documents, with statuses, expiry dates and automatic alerts.',
+            text: 'Manage orders, inventory, bookings and documents, with statuses, owners and expiry alerts.',
           },
           {
-            title: 'Roles and permissions',
-            text: 'Each person sees and edits what they should. Several branches or companies can share the same platform.',
+            title: 'Users and permissions',
+            text: 'Decide what each person can see and edit, even across several branches or companies.',
           },
           {
-            title: 'Reports and dashboards',
-            text: 'Live metrics and Excel or PDF exports for management and accounting.',
+            title: 'Reports and metrics',
+            text: 'Follow your business metrics in real time and export them to Excel or PDF.',
           },
           {
             title: 'Integrations',
-            text: 'Stripe, Gmail, Telegram and the tools you already use.',
+            text: 'Connect Stripe, Gmail, Telegram and the tools you already use.',
           },
         ],
         stepsTitle: 'How we work',
@@ -1080,6 +1088,10 @@ export const LANDINGS: Landing[] = [
         faqTitle: 'Frequently asked questions',
         faqSubtitle: 'Timelines, data migration and what you own.',
         faq: [
+          {
+            q: 'What is a custom CRM?',
+            a: 'It is a system for managing clients and sales, built around your company’s process. It can bring orders, inventory, bookings and documents into the same platform.',
+          },
           {
             q: 'When does a custom CRM make sense?',
             a: 'When your team runs the business across several spreadsheets and disconnected tools, when an off-the-shelf product forces you to change how you work, or when per-seat licenses keep growing with the company.',
@@ -1117,25 +1129,25 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Desarrollo de software en Córdoba',
         h1: 'Empresa de desarrollo de software en Córdoba',
-        lead: 'Somos un estudio de desarrollo de software de Córdoba, Argentina. Construimos webs a medida, tiendas online, sistemas de gestión y automatizaciones con IA para empresas de Córdoba, del resto del país y del exterior. Trabajás directamente con quienes escriben el código, con un precio cerrado antes de empezar.',
+        lead: 'Somos un estudio de desarrollo de software de Córdoba. Creamos páginas web, tiendas online, sistemas de gestión y soluciones de IA para empresas de Argentina y del exterior, y trabajás directamente con quienes desarrollan tu proyecto.',
         cta: 'Hablemos de tu proyecto',
-        blocksTitle: 'Qué desarrollamos',
+        blocksTitle: 'Soluciones digitales para empresas',
         blocks: [
           {
-            title: 'Webs a medida',
-            text: 'Sitios institucionales y webs con panel de administración, pensados para que tu empresa venda y se presente mejor.',
+            title: 'Páginas web',
+            text: 'Sitios a medida para presentar tu empresa y recibir más consultas, con panel propio si lo necesitás.',
           },
           {
-            title: 'Tiendas online con Mercado Pago',
-            text: 'Catálogo, carrito, checkout y precios por tipo de cliente, como en Acer0 y BGV Mayorista.',
+            title: 'Tiendas online',
+            text: 'Vendé con catálogo, carrito, Mercado Pago y precios por tipo de cliente, como en Acer0 y BGV Mayorista.',
           },
           {
             title: 'Sistemas de gestión',
-            text: 'Plataformas internas para stock, pedidos, turnos o clientes, hechas a la medida de cómo trabaja tu equipo.',
+            text: 'Administrá clientes, pedidos, stock y turnos en una plataforma hecha para tu equipo.',
           },
           {
             title: 'Automatizaciones con IA',
-            text: 'Asistentes que responden consultas y procesos que hoy se hacen a mano y pasan a hacerse solos.',
+            text: 'Reducí tareas manuales con asistentes que responden consultas y procesos conectados a tus herramientas.',
           },
         ],
         stepsTitle: 'Cómo trabajamos',
@@ -1171,25 +1183,25 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Software development in Córdoba',
         h1: 'Software development company in Córdoba, Argentina',
-        lead: 'We are a software development studio in Córdoba, Argentina. We build custom websites, online stores, management systems and AI automation for companies in Córdoba, across Argentina and abroad. You work directly with the people writing the code, with a fixed price before we start.',
-        cta: 'Talk about your project',
-        blocksTitle: 'What we build',
+        lead: 'We are a software development studio in Córdoba, Argentina. We build websites, online stores, management systems and AI solutions for companies in Argentina and abroad, and you work directly with the people developing your project.',
+        cta: 'Let’s talk about your project',
+        blocksTitle: 'Digital solutions for businesses',
         blocks: [
           {
-            title: 'Custom websites',
-            text: 'Company websites and sites with an admin panel, built to help your business sell and present itself.',
+            title: 'Websites',
+            text: 'Custom sites that present your company and bring in more inquiries, with your own admin panel if you need one.',
           },
           {
             title: 'Online stores',
-            text: 'Catalog, cart, checkout and per-customer pricing with Mercado Pago or Stripe, as in Acer0 and BGV Mayorista.',
+            text: 'Sell with a catalog, a cart, Mercado Pago or Stripe and per-customer pricing, as in Acer0 and BGV Mayorista.',
           },
           {
             title: 'Management systems',
-            text: 'Internal platforms for stock, orders, bookings or customers, built around how your team works.',
+            text: 'Run customers, orders, inventory and bookings on a platform made for your team.',
           },
           {
             title: 'AI automation',
-            text: 'Assistants that answer inquiries and processes your team does by hand that start running on their own.',
+            text: 'Cut manual work with assistants that answer inquiries and processes connected to your tools.',
           },
         ],
         stepsTitle: 'How we work',
@@ -1235,25 +1247,25 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Nearshore software development',
         h1: 'Nearshore software development company in Argentina',
-        lead: 'We are a nearshore software development company in Córdoba, Argentina, building custom platforms, client portals and automations for companies and agencies in the US and Canada. Argentina is one to two hours ahead of US Eastern time, so we work during your business hours, in English, and you talk directly with the people writing the code.',
+        lead: 'Add development capacity with a nearshore software development company in Argentina. We build platforms, portals and digital products for companies and agencies in the US and Canada, in English, during your business hours and at a fixed price.',
         cta: 'Book an intro call',
-        blocksTitle: 'How the engagement works',
+        blocksTitle: 'A simple way to work together',
         blocks: [
           {
-            title: 'Your business hours',
-            text: 'Full overlap with Eastern and Central time, and a shared morning with the West Coast. Calls and replies happen the same day.',
+            title: 'Shared business hours',
+            text: 'Full overlap with Eastern and Central time, and a good part of the day with the West Coast.',
           },
           {
             title: 'Fixed scope, fixed price',
-            text: 'A written proposal with screens, features, timeline and price before we start. Invoiced in USD and paid in stages.',
+            text: 'Every project starts with a written proposal: features, deliverables, timeline and price. Invoiced in USD and paid in stages.',
           },
           {
-            title: 'Direct communication in English',
-            text: 'Weekly demos, written updates and documentation in English, with the developers building your product.',
+            title: 'Direct communication',
+            text: 'You talk to the developers building your product, with weekly demos, written updates and documentation in English.',
           },
           {
             title: 'White-label for agencies',
-            text: 'Agencies bring us in for the technical side of their client projects. We build under the agency’s brand and the agency keeps the client relationship.',
+            text: 'We work under your agency’s brand, and the client relationship always stays with you.',
           },
         ],
         stepsTitle: 'From first call to launch',
@@ -1294,25 +1306,25 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Desarrollo nearshore',
         h1: 'Desarrollo de software nearshore desde Argentina',
-        lead: 'Somos un estudio de software de Córdoba, Argentina, que construye plataformas a medida, portales de clientes y automatizaciones para empresas y agencias de Estados Unidos y Canadá. Argentina está una o dos horas adelante del horario del este de EE.UU., así que trabajamos en el horario del cliente, en inglés, y el cliente habla directamente con quienes escriben el código.',
+        lead: 'Sumá a tu empresa o agencia un estudio de desarrollo nearshore en Argentina. Construimos plataformas, portales y productos digitales para clientes de Estados Unidos y Canadá, en inglés, en horario compartido y con precio cerrado.',
         cta: 'Agendá una llamada',
-        blocksTitle: 'Cómo es el trabajo',
+        blocksTitle: 'Una forma simple de trabajar juntos',
         blocks: [
           {
-            title: 'Mismo horario',
-            text: 'Jornada compartida completa con el este y el centro de EE.UU., y la mañana con la costa oeste.',
+            title: 'Horario compartido',
+            text: 'Coincidimos la jornada completa con el este y el centro de EE.UU., y buena parte del día con la costa oeste.',
           },
           {
             title: 'Alcance y precio cerrados',
-            text: 'Propuesta por escrito con pantallas, funciones, plazos y precio antes de empezar. Facturado en dólares y pagado por etapas.',
+            text: 'Cada proyecto empieza con una propuesta por escrito: funciones, entregables, plazos y precio. Se factura en dólares y se paga por etapas.',
           },
           {
-            title: 'Comunicación directa en inglés',
-            text: 'Demos semanales, avances por escrito y documentación en inglés, con quienes desarrollan el producto.',
+            title: 'Comunicación directa',
+            text: 'Hablás con quienes desarrollan tu producto, con demos semanales, avances y documentación en inglés.',
           },
           {
             title: 'White-label para agencias',
-            text: 'Las agencias nos suman para la parte técnica de sus proyectos. Construimos con la marca de la agencia y la agencia mantiene la relación con su cliente.',
+            text: 'Trabajamos con la marca de tu agencia, y la relación con tu cliente queda siempre de tu lado.',
           },
         ],
         stepsTitle: 'De la primera llamada al lanzamiento',
@@ -1321,6 +1333,10 @@ export const LANDINGS: Landing[] = [
         faqTitle: 'Preguntas frecuentes',
         faqSubtitle: 'Horarios, idioma, precio y propiedad del código.',
         faq: [
+          {
+            q: '¿Qué es el desarrollo de software nearshore?',
+            a: 'Es contratar a un equipo de un país con un huso horario cercano. Para una empresa de Estados Unidos, significa trabajar con un estudio de Latinoamérica que está conectado en su mismo horario laboral.',
+          },
           {
             q: '¿Qué diferencia horaria hay con Estados Unidos?',
             a: 'Argentina está una o dos horas adelante del horario del este de EE.UU. y cuatro o cinco del pacífico, según el horario de verano.',
