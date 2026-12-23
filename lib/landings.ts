@@ -44,6 +44,8 @@ export interface Landing {
   /** Case studies que se muestran, por slug de app/data/projects.ts. */
   cases: string[];
   serviceType: string;
+  /** Producto real del encabezado: captura en la compu y otra en el celu. */
+  visual: { screen: string; phone: string; phoneLeft?: boolean };
   content: Record<Locale, LandingContent>;
 }
 
@@ -99,6 +101,7 @@ export const LANDINGS: Landing[] = [
   {
     slug: 'custom-web-development',
     cases: ['acer0', 'tecnomar', 'grupo-el-triunfo'],
+    visual: { screen: '/sinmarco/img/img/Acero-web/acero-03.webp', phone: '/home-mobile/tecnomar.webp' },
     serviceType: 'Custom web development',
     content: {
       es: {
@@ -227,6 +230,7 @@ export const LANDINGS: Landing[] = [
   {
     slug: 'custom-software-development',
     cases: ['bellum', 'comply-dq', 'ateevo-wholesale'],
+    visual: { screen: '/sinmarco/atevo/622shots_so.webp', phone: '/home-mobile/comply-dq.webp' },
     serviceType: 'Custom software development',
     content: {
       es: {
@@ -237,29 +241,29 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Software a medida',
         h1: 'Software a medida para empresas',
-        lead: 'Un software a medida es un sistema diseñado para la forma en que trabaja una empresa: sus procesos, sus roles y las herramientas que ya usa. Somos un estudio argentino que lo diseña, lo desarrolla y lo pone en funcionamiento, con alcance y precio cerrados antes de empezar y el código a nombre de tu empresa.',
-        cta: 'Contanos tu proyecto',
-        blocksTitle: 'Qué desarrollamos',
+        lead: 'Desarrollamos software a medida que se adapta a cómo trabaja tu empresa. Reunimos pedidos, clientes, stock y documentación en un solo sistema, con precio cerrado antes de empezar y el código a tu nombre.',
+        cta: 'Hablemos de tu proyecto',
+        blocksTitle: 'Soluciones para el día a día de tu empresa',
         blocks: [
           {
             title: 'Sistemas internos',
-            text: 'Pedidos, stock, clientes, documentación y vencimientos en un solo lugar, con permisos para cada persona del equipo.',
+            text: 'Centralizá pedidos, stock, clientes y documentación en un solo lugar, con permisos para cada persona del equipo.',
           },
           {
             title: 'Portales de clientes',
-            text: 'Un acceso propio para que cada cliente haga pedidos, firme contratos y siga sus envíos, como en Ateevo Wholesale.',
+            text: 'Dale a cada cliente un acceso propio para hacer pedidos, firmar contratos y seguir sus envíos, como en Ateevo Wholesale.',
           },
           {
             title: 'Plataformas para varias empresas',
-            text: 'Un mismo sistema para varias organizaciones, con los datos de cada una separados, como en Comply DQ para flotas de transporte.',
+            text: 'Gestioná distintas organizaciones desde un mismo sistema, cada una con sus usuarios y sus datos, como en Comply DQ para flotas de transporte.',
           },
           {
             title: 'Paneles de administración',
-            text: 'Tu equipo actualiza servicios, precios y contenido desde un panel propio, como en la plataforma de Bellum.',
+            text: 'Actualizá servicios, precios y contenido desde tu propio panel, cuando lo necesites, como en la plataforma de Bellum.',
           },
           {
             title: 'Integraciones',
-            text: 'Conectamos el sistema con Mercado Pago, Stripe, correo, almacenamiento de archivos y los programas que ya usa tu empresa.',
+            text: 'Conectá Mercado Pago, Stripe, el correo y los programas que ya usás, para que la información pase sola de uno a otro.',
           },
         ],
         stepsTitle: 'Etapas del desarrollo',
@@ -269,8 +273,12 @@ export const LANDINGS: Landing[] = [
         faqSubtitle: 'Costo, plazos y qué queda a tu nombre.',
         faq: [
           {
+            q: '¿Qué es un software a medida?',
+            a: 'Es un sistema diseñado para la forma en que trabaja una empresa: sus procesos, sus roles y las herramientas que ya usa.',
+          },
+          {
             q: '¿Cuánto cuesta un software a medida?',
-            a: 'Lo definen la cantidad de funciones, los tipos de usuario, las integraciones y los datos que haya que migrar. Después de la primera reunión recibís una propuesta con el alcance, el plazo y el precio final por escrito.',
+            a: 'Cada proyecto tiene su costo según las funciones, los tipos de usuario, las integraciones y los datos que haya que migrar. Primero conocemos lo que necesitás y después recibís una propuesta por escrito con el alcance, el plazo y el precio cerrado.',
           },
           {
             q: '¿Cuánto tarda el desarrollo?',
@@ -284,6 +292,10 @@ export const LANDINGS: Landing[] = [
             q: '¿Pueden mejorar un sistema que ya tenemos?',
             a: 'Sí. Revisamos el código y la base de datos, y te proponemos qué conservar, qué corregir y qué sumar.',
           },
+          {
+            q: '¿Qué pasa si más adelante necesito agregar funciones?',
+            a: 'El sistema queda preparado para crecer. Sumamos funciones por etapas, y cada etapa tiene su alcance y su precio por escrito antes de empezar.',
+          },
           OWNERSHIP_ES,
         ],
         guide: { slug: 'custom-software-development-cost', name: 'Guía: cuánto cuesta un software a medida' },
@@ -296,29 +308,29 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Custom software development',
         h1: 'Custom software development company for growing businesses',
-        lead: 'Custom software is built around how one company works: its processes, its roles and the tools it already uses. We are a custom software development studio that designs, builds and launches internal systems, customer portals and platforms, with a fixed scope and price before we start and code your company owns.',
-        cta: 'Tell us about your project',
-        blocksTitle: 'What we build',
+        lead: 'We build custom software that fits the way your company works. Orders, customers, inventory and documents come together in one system, with a fixed price before we start and code your company owns.',
+        cta: 'Let’s talk about your project',
+        blocksTitle: 'Custom software for your day-to-day operations',
         blocks: [
           {
             title: 'Internal systems',
-            text: 'Orders, inventory, customers, documents and expiry dates in one place, with permissions for each person on the team.',
+            text: 'Bring orders, inventory, customers and documents into one place, with permissions for each person on the team.',
           },
           {
             title: 'Customer portals',
-            text: 'A private space where customers place orders, sign contracts and track shipments, as in Ateevo Wholesale.',
+            text: 'Give each customer a private space to place orders, sign contracts and track shipments, as in Ateevo Wholesale.',
           },
           {
             title: 'Multi-company platforms',
-            text: 'One system for many organizations, with each one’s data kept separate, as in Comply DQ for motor carriers.',
+            text: 'Run many organizations from one system, each with its own users and data, as in Comply DQ for motor carriers.',
           },
           {
             title: 'Admin panels',
-            text: 'Your team updates services, pricing and content from its own dashboard, as in the Bellum platform.',
+            text: 'Update services, pricing and content from your own dashboard, whenever you need to, as in the Bellum platform.',
           },
           {
             title: 'Integrations',
-            text: 'We connect the system to Stripe, email, file storage and the software your company already runs on.',
+            text: 'Connect Stripe, email and the software you already use, so information moves between them on its own.',
           },
         ],
         stepsTitle: 'How a project runs',
@@ -328,8 +340,12 @@ export const LANDINGS: Landing[] = [
         faqSubtitle: 'Cost, timelines and ownership.',
         faq: [
           {
+            q: 'What is custom software?',
+            a: 'It is a system built around how one company works: its processes, its roles and the tools it already uses.',
+          },
+          {
             q: 'How much does it cost to develop custom software?',
-            a: 'The number of features, user roles, integrations and data to migrate set the cost. After an intro call you get a proposal with the scope, timeline and final price in writing.',
+            a: 'Every project has its own cost, based on the features, user types, integrations and data to migrate. First we learn what you need, then you get a written proposal with the scope, timeline and fixed price.',
           },
           {
             q: 'How long does custom software take to build?',
@@ -342,6 +358,10 @@ export const LANDINGS: Landing[] = [
           {
             q: 'Can you improve a system we already have?',
             a: 'Yes. We review the code and the database and recommend what to keep, what to fix and what to add.',
+          },
+          {
+            q: 'What if I need more features later?',
+            a: 'The system is ready to grow. We add features in stages, and each stage has its scope and price in writing before we start.',
           },
           OWNERSHIP_EN,
         ],
@@ -356,6 +376,7 @@ export const LANDINGS: Landing[] = [
   {
     slug: 'custom-ai-solutions',
     cases: ['home-trades-online', 'bgv-mayorista', 'arventa'],
+    visual: { screen: '/sinmarco/img/img/bgv-web/bgv-12.webp', phone: '/home-mobile/arventa.webp', phoneLeft: true },
     serviceType: 'Custom AI solutions and AI integration',
     content: {
       es: {
@@ -366,25 +387,25 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Soluciones de IA y chatbots',
         h1: 'Soluciones de IA a medida para empresas',
-        lead: 'Una solución de IA a medida es una función de inteligencia artificial construida con los datos y las reglas de tu empresa: un chatbot que conoce tu catálogo, un agente de voz que hace llamadas o un asistente dentro de tu producto. La diseñamos, la conectamos con tus sistemas y la probamos con casos reales.',
-        cta: 'Contanos tu idea',
-        blocksTitle: 'Qué podemos construir',
+        lead: 'Sumamos inteligencia artificial a tus procesos y productos: asistentes que conocen tu negocio, agentes de voz que hacen llamadas y herramientas que leen tus documentos. Con precio cerrado antes de empezar.',
+        cta: 'Hablemos de tu proyecto',
+        blocksTitle: 'Aplicaciones de IA para tu negocio',
         blocks: [
           {
             title: 'Chatbots y asistentes',
-            text: 'Responden sobre productos y condiciones de compra, y guardan los datos de cada interesado para tu equipo, como en BGV Mayorista.',
+            text: 'Respondé consultas sobre tus productos a cualquier hora y guardá los datos de cada interesado, como en BGV Mayorista.',
           },
           {
             title: 'IA dentro de tu producto',
-            text: 'Convertimos texto en resultados listos para usar. En Home Trades Online, una descripción del trabajo se transforma en una propuesta con ítems y precios.',
+            text: 'Convertí texto en resultados listos para usar. En Home Trades Online, una descripción del trabajo se transforma en una propuesta con ítems y precios.',
           },
           {
             title: 'Agentes de voz',
-            text: 'Llamadas con conversación natural, transcripción y derivación a una persona, como en Arventa, donde trabajamos dentro del equipo de ingeniería.',
+            text: 'Automatizá llamadas con conversación natural, transcripción y derivación a una persona, como en Arventa, donde trabajamos dentro del equipo de ingeniería.',
           },
           {
             title: 'Búsqueda en tus documentos',
-            text: 'Tu equipo pregunta en lenguaje natural y recibe la respuesta junto con el documento de donde salió.',
+            text: 'Tu equipo pregunta con sus palabras y recibe la respuesta junto con el documento de donde salió.',
           },
         ],
         stepsTitle: 'Cómo lo hacemos',
@@ -410,6 +431,10 @@ export const LANDINGS: Landing[] = [
         faqTitle: 'Preguntas frecuentes',
         faqSubtitle: 'Costo, plazos, datos y control.',
         faq: [
+          {
+            q: '¿Qué es una solución de IA a medida?',
+            a: 'Es una función de inteligencia artificial construida con los datos y las reglas de tu empresa, conectada a los sistemas que ya usás.',
+          },
           {
             q: '¿Cuánto cuesta una solución de IA a medida?',
             a: 'Hay dos costos: el desarrollo, que cotizamos con precio cerrado según el alcance, y el uso mensual del modelo de IA, que depende de la cantidad de consultas. Los dos figuran en la propuesta.',
@@ -437,21 +462,21 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Custom AI solutions',
         h1: 'Custom AI solutions for businesses',
-        lead: 'Custom AI solutions are AI features built around your company’s data and rules: a chatbot that knows your catalog, a voice agent that places calls or an assistant inside your product. We design the solution, connect it to your systems and test it with real cases from your business before launch.',
-        cta: 'Tell us your idea',
-        blocksTitle: 'What we can build',
+        lead: 'We bring custom AI solutions into your processes and products: assistants that know your business, voice agents that place calls and tools that read your documents. With a fixed price before we start.',
+        cta: 'Let’s talk about your project',
+        blocksTitle: 'AI applications for your business',
         blocks: [
           {
             title: 'AI chatbots and assistants',
-            text: 'They answer questions about products and purchase terms, and save each lead for your team, as in BGV Mayorista.',
+            text: 'Answer questions about your products at any hour and save the details of each lead, as in BGV Mayorista.',
           },
           {
             title: 'AI inside your product',
-            text: 'Plain text becomes finished work. In Home Trades Online, a job description turns into a proposal with line items and pricing.',
+            text: 'Turn plain text into finished work. In Home Trades Online, a job description becomes a proposal with line items and pricing.',
           },
           {
             title: 'Voice agents',
-            text: 'Phone calls with natural conversation, transcripts and handoff to a person, as in Arventa, where we worked as part of the engineering team.',
+            text: 'Automate phone calls with natural conversation, transcripts and handoff to a person, as in Arventa, where we worked as part of the engineering team.',
           },
           {
             title: 'Search across your documents',
@@ -482,6 +507,10 @@ export const LANDINGS: Landing[] = [
         faqSubtitle: 'Cost, timelines, data and control.',
         faq: [
           {
+            q: 'What is a custom AI solution?',
+            a: 'It is an AI feature built around your company’s data and rules, connected to the systems you already use.',
+          },
+          {
             q: 'How much does a custom AI solution cost?',
             a: 'There are two costs: development, quoted at a fixed price based on scope, and the monthly usage of the AI model, which depends on volume. Both are listed in the proposal.',
           },
@@ -507,6 +536,7 @@ export const LANDINGS: Landing[] = [
   {
     slug: 'mvp-development',
     cases: ['home-trades-online', 'comply-dq', 'ateevo-wholesale'],
+    visual: { screen: '/sinmarco/img/img/HomePlatform-web/Screenshot from 2026-05-12 19-30-07.webp', phone: '/home-mobile/comply-dq.webp' },
     serviceType: 'MVP development for startups',
     content: {
       es: {
@@ -517,17 +547,17 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Desarrollo de MVP',
         h1: 'Desarrollo de MVP para startups',
-        lead: 'Un MVP es la primera versión de un producto con lo necesario para que usuarios reales lo prueben. Te ayudamos a elegir la función principal, la diseñamos, la desarrollamos y la publicamos. Con un alcance acotado, esa primera versión lleva entre 2 y 3 semanas y queda lista para seguir creciendo.',
-        cta: 'Contanos tu idea',
-        blocksTitle: 'Qué incluye un MVP',
+        lead: 'Convertimos tu idea en un producto que tus primeros usuarios pueden probar. Definimos las funciones esenciales, lo diseñamos y lo publicamos: una primera versión acotada, en 2 a 3 semanas.',
+        cta: 'Hablemos de tu idea',
+        blocksTitle: 'Todo lo necesario para lanzar tu primera versión',
         blocks: [
           {
             title: 'Alcance definido',
-            text: 'Una lista corta de funciones, elegida según lo que necesitás validar con tus primeros usuarios.',
+            text: 'Elegimos con vos las funciones que ponen a prueba tu idea con los primeros usuarios.',
           },
           {
-            title: 'Diseño de las pantallas principales',
-            text: 'El recorrido completo de la función central, pensado para computadora y celular.',
+            title: 'Diseño del producto',
+            text: 'Diseñamos las pantallas y el recorrido principal, para computadora y celular.',
           },
           {
             title: 'Producto funcionando',
@@ -535,11 +565,11 @@ export const LANDINGS: Landing[] = [
           },
           {
             title: 'Pagos, cuando hacen falta',
-            text: 'Cobros con Stripe o Mercado Pago si parte de la validación es saber quién paga.',
+            text: 'Sumamos Stripe o Mercado Pago para que puedas validar quién paga y empezar a cobrar.',
           },
           {
-            title: 'Base para seguir',
-            text: 'Código ordenado y documentado, en tu repositorio, para sumar funciones o incorporar a tu propio equipo.',
+            title: 'Base para crecer',
+            text: 'Recibís el código ordenado y documentado, en tu repositorio, listo para sumar funciones o tu propio equipo.',
           },
         ],
         stepsTitle: 'De la idea a los primeros usuarios',
@@ -548,6 +578,10 @@ export const LANDINGS: Landing[] = [
         faqTitle: 'Preguntas frecuentes',
         faqSubtitle: 'Costo, plazos y qué pasa después del lanzamiento.',
         faq: [
+          {
+            q: '¿Qué es un MVP?',
+            a: 'Es la primera versión de un producto, con lo necesario para que usuarios reales lo prueben.',
+          },
           {
             q: '¿Cuánto cuesta desarrollar un MVP?',
             a: 'Depende de cuántas funciones tenga la primera versión, los tipos de usuario y las integraciones. Con el alcance definido recibís un precio cerrado, por escrito, antes de empezar.',
@@ -564,6 +598,10 @@ export const LANDINGS: Landing[] = [
             q: '¿Necesito un equipo técnico propio?',
             a: 'Podemos encargarnos de todo el desarrollo. Si más adelante sumás equipo, le entregamos el código y la documentación.',
           },
+          {
+            q: '¿Qué pasa si más adelante necesito agregar funciones?',
+            a: 'El sistema queda preparado para crecer. Sumamos funciones por etapas, y cada etapa tiene su alcance y su precio por escrito antes de empezar.',
+          },
           OWNERSHIP_ES,
         ],
       },
@@ -575,17 +613,17 @@ export const LANDINGS: Landing[] = [
         },
         name: 'MVP development',
         h1: 'MVP development company for startups',
-        lead: 'An MVP is the first version of a product with what real users need to try it. As an MVP development company, we help you choose the core feature, then design, build and launch it. With a focused scope, that first version takes 2 to 3 weeks and is ready to grow from there.',
-        cta: 'Tell us your idea',
+        lead: 'We turn your idea into a product your first users can try. As an MVP development company, we define the essential features, design it and launch it: a focused first version in 2 to 3 weeks.',
+        cta: 'Let’s talk about your idea',
         blocksTitle: 'What our MVP development services include',
         blocks: [
           {
             title: 'A defined scope',
-            text: 'A short list of features, chosen by what you need to validate with your first users.',
+            text: 'We choose with you the features that put your idea to the test with your first users.',
           },
           {
-            title: 'Core screen design',
-            text: 'The full path through the main feature, designed for desktop and mobile.',
+            title: 'Product design',
+            text: 'We design the screens and the main user path, for desktop and mobile.',
           },
           {
             title: 'A working product',
@@ -593,11 +631,11 @@ export const LANDINGS: Landing[] = [
           },
           {
             title: 'Payments when they matter',
-            text: 'Stripe subscriptions or one-time payments if part of the test is learning who pays.',
+            text: 'We add Stripe subscriptions or one-time payments so you can learn who pays and start charging.',
           },
           {
-            title: 'A base to build on',
-            text: 'Organized, documented code in your repository, ready for new features or your own team.',
+            title: 'A base to grow on',
+            text: 'You get organized, documented code in your repository, ready for new features or your own team.',
           },
         ],
         stepsTitle: 'From idea to first users',
@@ -606,6 +644,10 @@ export const LANDINGS: Landing[] = [
         faqTitle: 'Frequently asked questions',
         faqSubtitle: 'Cost, timelines and what happens after launch.',
         faq: [
+          {
+            q: 'What is an MVP?',
+            a: 'It is the first version of a product, with what real users need to try it.',
+          },
           {
             q: 'How much does MVP development cost?',
             a: 'It depends on how many features the first version has, the user roles and the integrations. Once the scope is defined, you get a fixed price in writing before we start.',
@@ -622,6 +664,10 @@ export const LANDINGS: Landing[] = [
             q: 'Do I need my own technical team?',
             a: 'We can handle the whole build. If you hire a team later, we hand over the code and the documentation.',
           },
+          {
+            q: 'What if I need more features later?',
+            a: 'The system is ready to grow. We add features in stages, and each stage has its scope and price in writing before we start.',
+          },
           OWNERSHIP_EN,
         ],
         guide: { slug: 'mvp-development-cost', name: 'Guide: MVP development cost' },
@@ -633,6 +679,7 @@ export const LANDINGS: Landing[] = [
   {
     slug: 'saas-development',
     cases: ['comply-dq', 'home-trades-online', 'ateevo-wholesale'],
+    visual: { screen: '/sinmarco/img/img/cdq-web/cdq-02.webp', phone: '/home-mobile/comply-dq.webp' },
     serviceType: 'SaaS development',
     content: {
       es: {
@@ -643,28 +690,28 @@ export const LANDINGS: Landing[] = [
         },
         name: 'Desarrollo SaaS',
         h1: 'Desarrollo de plataformas SaaS',
-        lead: 'Desarrollar un SaaS es construir un software que muchas empresas usan desde el navegador y pagan por suscripción. Nos encargamos del producto completo: cuentas separadas por empresa, roles, cobros recurrentes, panel de administración e infraestructura. Empezamos por una primera versión acotada y sumamos funciones por etapas.',
-        cta: 'Contanos tu producto',
-        blocksTitle: 'Qué necesita un SaaS',
+        lead: 'Diseñamos y desarrollamos tu plataforma SaaS completa: cuentas por empresa, usuarios, suscripciones y panel de administración. Empezás con una primera versión y la hacemos crecer por etapas.',
+        cta: 'Hablemos de tu producto',
+        blocksTitle: 'Todo lo que tu SaaS necesita para funcionar',
         blocks: [
           {
             title: 'Datos separados por empresa',
-            text: 'Cada cliente ve únicamente su información. Trabajamos con este modelo en Comply DQ y en Ateevo Wholesale.',
+            text: 'Cada cliente tiene su propio espacio y ve únicamente su información, como en Comply DQ y en Ateevo Wholesale.',
           },
           {
-            title: 'Usuarios, roles e invitaciones',
-            text: 'Cada empresa administra su equipo y decide qué puede ver y editar cada persona.',
+            title: 'Usuarios y permisos',
+            text: 'Cada empresa invita a su equipo y decide qué puede ver y editar cada persona.',
           },
           {
-            title: 'Suscripciones',
-            text: 'Planes, cobros recurrentes y facturas con Stripe, conectados a los permisos de cada cuenta.',
+            title: 'Suscripciones y pagos',
+            text: 'Cobrá planes todos los meses con Stripe, conectados a los permisos de cada cuenta.',
           },
           {
-            title: 'Panel para tu equipo',
-            text: 'Una vista de todos los clientes, sus planes y su actividad, para dar soporte y operar el negocio.',
+            title: 'Panel de administración',
+            text: 'Seguí clientes, planes y actividad desde un solo lugar, para dar soporte y operar el negocio.',
           },
           {
-            title: 'Infraestructura y calidad',
+            title: 'Infraestructura confiable',
             text: 'Pruebas automáticas, despliegues controlados, copias de seguridad y registro de errores.',
           },
         ],
@@ -674,6 +721,10 @@ export const LANDINGS: Landing[] = [
         faqTitle: 'Preguntas frecuentes',
         faqSubtitle: 'Costo, plazos y crecimiento.',
         faq: [
+          {
+            q: '¿Qué es una plataforma SaaS?',
+            a: 'Es un software que muchas empresas usan desde el navegador y pagan por suscripción.',
+          },
           {
             q: '¿Cuánto cuesta desarrollar un SaaS?',
             a: 'Lo definen las funciones de la primera versión, los tipos de usuario, el esquema de suscripción y las integraciones. Recibís un precio cerrado por etapa, por escrito, antes de empezar cada una.',
@@ -690,6 +741,10 @@ export const LANDINGS: Landing[] = [
             q: '¿Qué tecnologías usan?',
             a: 'Trabajamos principalmente con Next.js, React, TypeScript, Node.js y PostgreSQL. También desarrollamos con Django, como en Home Trades Online.',
           },
+          {
+            q: '¿Qué pasa si más adelante necesito agregar funciones?',
+            a: 'El sistema queda preparado para crecer. Sumamos funciones por etapas, y cada etapa tiene su alcance y su precio por escrito antes de empezar.',
+          },
           OWNERSHIP_ES,
         ],
       },
@@ -701,28 +756,28 @@ export const LANDINGS: Landing[] = [
         },
         name: 'SaaS development',
         h1: 'SaaS development company',
-        lead: 'SaaS development means building software that many companies use in the browser and pay for by subscription. We take care of the whole product: separate company accounts, roles, recurring billing, an admin panel and infrastructure. We start with a focused first version and add features in stages.',
-        cta: 'Tell us about your product',
-        blocksTitle: 'What a SaaS product needs',
+        lead: 'SaaS development from first version to full platform: company accounts, users, subscriptions and an admin panel. You start with a focused first version and we grow it in stages.',
+        cta: 'Let’s talk about your product',
+        blocksTitle: 'Everything your SaaS needs to run',
         blocks: [
           {
             title: 'Separate data for each company',
-            text: 'Every customer sees only its own information. We worked with this model in Comply DQ and Ateevo Wholesale.',
+            text: 'Every customer has its own space and sees only its own information, as in Comply DQ and Ateevo Wholesale.',
           },
           {
-            title: 'Users, roles and invitations',
-            text: 'Each company manages its own team and decides what every person can see and edit.',
+            title: 'Users and permissions',
+            text: 'Each company invites its team and decides what every person can see and edit.',
           },
           {
-            title: 'Subscriptions',
-            text: 'Plans, recurring payments and invoices with Stripe, tied to the permissions of each account.',
+            title: 'Subscriptions and payments',
+            text: 'Charge for plans every month with Stripe, tied to the permissions of each account.',
           },
           {
-            title: 'An admin panel for your team',
-            text: 'One view of every customer, plan and activity, so you can give support and run the business.',
+            title: 'Admin panel',
+            text: 'Follow customers, plans and activity from one place, so you can give support and run the business.',
           },
           {
-            title: 'Infrastructure and quality',
+            title: 'Reliable infrastructure',
             text: 'Automated tests, controlled releases, backups and error tracking.',
           },
         ],
@@ -732,6 +787,10 @@ export const LANDINGS: Landing[] = [
         faqTitle: 'Frequently asked questions',
         faqSubtitle: 'Cost, timelines and growth.',
         faq: [
+          {
+            q: 'What is a SaaS platform?',
+            a: 'It is software that many companies use in the browser and pay for by subscription.',
+          },
           {
             q: 'How much does SaaS development cost?',
             a: 'The features in the first version, the user roles, the subscription model and the integrations set the cost. You get a fixed price for each stage, in writing, before it starts.',
@@ -748,6 +807,10 @@ export const LANDINGS: Landing[] = [
             q: 'Which technologies do you use?',
             a: 'We mainly work with Next.js, React, TypeScript, Node.js and PostgreSQL. We also build with Django, as in Home Trades Online.',
           },
+          {
+            q: 'What if I need more features later?',
+            a: 'The system is ready to grow. We add features in stages, and each stage has its scope and price in writing before we start.',
+          },
           OWNERSHIP_EN,
         ],
         guide: { slug: 'mvp-development-cost', name: 'Guide: MVP development cost' },
@@ -759,6 +822,7 @@ export const LANDINGS: Landing[] = [
   {
     slug: 'ai-automation',
     cases: ['arventa', 'comply-dq', 'bgv-mayorista'],
+    visual: { screen: '/sinmarco/img/img/arventa-web/arventa-10.webp', phone: '/home-mobile/arventa.webp' },
     serviceType: 'Business process automation with AI',
     content: {
       es: {
@@ -916,6 +980,7 @@ export const LANDINGS: Landing[] = [
   {
     slug: 'custom-crm-development',
     cases: ['comply-dq', 'lexmax', 'home-trades-online'],
+    visual: { screen: '/sinmarco/atevo/697shots_so.webp', phone: '/home-mobile/comply-dq.webp' },
     serviceType: 'Custom CRM and management system development',
     content: {
       es: {
@@ -1041,6 +1106,7 @@ export const LANDINGS: Landing[] = [
   {
     slug: 'software-development-cordoba',
     cases: ['acer0', 'grupo-el-triunfo', 'bgv-mayorista'],
+    visual: { screen: '/sinmarco/img/img/bgv-web/bgv-07.webp', phone: '/home-mobile/acer0.webp' },
     serviceType: 'Custom software development',
     content: {
       es: {
@@ -1158,6 +1224,7 @@ export const LANDINGS: Landing[] = [
   {
     slug: 'nearshore-software-development',
     cases: ['bellum', 'comply-dq', 'ateevo-wholesale'],
+    visual: { screen: '/img/vitrina/bellum.webp', phone: '/home-mobile/bellum.webp' },
     serviceType: 'Nearshore software development',
     content: {
       en: {

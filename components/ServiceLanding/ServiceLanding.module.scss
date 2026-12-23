@@ -32,13 +32,123 @@
   }
 }
 
+// Texto a la izquierda y producto real a la derecha; en el celu, debajo.
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3.5rem;
+  align-items: center;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 3.25rem 3rem 2.25rem;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--lila-velo) 0%, #d9cffa 100%);
+
+  :global(html.dark) & {
+    background: linear-gradient(135deg, var(--lila-velo-dark) 0%, #453d75 100%);
+  }
+
+  @media (max-width: 768px) {
+    padding: 1.6rem 1.9rem 1.6rem 1.1rem;
+    border-radius: 20px;
+  }
+}
+
+// Celu a la izquierda, cuando lo importante de la captura está a la derecha.
+.stageFlip {
+  padding-inline: 3.25rem 2.25rem;
+
+  .phone {
+    right: auto;
+    left: 1.25rem;
+  }
+
+  @media (max-width: 768px) {
+    padding-inline: 1.9rem 1.1rem;
+
+    .phone {
+      right: auto;
+      left: 0.7rem;
+    }
+  }
+}
+
+.screen {
+  position: relative;
+  width: 90%;
+  margin-inline: auto;
+  aspect-ratio: 1400 / 672;
+  box-sizing: content-box;
+  border: 7px solid #14121c;
+  border-bottom-width: 9px;
+  border-radius: 12px 12px 0 0;
+  background: #14121c;
+  box-shadow: 0 24px 44px rgba(46, 41, 78, 0.24);
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 768px) {
+    border-width: 4px;
+    border-bottom-width: 6px;
+    border-radius: 8px 8px 0 0;
+  }
+}
+
+.base {
+  height: 10px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(#e4e2ea, #b6b3c2);
+
+  @media (max-width: 768px) {
+    height: 6px;
+  }
+}
+
+.phone {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  width: 19%;
+  aspect-ratio: 600 / 1298;
+  border: 4px solid #14121c;
+  border-radius: 18px;
+  background: #14121c;
+  box-shadow: 0 18px 34px rgba(46, 41, 78, 0.35);
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    right: 0.7rem;
+    bottom: 0.8rem;
+    border-width: 3px;
+    border-radius: 11px;
+  }
+}
+
 .hero :global(.highlight) {
   padding-top: 1.5rem;
-  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
 
   @media (max-width: 768px) {
     padding-top: 0.75rem;
-    font-size: 1.4rem;
+    font-size: 1.7rem;
   }
 }
 
@@ -120,67 +230,8 @@
 
 .blocks {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-}
-
-.block,
-.step {
-  padding: 1.5rem 1.5rem 1.35rem;
-  border-radius: var(--br-lg);
-  background-color: var(--card-bg);
-  border: 1px solid rgba(142, 122, 230, 0.22);
-  box-shadow: var(--shadow-sm);
-
-  :global(html.dark) & {
-    background-color: var(--card-bg-soft);
-    border-color: rgba(181, 156, 248, 0.22);
-  }
-
-  @media (max-width: 768px) {
-    padding: 1.1rem 1.1rem 1rem;
-  }
-}
-
-.blockTitle {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 0 0 0.5rem;
-  color: var(--text-color-A, inherit);
-
-  @media (max-width: 768px) {
-    font-size: 0.95rem;
-  }
-}
-
-.blockText {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin: 0;
-  color: var(--text-color-B);
-
-  :global(html.dark) & {
-    color: rgba(235, 235, 235, 0.8);
-  }
-
-  @media (max-width: 768px) {
-    font-size: 0.85rem;
-  }
-}
-
-// Pasos: cuatro columnas en desktop, una debajo de la otra en el celu.
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
 
   @media (max-width: 1024px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -192,15 +243,218 @@
   }
 }
 
-.stepNumber {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--lila-principal);
-  margin-bottom: 0.6rem;
+// Con cinco tarjetas: tres arriba y dos más anchas abajo, sin huecos.
+.blocksFive {
+  @media (min-width: 1025px) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    .block { grid-column: span 2; }
+    .block:nth-child(n + 4) { grid-column: span 3; }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .block:last-child { grid-column: 1 / -1; }
+  }
+}
+
+// Ícono, título y texto comparten filas entre tarjetas vecinas (subgrid).
+.block {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 1.75rem;
+  border-radius: 20px;
+  background-color: var(--lila-velo);
 
   :global(html.dark) & {
-    color: var(--lila-suave);
+    background-color: var(--lila-velo-dark);
+  }
+
+  @media (max-width: 768px) {
+    grid-row: auto;
+    grid-template-rows: auto auto;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.9rem;
+    align-items: center;
+    padding: 1.15rem;
+  }
+}
+
+.blockIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1.25rem;
+  border-radius: var(--br-lg);
+  background-color: var(--lila-profundo);
+  color: #fff;
+
+  :global(html.dark) & {
+    background-color: var(--lila-principal);
+  }
+
+  @media (max-width: 768px) {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0;
+  }
+}
+
+.blockTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 0.5rem;
+  color: var(--lila-profundo);
+
+  :global(html.dark) & {
+    color: var(--text-color-dark-mode);
+  }
+
+  @media (max-width: 768px) {
+    font-size: 1rem;
+  }
+
+  .block & {
+    @media (max-width: 768px) {
+      margin: 0;
+    }
+  }
+}
+
+.blockText {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--text-color-B);
+
+  :global(html.dark) & {
+    color: rgba(235, 235, 235, 0.8);
+  }
+
+  @media (max-width: 768px) {
+    font-size: 0.9rem;
+  }
+
+  .block & {
+    @media (max-width: 768px) {
+      grid-column: 1 / -1;
+      margin-top: 0.7rem;
+    }
+  }
+}
+
+// ------------------------------------------------------------------ Pasos
+// Panel lila profundo con los pasos unidos por una línea: horizontal en
+// desktop, vertical en el celu.
+.stepsPanel {
+  padding: 2.75rem;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #2e294e 0%, #3d3768 100%);
+
+  .sectionTitle,
+  .blockTitle {
+    color: #fff;
+  }
+
+  .sectionTitle {
+    margin-bottom: 2rem;
+  }
+
+  .blockText {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  @media (max-width: 768px) {
+    padding: 1.5rem 1.25rem;
+    border-radius: 20px;
+
+    .sectionTitle {
+      margin-bottom: 1.4rem;
+    }
+  }
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 2rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+
+  &:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 21px;
+    left: 56px;
+    right: -1.25rem;
+    height: 2px;
+    background: rgba(181, 156, 248, 0.35);
+  }
+
+  @media (max-width: 1024px) {
+    display: block;
+    padding: 0.55rem 0 1.5rem 3.6rem;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &:not(:last-child)::before {
+      top: 50px;
+      bottom: 6px;
+      left: 20px;
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+  }
+}
+
+.stepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 1.1rem;
+  border-radius: 50%;
+  background: var(--lila-suave);
+  color: #2e294e;
+  font-size: 1.05rem;
+  font-weight: 700;
+
+  @media (max-width: 1024px) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 42px;
+    height: 42px;
+    margin: 0;
+  }
+}
+
+// Aire antes del fondo de las preguntas frecuentes.
+.casesSection {
+  padding-bottom: 3.5rem;
+
+  @media (max-width: 768px) {
+    padding-bottom: 2.25rem;
   }
 }
 
@@ -259,4 +513,113 @@
     color: var(--text-color-dark-mode);
     border-color: rgba(181, 156, 248, 0.35);
   }
+}
+
+// ------------------------------------------------------------- Movimiento
+// La entrada usa `translate` y el hover `transform`, así no se pisan. El texto
+// y la captura principal nunca arrancan invisibles: son lo primero que carga.
+@keyframes slideUp {
+  from { translate: 0 28px; }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; translate: 0 26px; }
+}
+
+@keyframes floatPhone {
+  50% { translate: 0 -9px; }
+}
+
+@keyframes drawLine {
+  from { clip-path: inset(0 100% 0 0); }
+}
+
+@keyframes drawLineDown {
+  from { clip-path: inset(0 0 100% 0); }
+}
+
+@keyframes popIn {
+  from { scale: 0.4; opacity: 0; }
+}
+
+.laptop,
+.phone,
+.block,
+.blockIcon,
+.stepNumber {
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+}
+
+.cta svg,
+.relatedLink svg {
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .stage:hover {
+    .laptop { transform: scale(1.025); }
+    .phone { transform: translateY(-6px) rotate(3deg); }
+  }
+
+  .stageFlip:hover .phone { transform: translateY(-6px) rotate(-3deg); }
+
+  .block:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(46, 41, 78, 0.13);
+
+    .blockIcon {
+      transform: scale(1.1) rotate(-6deg);
+      background-color: var(--lila-corporativo);
+    }
+  }
+
+  .step:hover .stepNumber {
+    transform: scale(1.12);
+    background-color: #fff;
+  }
+
+  .cta:hover svg,
+  .relatedLink:hover svg { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .laptop { animation: slideUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+  .phone {
+    animation:
+      riseIn 0.7s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards,
+      floatPhone 5.5s 1.2s ease-in-out infinite;
+  }
+
+  .page [data-reveal='wait'] > * { opacity: 0; }
+
+  .blocks[data-reveal='in'] > *,
+  .cases[data-reveal='in'] > *,
+  .steps[data-reveal='in'] > * {
+    animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+
+    @for $i from 2 through 5 {
+      &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.1}s; }
+    }
+  }
+
+  // Los pasos se encienden en orden: número, línea, número siguiente.
+  .steps[data-reveal='in'] {
+    @for $i from 1 through 4 {
+      > :nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * 0.28}s;
+
+        .stepNumber { animation: popIn 0.45s #{($i - 1) * 0.28}s cubic-bezier(0.3, 1.5, 0.6, 1) backwards; }
+        &::before { animation: drawLine 0.5s #{($i - 1) * 0.28 + 0.2}s ease-out backwards; }
+      }
+    }
+
+    @media (max-width: 1024px) {
+      > *::before { animation-name: drawLineDown !important; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laptop, .phone, .block, .blockIcon, .stepNumber { transition: none; }
 }

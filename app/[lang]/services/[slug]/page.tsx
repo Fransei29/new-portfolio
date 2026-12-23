@@ -97,6 +97,8 @@ export default async function ServiceLandingPage({ params }: Props) {
         ]}
       />
       <ServiceLanding
+        slug={landing.slug}
+        visual={landing.visual}
         content={content}
         cases={cases}
         related={related}
