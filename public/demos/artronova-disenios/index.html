@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Hedvig+Letters+Serif:opsz@12..24&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"><script>(function(d,w){var K=['nova','bisagra','cotilo'],l=new URLSearchParams(location.search).get('logo');function g(){try{return localStorage.getItem('at:logo')}catch(e){}}function pon(v,s){if(K.indexOf(v)<0)v='nova';if(d.dataset.logo===v)return;d.dataset.logo=v;if(s)try{localStorage.setItem('at:logo',v)}catch(e){}w.dispatchEvent(new CustomEvent('at:tema',{detail:v}))}pon(l||g(),!!l);w.ATlogo=function(v){pon(v,1)};w.addEventListener('message',function(e){if(e.data&&e.data.at==='logo')pon(e.data.v,1)});w.addEventListener('storage',function(e){if(e.key==='at:logo')pon(e.newValue)})})(document.documentElement,window)</script>
 <style>
 :root{--m-b:#174a72;--m-bh:#0f3a5c;--m-bd:#0b2a43;--m-bs:#e0ebf3;--m-bs2:#bcd4e5;--m-wm:#fbe9e1;--m-wm2:#f5cdbd;--m-sg:#e2583a;--m-sgt:#b23c22;--m-sgd:#ff8a6c;--m-bm:#b9d1e2;--m-ink:#0b1b26;--m-mu:#4f5e68;--m-ln:#d3dde4;--m-ln2:#b0c0cb;--m-pp:#f4f7f9;--m-g1:#2b6ca3;--m-g2:#e2583a;--m-h:#174a72;--m-s1:#ffffff;--m-s2:#e9eff3}html[data-logo=bisagra]{--m-b:#2c45c4;--m-bh:#2036a4;--m-bd:#0e1a38;--m-bs:#e4e9fd;--m-bs2:#c0cbfa;--m-wm:#f3eee3;--m-wm2:#e3d8c1;--m-sg:#2c45c4;--m-sgt:#2c45c4;--m-sgd:#a3b5ff;--m-bm:#bdc4de;--m-ink:#151a33;--m-mu:#585e79;--m-ln:#dadcea;--m-ln2:#b7bcd6;--m-pp:#f7f7fb;--m-g1:#2c45c4;--m-g2:#b87410;--m-h:#182a56;--m-s1:#ffffff;--m-s2:#eeeff5}html[data-logo=cotilo]{--m-b:#24483f;--m-bh:#1a372f;--m-bd:#132a23;--m-bs:#e2eae0;--m-bs2:#bfd2c5;--m-wm:#f8e6d9;--m-wm2:#efc8ae;--m-sg:#b4532f;--m-sgt:#9a4122;--m-sgd:#ee9470;--m-bm:#bdd0c6;--m-ink:#1b2420;--m-mu:#59625c;--m-ln:#e0dacd;--m-ln2:#c3bbab;--m-pp:#f8f4ed;--m-g1:#1a6fa3;--m-g2:#c8602f;--m-h:#24483f;--m-s1:#fffdfa;--m-s2:#eeebe1}
-:root{--sh-b:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px color-mix(in srgb,var(--m-bd) 26%,transparent),0 8px 18px -8px color-mix(in srgb,var(--m-bd) 48%,transparent);--sh-o:0 1px 2px color-mix(in srgb,var(--m-bd) 10%,transparent),0 5px 12px -7px color-mix(in srgb,var(--m-bd) 24%,transparent)}
+:root{--mx:clamp(1400px,calc(700px + 45.6vw),1880px);--sh-b:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px color-mix(in srgb,var(--m-bd) 26%,transparent),0 8px 18px -8px color-mix(in srgb,var(--m-bd) 48%,transparent);--sh-o:0 1px 2px color-mix(in srgb,var(--m-bd) 10%,transparent),0 5px 12px -7px color-mix(in srgb,var(--m-bd) 24%,transparent)}
 .lgo{display:inline-flex;align-items:center;gap:.62em;font-size:19px;line-height:1;color:inherit;--sg:var(--lg-acc,var(--m-sg))}
 .lgo svg{display:none;flex:none;width:1.75em;height:1.75em}
 html:not([data-logo]) .lgo .l-nova,html[data-logo=nova] .lgo .l-nova,html[data-logo=bisagra] .lgo .l-bisagra,html[data-logo=cotilo] .lgo .l-cotilo{display:block}
@@ -141,6 +141,9 @@ svg{width:1em;height:1em;display:block}
 .sub .rec{display:inline-flex;align-items:center;height:20px;margin:0 -6px 0 2px;padding:0 8px;border-radius:999px;background:var(--m-sgd);color:#1f2123;font-size:12px;font-weight:600;line-height:1}
 @media(min-width:1080px){.tab .rec{display:inline-flex}}@media(max-width:1079px){.sub .rec{display:none}}
 @media(max-width:379px){.sub .lb{min-width:0}.gr-l .lb strong{display:none}.ops .tab,.ay button{padding:0 9px;font-size:12.5px}.tr svg{display:none}.heros button{padding:0 9px}}
+.rs{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:0;border-radius:999px;background:none;color:#eeeff0;font-weight:500;font-size:13.5px;white-space:nowrap}.rs svg{font-size:17px}.rs:hover{background:rgba(255,255,255,.12)}.tr em{font-style:normal}
+@media(max-width:1560px){.rs{width:32px;padding:0!important;justify-content:center;background:rgba(255,255,255,.1)}.rs>span{display:none}}
+@media(max-width:860px){.tr em{display:none}.rs{order:5;flex:none!important}}
 </style>
 </head>
 <body>
@@ -151,7 +154,7 @@ svg{width:1em;height:1em;display:block}
       <div class="gr" role="presentation"><p class="lb"><b>1</b><strong>Diseño</strong><span>el estilo de toda la web</span></p><div class="ops"><button type="button" class="tab" role="tab" data-i="0" aria-selected="true">Quirófano<span class="rec">Recomendado</span></button><button type="button" class="tab" role="tab" data-i="1" aria-selected="false">Atlas</button></div></div>
       <div class="gr gr-x" role="presentation"><p class="lb"><strong>Para ver aparte</strong></p><div class="ops"><button type="button" class="tab" role="tab" data-i="2" aria-selected="false">Logos</button><button type="button" class="tab pn" role="tab" data-i="3" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 4.5v15" stroke="currentColor" stroke-width="1.6"/></svg>Panel del equipo</button></div></div>
     </nav>
-    <div class="ay"><button type="button" class="cq" data-ayuda aria-haspopup="dialog">Cómo elegir</button><button type="button" class="tr" data-tour><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="currentColor" d="M10.3 8.6v6.8l5.3-3.4z"/></svg>Recorrido guiado</button></div>
+    <div class="ay"><button type="button" class="cq" data-ayuda aria-haspopup="dialog">Cómo elegir</button><button type="button" class="tr" data-tour><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="currentColor" d="M10.3 8.6v6.8l5.3-3.4z"/></svg><span>Recorrido<em> guiado</em></span></button><button type="button" class="rs" data-reset title="Empezar de nuevo" aria-label="Empezar de nuevo"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 107-7H7M9.5 2L6.5 5l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Empezar de nuevo</span></button></div>
   </header>
   <div class="sub">
     <div class="gr gr-p" data-gp hidden><p class="lb"><b>2</b><strong>Portada</strong><span>lo primero que se ve al entrar</span></p><div class="heros" data-heros role="group" aria-label="Elegí la portada"></div></div>
@@ -199,7 +202,7 @@ svg{width:1em;height:1em;display:block}
     setTimeout(function(){ load((cur+1)%items.length); }, 1500);
   }
   function tour(i){ cerrarTip(); if(i!==cur) show(i); var n=0, iv=setInterval(function(){ if(listo[i]||++n>60){ clearInterval(iv); setTimeout(function(){ frame(i).contentWindow.postMessage({at:'recorrido'},'*'); },400); } },150); }
-  d.querySelectorAll('[data-tour]').forEach(function(b){ b.onclick=function(){ tour(items[cur].heros||items[cur].panel?cur:0); }; });
+  d.querySelectorAll('[data-tour]').forEach(function(b){ b.onclick=function(){ tour(items[cur].heros?cur:0); }; });
   addEventListener('message',function(e){ var k=e.data&&e.data.at, p=items.length-1; if(k==='panel-tour') tour(p); if(k==='web') show(0); if(k==='logo-web'){ ATlogo(e.data.v); show(0); } });
   var ml=d.querySelectorAll('[data-logo-v]'), de=d.documentElement;
   function tema(){ var v=de.dataset.logo; ml.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-logo-v')===v); }); views.forEach(function(x,i){ manda(i); }); }
@@ -207,7 +210,7 @@ svg{width:1em;height:1em;display:block}
   ml.forEach(function(b){ b.onclick=function(){ ATlogo(b.getAttribute('data-logo-v')); }; }); addEventListener('at:tema',tema);
   function fit(){ var st=d.querySelector('[data-stage]'); var s=Math.min(1,(st.clientHeight-40)/868,(st.clientWidth-40)/414); d.documentElement.style.setProperty('--s', s.toFixed(3)); }
   function setDev(v){ dev=v; d.documentElement.classList.toggle('cel', v==='cel'); d.querySelectorAll('[data-dev]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-dev')===v); }); fit(); save(); }
-  function save(){ history.replaceState(null,'','#'+(cur+1)+(dev==='cel'?'-celular':'')); }
+  function save(){ try{ sessionStorage.setItem('at-visor',(cur+1)+(dev==='cel'?'-celular':'')); }catch(e){} }
   tabs.forEach(function(t,k){ t.onclick=function(){ show(k); }; });
   d.querySelectorAll('[data-dev]').forEach(function(b){ b.onclick=function(){ setDev(b.getAttribute('data-dev')); }; });
   d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') show(cur+1); if(e.key==='ArrowLeft') show(cur-1); });
@@ -220,8 +223,12 @@ svg{width:1em;height:1em;display:block}
   d.querySelector('[data-tip-ok]').onclick=cerrarTip;
   d.addEventListener('keydown',function(e){ if(e.key==='Escape') cerrarTip(); });
   d.addEventListener('pointerdown',function(e){ if(!tip.contains(e.target)&&!ab.contains(e.target)) cerrarTip(); },true);
-  var mm=(location.hash||'').match(/^#(\d)(-celular)?/);
+  var gu=''; try{ gu=sessionStorage.getItem('at-visor')||''; }catch(e){}
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+  var mm=gu.match(/^(\d)(-celular)?/);
   if(mm){ cur=Math.min(items.length-1,+mm[1]-1); if(mm[2]) dev='cel'; }
+  // Empezar de nuevo: primera pestaña, portada y logo recomendados, cartel de bienvenida y todo desde el inicio.
+  d.querySelector('[data-reset]').onclick=function(){ views.forEach(function(v,i){ var f=frame(i); listo[i]=false; v.classList.remove('ready'); if(f.getAttribute('src')){ var n=f.cloneNode(false); n.removeAttribute('src'); f.replaceWith(n); } }); ATlogo('nova'); setDev('pc'); show(0); clearTimeout(rt); rt=setTimeout(abrirTip,500); }; var rt;
   setDev(dev); show(cur); tema();
 })();
 </script>
