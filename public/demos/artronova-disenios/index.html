@@ -144,7 +144,7 @@ svg{width:1em;height:1em;display:block}
 .rs{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:0;border-radius:999px;background:none;color:#eeeff0;font-weight:500;font-size:13.5px;white-space:nowrap}.rs svg{font-size:17px}.rs:hover{background:rgba(255,255,255,.12)}.tr em{font-style:normal}
 @media(max-width:1560px){.rs{width:32px;padding:0!important;justify-content:center;background:rgba(255,255,255,.1)}.rs>span{display:none}}
 @media(max-width:860px){.tr em{display:none}.rs{order:5;flex:none!important}}
-</style>
+@media(min-width:861px) and (max-width:1560px){.sub .gr-d .lb{display:none!important}}@media(min-width:861px) and (max-width:1400px){.heros button{padding:0 7px!important}}@media(min-width:861px) and (max-width:1300px){.heros .rec{display:none}}</style>
 </head>
 <body>
 <div class="app">
@@ -175,7 +175,7 @@ svg{width:1em;height:1em;display:block}
 </div>
 <script>
 (function(){
-  var items=[{"n":"Quirófano","d":"Blanco clínico y preciso, con el cuerpo como mapa. Es el que te recomendamos.","panel":false,"heros":[["","Consultorio",1],["p5","Rodilla"],["3dn","3D"],["3dc","3D claro"]]},{"n":"Atlas","d":"Editorial, como un libro de anatomía moderno.","panel":false,"heros":[["","Mapa de huesos"]]},{"n":"Logos","d":"Tres propuestas de logo, en uso real.","panel":false,"heros":null},{"n":"Panel del equipo","d":"Lo que ve el equipo: turnos, derivaciones, rotaciones y la carga de videos.","panel":true,"heros":null}];
+  var items=[{"n":"Quirófano","d":"Blanco clínico y preciso, con el cuerpo como mapa. Es el que te recomendamos.","panel":false,"heros":[["","Consultorio",1],["p7","Video"],["p5","Rodilla"],["3dn","3D"],["3dc","3D claro"]]},{"n":"Atlas","d":"Editorial, como un libro de anatomía moderno.","panel":false,"heros":[["","Mapa de huesos"]]},{"n":"Logos","d":"Tres propuestas de logo, en uso real.","panel":false,"heros":null},{"n":"Panel del equipo","d":"Lo que ve el equipo: turnos, derivaciones, rotaciones y la carga de videos.","panel":true,"heros":null}];
   var d=document, tabs=d.querySelectorAll('.tab'), views=d.querySelectorAll('.view'), cur=0, dev='pc', listo={};
   function frame(i){ return views[i].querySelector('iframe'); }
   function ready(i){ views[i].classList.add('ready'); mark(); }
