@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Toro Gabriel Romero | Folklore argentino</title>
+<meta name="description" content="El Toro Gabriel Romero, autor, compositor e intérprete de folklore argentino. Videos, disco Pueblo, próximas fechas y contratación de shows.">
+<meta name="theme-color" content="#150a07">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500&family=Rosarivo&display=swap">
+<link rel="preload" as="image" href="img/c1-estudio.webp">
+<link rel="stylesheet" href="src/motor.css">
+<style>
+:root{
+  --noche:#150a07;--noche2:#21120c;--hueso:#efe6d6;--plata:#b3a794;--linea:rgb(239 230 214/.17);--cobre:#d9945c;
+  --display:'Rosarivo',Georgia,serif;--texto:'Chivo',system-ui,sans-serif;
+  --borde:max(clamp(20px,5vw,112px),calc((100vw - 2080px)/2));
+  --aire:clamp(84px,9vw,170px);--barra:clamp(68px,5.4vw,92px);
+  --td-bg:#1a120d;--td-ink:var(--hueso);--td-mu:var(--plata);--td-line:rgb(239 230 214/.2);--td-acc:var(--hueso);--td-acc-ink:#16100b;--td-display:var(--display);--td-body:var(--texto);--td-r:3px;--td-err:#eba27f;
+}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--noche);color:var(--hueso);font:400 clamp(16px,.42vw + 10.6px,22px)/1.55 var(--texto);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--barra);-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:clip}
+h1,h2,h3,p,ul,blockquote,figure{margin:0;padding:0}ul{list-style:none}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.td-g button,.td-m button{text-align:center}
+:focus-visible{outline:2px solid var(--cobre);outline-offset:4px}
+[data-ancho]{padding-inline:var(--borde)}
+h2,h3,.d{font-family:var(--display);font-weight:400}
+h2{font-size:clamp(2.8rem,5.8vw,7.6rem);line-height:.98;letter-spacing:-.024em;text-wrap:balance}
+.mu{color:var(--plata)}.cap::first-letter{text-transform:uppercase}
+canvas.c6{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.toca{touch-action:pan-y}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.5em;border-radius:3px;font-weight:500;white-space:nowrap;border:1px solid rgb(239 230 214/.4);transition:background .25s,color .25s,border-color .25s}
+.b:hover{border-color:var(--hueso)}
+.b.lleno{background:var(--hueso);border-color:var(--hueso);color:#16100b}.b.lleno:hover{background:#fffaf0}
+.enlace{display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/100% 1px no-repeat;transition:color .25s}
+.enlace:hover{color:var(--cobre)}
+.tocar{display:inline-flex;align-items:center;gap:.75em;min-height:52px;padding:0 1.3em 0 .55em;border:1px solid rgb(239 230 214/.4);border-radius:30px;background:rgb(21 10 7/.55);font-weight:500;white-space:nowrap;transition:color .2s,border-color .2s}
+.tocar:hover{color:var(--cobre)}
+.tocar i{flex:none;width:38px;height:38px;border-radius:50%;background-color:rgb(239 230 214/.14)!important;background:repeating-linear-gradient(currentColor 0 1.5px,transparent 1.5px 5px) 50% 50%/18px 21.5px no-repeat}
+.sonando .tocar i{background:linear-gradient(currentColor,currentColor) 38% 50%/3px 16px no-repeat,linear-gradient(currentColor,currentColor) 62% 50%/3px 16px no-repeat}
+html:not(.js) .tocar{visibility:hidden}
+
+/* cabecera */
+.cab{position:fixed;z-index:20;inset:0 0 auto;transition:background .35s}
+.cab.fija{background:var(--noche);box-shadow:0 1px var(--linea)}
+.cab-c{display:flex;align-items:center;justify-content:space-between;height:var(--barra)}
+.marca{display:flex;align-items:center;gap:.7em;min-height:44px}.marca svg{width:34px;height:33px}
+.marca span{font:400 1.32rem/1 var(--display);opacity:0;transition:opacity .35s}.fija .marca span{opacity:1}
+.cab nav{display:flex;align-items:center;gap:clamp(20px,2.3vw,44px)}
+.cab nav a{min-height:44px;display:flex;align-items:center;transition:color .2s}.cab nav a:hover{color:var(--cobre)}
+.cab .b{min-height:44px;padding:0 1.25em}
+.der{display:flex;align-items:center;gap:6px}
+.icono{width:48px;height:48px;display:grid;place-items:center}.der .icono:last-child{margin-right:-12px}
+
+/* portada: la foto con su luz, el nombre encima de la pared */
+.portada{--alto:clamp(580px,100svh,900px);position:relative;height:var(--alto);overflow:hidden}
+.foto{position:absolute;right:0;top:0;height:100%;aspect-ratio:880/888}.foto img{width:100%;height:100%;object-fit:cover}
+.portada-c{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding-block:calc(var(--barra) + clamp(26px,5.4svh,56px)) clamp(22px,4.6svh,56px);pointer-events:none}.portada-c>*{pointer-events:auto}
+h1{font:400 min((100vw - .635*var(--alto) - var(--borde))/3.42,.42*var(--alto))/.86 var(--display);letter-spacing:-.04em;margin-left:-.028em;white-space:nowrap}
+.quees strong{display:block;font:400 clamp(1.9rem,2.9vw,4.2rem)/1.1 var(--display);letter-spacing:-.012em}
+.que{margin-top:.45em;color:#d6c8b6;text-wrap:balance}
+.accion{display:flex;gap:10px;margin-top:clamp(16px,2.8svh,34px)}
+.prox{margin-top:clamp(4px,1.2svh,16px)}
+.prox button{min-height:48px;display:flex;flex-wrap:wrap;gap:0 .7em;align-items:center;transition:color .2s}.prox button:hover{color:var(--cobre)}
+.prox .mu{color:var(--cobre)}
+
+/* videos: el cancionero */
+.gr{filter:saturate(.86) contrast(1.03)}
+#videos{padding-block:calc(var(--aire)*.42) calc(var(--aire)*.9)}
+.enc{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(20px,2.4vw,46px)}
+.canc{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(28px,3.6vw,76px)}
+.escena{position:relative;display:block;height:min(35vw,100svh - var(--barra) - 186px);min-height:392px;overflow:hidden;background:var(--noche2);margin-left:calc(var(--borde)*-1)}
+.escena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.escena img.ya{opacity:1}
+.play{position:absolute;right:clamp(18px,2vw,40px);bottom:clamp(18px,2vw,40px);display:grid;place-items:center;width:clamp(72px,6.4vw,124px);aspect-ratio:1;border-radius:50%;background:var(--hueso);color:#16100b;transition:background .25s}
+.play svg{width:36%;margin-left:6%}.escena:hover .play{background:var(--cobre)}
+.titulos{display:flex;flex-direction:column}
+.titulos>div{flex:1;display:flex}
+.titulos button{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:48px;border-top:1px solid var(--linea);transition:color .2s,padding .35s}
+.titulos>div:last-child button{border-bottom:1px solid var(--linea)}
+.titulos .d{font-size:clamp(1.3rem,1.75vw,2.35rem);line-height:1.15;letter-spacing:-.008em}
+.titulos .mu{font-size:.88rem;line-height:1.3}
+.titulos .cuadro{display:none}
+.titulos .ya button{color:var(--cobre);padding-left:clamp(12px,1.2vw,26px)}
+
+/* disco */
+.papel{position:relative;background:#e8dfce;color:#1d110a;--plata:#665746;--linea:rgb(29 17 10/.22);--cobre:#8d3a12}
+.disco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,4.6vw,110px)}
+.disco figure{position:relative;margin-left:calc(var(--borde)*-1);min-height:100%;overflow:hidden}
+.disco figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:29% 50%}
+.disco-t{padding-block:clamp(48px,5vw,110px)}
+.disco h2{font-size:clamp(5rem,12.4vw,17rem);line-height:.84;letter-spacing:-.045em;margin-left:-.03em}
+.disco .intro{margin-top:1.5em;max-width:27em;color:#4a3828}
+.temas{margin-top:clamp(18px,1.9vw,40px);columns:2;column-gap:clamp(24px,2.6vw,64px)}.temas>div{break-inside:avoid}
+.temas button{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;width:100%;height:clamp(68px,5vw,108px);border-top:1px solid var(--linea);transition:color .2s,padding .35s}
+.temas .d{display:block;font-size:clamp(1.2rem,1.38vw,3rem);line-height:1.15}.temas .mu{display:block;font-size:.94rem}
+.temas svg{width:20px;height:20px;transition:color .2s}.temas button:hover{color:var(--cobre);padding-left:clamp(8px,.9vw,18px)}
+
+/* fechas: el diapasón */
+#fechas{position:relative;padding-block:0 calc(var(--aire)*.7)}
+.mastil{--alto:clamp(250px,min(24vw,39svh),520px);--trastes:minmax(0,1fr) minmax(0,.944fr) minmax(0,.891fr) minmax(0,.841fr);position:relative}
+.palo{position:absolute;inset:0 0 auto;height:var(--alto);background:linear-gradient(rgb(0 0 0/.5),transparent 9%,transparent 88%,rgb(0 0 0/.6)),#2a1810 url(img/c1-diapason.webp) 50% 50%/max(1600px,100%) 100%;box-shadow:0 1px #cdb68d,0 4px #8b6d44,0 5px #0a0503,0 26px 40px rgb(0 0 0/.55)}
+.palo .g{position:absolute;inset:0 var(--borde);display:grid;grid-template-columns:var(--trastes)}
+.palo .g i{position:relative}
+.palo .g i::before,.palo .g i:last-child::after{content:"";position:absolute;inset:0 auto 0 -4px;width:8px;background:linear-gradient(90deg,#2a2018,#8d8171 18%,#fbf3e2 44%,#c2b49c 60%,#6a5e4f 82%,#1b130d);box-shadow:5px 0 8px rgb(0 0 0/.55)}
+.palo .g i:last-child::after{left:auto;right:-4px}
+.nacar{background:radial-gradient(circle at 32% 28%,#fffdf6,#e9e4d6 34%,#cfd3c8 52%,#e8d8cf 70%,#b9b6a6)}
+.enc-f{padding-block:calc(var(--aire)*.45) clamp(18px,2vw,44px);display:flex;align-items:flex-end;gap:12px 32px}.enc-f .mu{margin-bottom:.5em}.enc-f .tocar{margin-left:auto}
+.shows{position:relative;display:grid;grid-template-columns:var(--trastes);min-height:var(--alto)}
+.shows>div{display:grid;grid-template-rows:var(--alto) auto;padding-left:clamp(16px,1.7vw,36px)}
+.shows time{align-self:center;font:400 clamp(7rem,12.4vw,17rem)/.8 var(--display);letter-spacing:-.05em;color:transparent;background:linear-gradient(115deg,#fffaf0 8%,#d9ddd2 26%,#f6e9df 41%,#c9cdbf 56%,#fbf4e4 72%,#d8c9bd 90%);-webkit-background-clip:text;background-clip:text;padding:.12em .08em .22em 0;user-select:none;pointer-events:none;filter:drop-shadow(0 1px 0 rgb(0 0 0/.7))}
+.ficha{padding-top:clamp(26px,2.5vw,52px);padding-right:16px;display:grid;justify-items:start;align-content:start}
+.ficha .d{font-size:clamp(1.45rem,1.95vw,2.7rem);line-height:1.12;min-height:2.24em;margin-block:.35em .3em;text-wrap:balance}
+.ficha .cu{color:var(--cobre)}
+.vacio{padding-top:calc(var(--alto,300px) + 48px)}
+.vacio p{font-size:1.15rem;max-width:30em;margin:1em 0 1.6em;color:#d3c7b4}
+
+/* quién es */
+.quien{padding-block:calc(var(--aire)*.5) calc(var(--aire)*.8)}
+blockquote{font:400 clamp(2.1rem,5vw,7.2rem)/1.06 var(--display);letter-spacing:-.026em;text-wrap:balance}
+.quien-t{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,110px);margin-top:clamp(34px,4.4vw,96px);align-items:end}
+.quien-t figure{margin-right:calc(var(--borde)*-1);aspect-ratio:16/9;max-height:calc(100svh - var(--barra) - 20px);width:calc(100% + var(--borde));overflow:hidden}
+.quien-t img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(.92)}
+.bio h2{font-size:clamp(1.6rem,2vw,2.7rem);letter-spacing:-.01em;margin-bottom:.6em}.bio p+p{margin-top:.8em}.bio p{color:#dbcfbd}
+
+/* contratar */
+#contratar{position:relative;overflow:hidden;display:grid;align-items:center;min-height:clamp(560px,46vw,1180px);background:var(--noche)}
+.sala{position:absolute;inset:0}.sala img{position:absolute;right:0;bottom:0;width:86%;height:100%;object-fit:cover;object-position:40% 50%;transform:scaleX(-1);filter:saturate(.8) sepia(.18) brightness(1.08)}
+.sala::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(90deg,var(--noche) 16%,rgb(21 10 7/.55) 48%,transparent 70%),linear-gradient(var(--noche),transparent 24%,transparent 70%,var(--noche) 97%)}
+.contra{position:relative}
+.contra h2{font-size:clamp(3.7rem,9.6vw,13rem);line-height:.9;letter-spacing:-.04em}
+.tipos{margin:clamp(20px,2.2vw,44px) 0 clamp(26px,2.7vw,54px);font-size:clamp(1.12rem,1.4vw,1.8rem);line-height:1.5;color:#dbcfbd;max-width:24em;text-wrap:balance}
+.b.grande{min-height:clamp(70px,6vw,116px);padding:0 1.5em;background:var(--cobre);border-color:var(--cobre);color:#16100b;font:400 clamp(1.7rem,2.4vw,3.2rem)/1 var(--display);letter-spacing:-.01em}
+.b.grande:hover{background:var(--hueso);border-color:var(--hueso)}
+
+/* pie */
+.pie-c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,4vw,80px);align-items:end;padding-block:clamp(44px,4.6vw,100px) clamp(24px,2.4vw,50px)}
+.firma{grid-column:1/-1;font:400 calc((100vw - 2*var(--borde))/7.15)/1 var(--display);letter-spacing:-.035em;margin-left:-.03em;white-space:nowrap}
+.pie-c ul{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 clamp(24px,3vw,64px)}
+.pie-c ul a{display:flex;align-items:center;min-height:44px;transition:color .2s}.pie-c ul a:hover{color:var(--cobre)}
+.pie-b{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px 24px;border-top:1px solid var(--linea);padding-top:clamp(14px,1.3vw,26px)}
+.pie-b .n{display:flex;align-items:center;gap:.7em;font:400 1.35rem/1 var(--display)}.pie-b .n svg{width:34px}
+
+/* menú del celu */
+.menu{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--noche);color:var(--hueso);overflow:auto}
+.menu:focus{outline:0}.menu[open]{display:flex;flex-direction:column}
+.menu-c{height:68px;flex:none;display:flex;align-items:center;justify-content:space-between;padding-inline:var(--borde)}.menu-c .icono{margin-right:-12px}
+.menu ul{flex:1;display:flex;flex-direction:column;justify-content:center;padding-inline:var(--borde)}
+.menu li{border-bottom:1px solid var(--linea)}
+.menu li a{display:flex;align-items:center;min-height:78px;font:400 2.6rem/1 var(--display);letter-spacing:-.02em}
+.menu-p{padding:24px var(--borde) 28px;display:grid;gap:14px}.menu-p div{display:flex;gap:28px}
+
+@media(min-width:861px) and (min-aspect-ratio:27/20){.abre-menu{display:none}}
+@media(max-width:860px),(max-aspect-ratio:27/20){
+  .cab nav{display:none}:root{--barra:68px}
+  .portada{height:auto;min-height:100svh;display:flex;flex-direction:column}
+  .foto{position:relative;width:100%;height:auto;flex:1 1 auto;aspect-ratio:auto;min-height:min(100vw,46svh)}.foto img{position:absolute;inset:0;object-position:100% 22%}
+  .portada-c{height:auto;padding-block:24px 14px;display:block}
+  h1{font-size:min(27.2vw,13rem)}.quees{margin-top:18px}.quees strong{font-size:1.8rem}.que{margin-top:.3em}
+  .accion .b{flex:1;padding:0 .6em}.prox{margin-top:6px}
+  .enc{align-items:baseline;flex-wrap:wrap;gap:4px 24px}.enc-f{flex-direction:column;align-items:flex-start;gap:2px}.enc-f .mu{margin:0}.enc-f .tocar{margin:14px 0 6px}
+  .canc{display:block}.escena{display:none}
+  .titulos{flex-direction:row;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--borde)*-1);padding-inline:var(--borde);scroll-padding-inline:var(--borde);scrollbar-width:none}
+  .titulos>div{flex:0 0 min(80vw,420px);scroll-snap-align:start}
+  .titulos button,.titulos>div:last-child button{border:0;justify-content:flex-start;padding:0!important;color:inherit!important}
+  .titulos .cuadro{display:block;position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--noche2);margin-bottom:12px}.titulos .cuadro img{width:100%;height:100%;object-fit:cover}
+  .titulos .cuadro .play{width:60px;right:14px;bottom:14px}.titulos .d{font-size:1.6rem}.titulos .mu{font-size:.95rem}
+  .disco{grid-template-columns:minmax(0,1fr);gap:0}.disco figure{margin-inline:calc(var(--borde)*-1);min-height:0;aspect-ratio:1/.94}
+  .disco-t{padding-block:36px 48px}.disco h2{font-size:min(27vw,12rem)}.temas{columns:1}.temas button{height:64px}
+  .mastil{--neck:128px}.palo{inset:0 auto 0 0;width:var(--neck);height:auto;background:linear-gradient(90deg,rgb(0 0 0/.55),transparent 12%,transparent 86%,rgb(0 0 0/.55)),#2a1810 url(img/c1-diapason.webp) 50% 0/auto 128px;box-shadow:1px 0 #cdb68d,4px 0 #8b6d44,5px 0 #0a0503}
+  .palo{background-image:linear-gradient(90deg,rgb(0 0 0/.55),transparent 12%,transparent 86%,rgb(0 0 0/.55)),linear-gradient(90deg,#2b1911,#3a2217 30%,#2e1b12 55%,#382116 80%,#281710)}
+  .palo .g{display:none}
+  .shows{display:block;min-height:0;margin-left:calc(var(--borde)*-1)}
+  .shows>div{position:relative;grid-template-rows:auto;grid-template-columns:var(--neck) minmax(0,1fr);padding:0;min-height:212px;align-items:center}
+  .shows>div::before,.shows>div:last-child::after{content:"";position:absolute;left:0;width:var(--neck);top:-3px;height:7px;background:linear-gradient(#2a2018,#8d8171 18%,#fbf3e2 44%,#c2b49c 60%,#6a5e4f 82%,#1b130d);box-shadow:0 4px 7px rgb(0 0 0/.55)}.shows>div:last-child::after{top:auto;bottom:-3px}
+  .shows time{justify-self:center;font-size:5.6rem;padding:.14em .06em .24em}
+  .ficha{padding:20px 0 20px 24px}.ficha .d{min-height:0;font-size:1.5rem}
+  .vacio{padding-top:0}.sin .palo{display:none}
+  .quien-t{grid-template-columns:minmax(0,1fr)}.quien-t figure{order:-1;margin-inline:calc(var(--borde)*-1);width:auto;max-height:none;aspect-ratio:1/1.05}.quien-t img{object-position:46% 50%}
+  #contratar{min-height:640px;align-items:end;padding-block:0 60px;margin-top:40px}.sala img{width:100%;height:74%;top:0;bottom:auto;object-position:43% 50%}
+  .sala::after{background:linear-gradient(var(--noche),transparent 20%,transparent 34%,rgb(21 10 7/.86) 64%,var(--noche) 76%)}
+  .contra h2{font-size:min(18.500vw,8rem)}.b.grande{width:100%}
+  .pie-c{grid-template-columns:minmax(0,1fr);gap:24px}.pie-c ul{display:block;columns:2}.pie-b{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:374px){.accion .b{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="cab"><div class="cab-c" data-ancho>
+  <a class="marca" href="#inicio" aria-label="El Toro, ir al inicio"><svg viewBox="55 50 1255 1225" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 392 63 C 391 64, 391 68, 392 76 C 394 85, 391 100, 387 110 C 385 113, 384 116, 384 117 C 384 122, 364 152, 349 170 C 323 200, 302 218, 254 252 C 243 260, 230 270, 225 274 C 220 277, 214 282, 212 283 C 207 286, 177 309, 157 326 C 137 342, 110 368, 96 384 C 60 426, 48 484, 66 531 C 84 577, 127 618, 187 646 C 205 654, 243 667, 251 667 C 252 667, 258 668, 264 670 C 277 672, 283 673, 295 670 C 299 670, 309 668, 317 667 C 339 664, 345 663, 350 662 C 352 661, 356 661, 359 661 C 362 661, 371 660, 378 659 C 385 658, 397 657, 404 656 L 417 655 432 640 C 451 620, 458 610, 464 590 C 467 577, 468 554, 464 547 C 461 541, 456 535, 450 532 C 444 529, 417 528, 398 532 C 389 533, 382 534, 370 534 C 361 534, 347 535, 336 536 C 306 539, 279 538, 258 532 C 253 530, 248 529, 247 528 C 235 525, 217 514, 208 504 C 184 479, 187 453, 216 402 C 235 368, 244 357, 282 321 C 306 299, 321 283, 338 261 C 344 254, 351 245, 354 243 C 358 237, 386 196, 390 187 C 398 173, 408 147, 412 133 C 414 127, 414 107, 413 99 C 411 85, 396 59, 392 63M 962 63 C 962 63, 958 68, 955 74 C 938 104, 940 130, 965 181 C 967 185, 969 190, 970 191 C 971 192, 974 197, 977 202 C 1006 248, 1037 285, 1086 331 C 1116 360, 1138 389, 1156 427 C 1167 450, 1168 473, 1159 492 C 1152 505, 1133 520, 1114 526 C 1109 528, 1102 530, 1100 532 C 1090 536, 1053 540, 1034 537 C 1024 536, 1008 535, 980 533 C 971 533, 958 531, 952 530 C 918 526, 902 531, 894 548 C 888 561, 891 585, 901 606 C 904 612, 906 618, 907 620 C 914 634, 945 655, 960 656 C 964 657, 971 658, 977 659 C 989 661, 1010 664, 1030 667 C 1039 667, 1049 669, 1053 670 C 1068 674, 1073 674, 1099 670 C 1122 667, 1129 665, 1140 659 C 1141 658, 1144 657, 1146 656 C 1148 656, 1156 653, 1163 650 C 1170 646, 1179 643, 1182 642 C 1185 641, 1190 638, 1194 636 C 1197 633, 1205 628, 1211 623 C 1254 595, 1282 561, 1294 524 C 1300 507, 1302 480, 1300 468 C 1299 465, 1298 459, 1297 457 C 1297 450, 1289 427, 1283 415 C 1270 387, 1236 352, 1180 309 C 1173 304, 1165 297, 1162 295 C 1159 292, 1151 286, 1144 281 C 1136 276, 1125 268, 1119 263 C 1113 258, 1105 252, 1101 250 C 1093 245, 1090 243, 1078 233 C 1072 229, 1066 224, 1064 223 C 1048 210, 1020 184, 1007 167 C 992 149, 982 134, 978 125 C 977 123, 976 120, 975 118 C 967 102, 967 99, 966 82 C 966 73, 966 65, 966 64 C 966 63, 964 62, 962 63M 782 523 C 766 524, 751 526, 749 527 C 748 528, 744 528, 739 529 C 734 530, 728 531, 725 532 C 722 533, 718 534, 716 534 C 713 534, 707 535, 703 535 C 691 537, 671 537, 661 536 C 656 535, 649 534, 646 534 C 642 534, 637 533, 635 532 C 632 532, 628 530, 625 530 C 622 529, 615 528, 610 527 C 592 523, 524 522, 511 525 C 500 527, 494 530, 489 535 C 479 543, 478 549, 481 574 C 485 604, 483 617, 475 633 C 466 648, 449 663, 437 667 C 429 669, 429 670, 427 677 C 426 684, 432 688, 448 693 C 451 694, 450 696, 446 702 C 434 714, 417 716, 372 707 C 348 702, 328 705, 315 714 C 258 754, 223 769, 201 764 C 187 760, 187 764, 201 781 C 218 800, 237 813, 257 820 C 281 827, 278 827, 307 827 L 334 827 347 824 C 380 815, 396 805, 429 774 C 446 758, 450 760, 446 783 C 445 790, 444 803, 443 812 C 442 821, 442 834, 441 842 C 439 866, 440 911, 443 923 C 447 943, 450 950, 458 958 C 469 969, 481 985, 487 996 C 488 998, 490 1002, 492 1005 C 501 1016, 502 1019, 517 1044 C 520 1051, 528 1069, 528 1071 C 528 1072, 529 1075, 531 1079 C 532 1083, 534 1089, 534 1093 C 535 1097, 536 1102, 537 1105 C 538 1108, 539 1115, 540 1120 C 541 1134, 546 1141, 552 1140 C 553 1139, 558 1135, 563 1129 C 582 1108, 595 1107, 623 1121 C 630 1124, 637 1127, 639 1127 C 641 1128, 644 1129, 646 1131 C 653 1136, 701 1136, 711 1131 C 714 1129, 722 1126, 728 1123 C 751 1112, 752 1112, 762 1112 C 776 1112, 788 1118, 798 1132 C 810 1148, 816 1142, 821 1107 C 824 1088, 830 1068, 838 1049 C 845 1033, 881 980, 897 961 C 913 941, 919 918, 919 875 C 919 863, 919 852, 920 850 C 921 848, 921 846, 919 843 C 919 841, 917 833, 917 826 C 915 799, 914 791, 912 783 C 910 771, 909 767, 912 765 C 915 762, 917 763, 929 774 C 960 804, 981 817, 1007 822 C 1010 823, 1015 825, 1018 825 C 1021 826, 1026 827, 1031 827 C 1036 827, 1042 827, 1044 828 C 1059 831, 1101 822, 1124 811 C 1132 807, 1158 783, 1164 772 C 1171 762, 1170 759, 1159 762 C 1142 767, 1112 758, 1081 737 C 1077 735, 1068 730, 1062 726 C 1056 722, 1049 718, 1047 716 C 1031 704, 1010 701, 981 708 C 952 714, 942 714, 924 708 C 910 703, 906 701, 903 698 C 900 692, 905 688, 919 688 C 925 688, 926 688, 928 686 C 932 682, 931 679, 922 671 C 900 654, 886 638, 882 628 C 881 625, 879 620, 878 618 C 874 610, 874 592, 877 576 C 884 546, 872 527, 842 524 C 830 523, 798 522, 782 523M 604 1136 C 591 1140, 581 1150, 569 1174 C 559 1191, 556 1220, 562 1234 C 569 1249, 579 1257, 600 1265 C 609 1268, 634 1268, 643 1265 C 665 1257, 691 1257, 719 1266 C 730 1269, 752 1267, 764 1263 C 793 1251, 803 1231, 798 1198 C 797 1190, 792 1176, 789 1172 C 787 1170, 786 1168, 786 1167 C 782 1157, 769 1143, 761 1139 C 750 1134, 749 1134, 726 1147 C 715 1153, 700 1158, 692 1159 C 672 1162, 646 1157, 636 1149 C 628 1142, 609 1134, 604 1136M 471 834 C 468 837, 468 839, 472 851 C 481 886, 494 901, 518 900 C 535 900, 538 898, 535 886 C 530 868, 513 848, 494 839 C 480 832, 474 831, 471 834M 872 836 C 854 838, 836 855, 825 877 C 821 887, 820 896, 822 899 C 827 904, 844 904, 856 900 C 871 894, 888 865, 888 846 C 888 835, 887 834, 872 836M 596 1187 C 594 1190, 591 1204, 591 1210 C 591 1225, 606 1237, 626 1237 C 638 1237, 640 1237, 641 1233 C 643 1228, 639 1224, 619 1213 C 609 1208, 607 1206, 606 1199 C 605 1194, 601 1186, 598 1185 C 598 1185, 596 1186, 596 1187M 758 1186 C 757 1187, 756 1188, 755 1190 C 754 1199, 747 1211, 744 1211 C 743 1211, 733 1216, 723 1223 C 718 1226, 716 1229, 717 1233 C 719 1236, 722 1237, 733 1237 C 748 1237, 760 1230, 765 1218 C 770 1209, 764 1183, 758 1186"/></svg><span>El Toro</span></a>
+  <div class="der"><nav aria-label="Principal"><a href="#musica">Música</a><a href="#videos">Videos</a><a href="#fechas">Fechas</a><a href="#quien">Quién es</a><button class="b" data-contratar>Contratar show</button></nav>
+  <button class="abre-menu icono" aria-label="Abrir menú" aria-haspopup="dialog"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor"><path stroke-width="2.2" d="M2 8h24"/><path stroke-width="1.6" d="M2 14h24"/><path stroke-width="1" d="M2 20h24"/></svg></button></div>
+</div></header>
+
+<dialog class="menu" autofocus aria-label="Menú">
+  <div class="menu-c"><a class="marca" href="#inicio" aria-label="Ir al inicio"><svg viewBox="55 50 1255 1225" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 392 63 C 391 64, 391 68, 392 76 C 394 85, 391 100, 387 110 C 385 113, 384 116, 384 117 C 384 122, 364 152, 349 170 C 323 200, 302 218, 254 252 C 243 260, 230 270, 225 274 C 220 277, 214 282, 212 283 C 207 286, 177 309, 157 326 C 137 342, 110 368, 96 384 C 60 426, 48 484, 66 531 C 84 577, 127 618, 187 646 C 205 654, 243 667, 251 667 C 252 667, 258 668, 264 670 C 277 672, 283 673, 295 670 C 299 670, 309 668, 317 667 C 339 664, 345 663, 350 662 C 352 661, 356 661, 359 661 C 362 661, 371 660, 378 659 C 385 658, 397 657, 404 656 L 417 655 432 640 C 451 620, 458 610, 464 590 C 467 577, 468 554, 464 547 C 461 541, 456 535, 450 532 C 444 529, 417 528, 398 532 C 389 533, 382 534, 370 534 C 361 534, 347 535, 336 536 C 306 539, 279 538, 258 532 C 253 530, 248 529, 247 528 C 235 525, 217 514, 208 504 C 184 479, 187 453, 216 402 C 235 368, 244 357, 282 321 C 306 299, 321 283, 338 261 C 344 254, 351 245, 354 243 C 358 237, 386 196, 390 187 C 398 173, 408 147, 412 133 C 414 127, 414 107, 413 99 C 411 85, 396 59, 392 63M 962 63 C 962 63, 958 68, 955 74 C 938 104, 940 130, 965 181 C 967 185, 969 190, 970 191 C 971 192, 974 197, 977 202 C 1006 248, 1037 285, 1086 331 C 1116 360, 1138 389, 1156 427 C 1167 450, 1168 473, 1159 492 C 1152 505, 1133 520, 1114 526 C 1109 528, 1102 530, 1100 532 C 1090 536, 1053 540, 1034 537 C 1024 536, 1008 535, 980 533 C 971 533, 958 531, 952 530 C 918 526, 902 531, 894 548 C 888 561, 891 585, 901 606 C 904 612, 906 618, 907 620 C 914 634, 945 655, 960 656 C 964 657, 971 658, 977 659 C 989 661, 1010 664, 1030 667 C 1039 667, 1049 669, 1053 670 C 1068 674, 1073 674, 1099 670 C 1122 667, 1129 665, 1140 659 C 1141 658, 1144 657, 1146 656 C 1148 656, 1156 653, 1163 650 C 1170 646, 1179 643, 1182 642 C 1185 641, 1190 638, 1194 636 C 1197 633, 1205 628, 1211 623 C 1254 595, 1282 561, 1294 524 C 1300 507, 1302 480, 1300 468 C 1299 465, 1298 459, 1297 457 C 1297 450, 1289 427, 1283 415 C 1270 387, 1236 352, 1180 309 C 1173 304, 1165 297, 1162 295 C 1159 292, 1151 286, 1144 281 C 1136 276, 1125 268, 1119 263 C 1113 258, 1105 252, 1101 250 C 1093 245, 1090 243, 1078 233 C 1072 229, 1066 224, 1064 223 C 1048 210, 1020 184, 1007 167 C 992 149, 982 134, 978 125 C 977 123, 976 120, 975 118 C 967 102, 967 99, 966 82 C 966 73, 966 65, 966 64 C 966 63, 964 62, 962 63M 782 523 C 766 524, 751 526, 749 527 C 748 528, 744 528, 739 529 C 734 530, 728 531, 725 532 C 722 533, 718 534, 716 534 C 713 534, 707 535, 703 535 C 691 537, 671 537, 661 536 C 656 535, 649 534, 646 534 C 642 534, 637 533, 635 532 C 632 532, 628 530, 625 530 C 622 529, 615 528, 610 527 C 592 523, 524 522, 511 525 C 500 527, 494 530, 489 535 C 479 543, 478 549, 481 574 C 485 604, 483 617, 475 633 C 466 648, 449 663, 437 667 C 429 669, 429 670, 427 677 C 426 684, 432 688, 448 693 C 451 694, 450 696, 446 702 C 434 714, 417 716, 372 707 C 348 702, 328 705, 315 714 C 258 754, 223 769, 201 764 C 187 760, 187 764, 201 781 C 218 800, 237 813, 257 820 C 281 827, 278 827, 307 827 L 334 827 347 824 C 380 815, 396 805, 429 774 C 446 758, 450 760, 446 783 C 445 790, 444 803, 443 812 C 442 821, 442 834, 441 842 C 439 866, 440 911, 443 923 C 447 943, 450 950, 458 958 C 469 969, 481 985, 487 996 C 488 998, 490 1002, 492 1005 C 501 1016, 502 1019, 517 1044 C 520 1051, 528 1069, 528 1071 C 528 1072, 529 1075, 531 1079 C 532 1083, 534 1089, 534 1093 C 535 1097, 536 1102, 537 1105 C 538 1108, 539 1115, 540 1120 C 541 1134, 546 1141, 552 1140 C 553 1139, 558 1135, 563 1129 C 582 1108, 595 1107, 623 1121 C 630 1124, 637 1127, 639 1127 C 641 1128, 644 1129, 646 1131 C 653 1136, 701 1136, 711 1131 C 714 1129, 722 1126, 728 1123 C 751 1112, 752 1112, 762 1112 C 776 1112, 788 1118, 798 1132 C 810 1148, 816 1142, 821 1107 C 824 1088, 830 1068, 838 1049 C 845 1033, 881 980, 897 961 C 913 941, 919 918, 919 875 C 919 863, 919 852, 920 850 C 921 848, 921 846, 919 843 C 919 841, 917 833, 917 826 C 915 799, 914 791, 912 783 C 910 771, 909 767, 912 765 C 915 762, 917 763, 929 774 C 960 804, 981 817, 1007 822 C 1010 823, 1015 825, 1018 825 C 1021 826, 1026 827, 1031 827 C 1036 827, 1042 827, 1044 828 C 1059 831, 1101 822, 1124 811 C 1132 807, 1158 783, 1164 772 C 1171 762, 1170 759, 1159 762 C 1142 767, 1112 758, 1081 737 C 1077 735, 1068 730, 1062 726 C 1056 722, 1049 718, 1047 716 C 1031 704, 1010 701, 981 708 C 952 714, 942 714, 924 708 C 910 703, 906 701, 903 698 C 900 692, 905 688, 919 688 C 925 688, 926 688, 928 686 C 932 682, 931 679, 922 671 C 900 654, 886 638, 882 628 C 881 625, 879 620, 878 618 C 874 610, 874 592, 877 576 C 884 546, 872 527, 842 524 C 830 523, 798 522, 782 523M 604 1136 C 591 1140, 581 1150, 569 1174 C 559 1191, 556 1220, 562 1234 C 569 1249, 579 1257, 600 1265 C 609 1268, 634 1268, 643 1265 C 665 1257, 691 1257, 719 1266 C 730 1269, 752 1267, 764 1263 C 793 1251, 803 1231, 798 1198 C 797 1190, 792 1176, 789 1172 C 787 1170, 786 1168, 786 1167 C 782 1157, 769 1143, 761 1139 C 750 1134, 749 1134, 726 1147 C 715 1153, 700 1158, 692 1159 C 672 1162, 646 1157, 636 1149 C 628 1142, 609 1134, 604 1136M 471 834 C 468 837, 468 839, 472 851 C 481 886, 494 901, 518 900 C 535 900, 538 898, 535 886 C 530 868, 513 848, 494 839 C 480 832, 474 831, 471 834M 872 836 C 854 838, 836 855, 825 877 C 821 887, 820 896, 822 899 C 827 904, 844 904, 856 900 C 871 894, 888 865, 888 846 C 888 835, 887 834, 872 836M 596 1187 C 594 1190, 591 1204, 591 1210 C 591 1225, 606 1237, 626 1237 C 638 1237, 640 1237, 641 1233 C 643 1228, 639 1224, 619 1213 C 609 1208, 607 1206, 606 1199 C 605 1194, 601 1186, 598 1185 C 598 1185, 596 1186, 596 1187M 758 1186 C 757 1187, 756 1188, 755 1190 C 754 1199, 747 1211, 744 1211 C 743 1211, 733 1216, 723 1223 C 718 1226, 716 1229, 717 1233 C 719 1236, 722 1237, 733 1237 C 748 1237, 760 1230, 765 1218 C 770 1209, 764 1183, 758 1186"/></svg></a><button class="icono" data-cierra aria-label="Cerrar menú"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l18 18M23 5L5 23"/></svg></button></div>
+  <ul><li><a href="#musica">Música</a></li><li><a href="#videos">Videos</a></li><li><a href="#fechas">Fechas</a></li><li><a href="#quien">Quién es</a></li></ul>
+  <div class="menu-p"><button class="b lleno" data-menu-contratar>Contratar show</button><div><a class="enlace" data-red="youtube" href="https://www.youtube.com/@eltorogabrielromero" target="_blank" rel="noopener">YouTube</a><a class="enlace" data-red="instagram" href="https://www.instagram.com/eltorogabrielromero" target="_blank" rel="noopener">Instagram</a></div></div>
+</dialog>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="foto"><img src="img/c1-estudio.webp" alt="Gabriel Romero canta en el estudio con una mano en el oído, boina y poncho al hombro, frente a un micrófono clásico"></div>
+  <div class="portada-c" data-ancho>
+    <h1>El Toro</h1>
+    <div class="quees"><strong>Gabriel Romero</strong><p class="que">Folklore argentino. Autor, compositor e intérprete.</p>
+      <div class="accion"><button class="b lleno" data-contratar>Contratar show</button><a class="b" href="#fechas">Próximas fechas</a></div>
+      <div class="prox" data-si="shows" data-lista="shows" data-max="1"><template><button data-abre="show"><span class="mu">Próxima fecha</span><span><span class="cap" data-f="semana"></span> <span data-f="dia"></span> de <span data-f="mesLargo"></span></span></button></template></div></div>
+  </div>
+</section>
+
+<section id="videos" data-ancho>
+  <div class="enc"><h2>Videos</h2><a class="enlace" data-red="youtube" href="https://www.youtube.com/@eltorogabrielromero" target="_blank" rel="noopener">Canal de YouTube</a></div>
+  <div class="canc">
+    <button class="escena gr" aria-label="Ver el video"><span class="play"><svg viewBox="0 0 30 34" fill="currentColor" aria-hidden="true"><path d="M1 1v32l28-16z"/></svg></span></button>
+    <div class="titulos" data-lista="videos"><template><div><button data-abre="video"><span class="cuadro gr"><img data-f="img" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 30 34" fill="currentColor" aria-hidden="true"><path d="M1 1v32l28-16z"/></svg></span></span><span class="d" data-f="titulo"></span><span class="mu" data-f="detalle"></span></button></div></template></div>
+  </div>
+</section>
+
+<section class="papel" id="musica"><div data-ancho><div class="disco">
+  <figure><img src="img/canta.webp" alt="Gabriel Romero canta con los ojos cerrados y una mano en el pecho, frente a un micrófono clásico" loading="lazy"></figure>
+  <div class="disco-t"><h2>Pueblo</h2><p class="intro">El disco de El Toro, con Rubén Ehizaguirre y Canto 4 como invitados. Elegí un tema para escucharlo.</p>
+    <div class="temas" data-lista="temas"><template><div><button data-abre="video"><span><span class="d" data-f="titulo"></span><span class="mu" data-f="detalle"></span></span><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M6 3.500v15l12-7.500z"/></svg></button></div></template></div>
+  </div></div></div>
+</section>
+
+<section id="fechas">
+  <div class="enc-f" data-ancho data-si="shows"><h2>Próximas fechas</h2><p class="mu">Fechas de ejemplo</p><button class="tocar" data-tocar aria-pressed="false"><i></i><span>Tocar las cuerdas</span></button></div>
+  <div class="mastil toca"><div class="palo"><div class="g"><i></i><i></i><i></i><i></i></div></div>
+    <div data-ancho><div class="shows" data-si="shows" data-lista="shows" data-max="4"><template><div><time data-f="dia"></time><div class="ficha"><span class="cap cu"><span data-f="semana"></span> <span data-f="dia"></span> de <span data-f="mesLargo"></span></span><span class="d" data-f="lugar"></span><span class="mu" data-f="ciudad"></span><span><span data-f="hora"></span> h, <span data-f="entrada"></span></span><button class="enlace" data-abre="show">Ver fecha</button></div></div></template></div>
+    <div class="vacio" data-no="shows" hidden><h2>Llevá El Toro a tu evento</h2><p>La agenda está abierta. Contanos qué estás organizando y para cuándo.</p><button class="b lleno" data-contratar>Contratar show</button></div></div>
+    <canvas class="c6" id="c-mastil" aria-hidden="true"></canvas></div>
+</section>
+
+<section id="quien" class="quien" data-ancho>
+  <blockquote>“Peleando para que no se pierdan nuestras costumbres, las que tallaron la identidad de nuestra tierra.”</blockquote>
+  <div class="quien-t"><div class="bio"><h2>Gabriel Romero</h2><p>Autor, compositor e intérprete de folklore argentino. Su canto viene de las sierras, con guitarra, boina y poncho.</p><p>En Pueblo, su disco, comparte “Para enamorar” con Rubén Ehizaguirre y “Siga siga manyineando” con Canto 4.</p></div>
+  <figure><img src="img/patio-retrato.webp" alt="Gabriel Romero con boina y poncho al hombro en un patio de ladrillo y plantas" loading="lazy"></figure></div>
+</section>
+
+<section id="contratar">
+  <div class="sala"><img src="img/microfono-publico.webp" alt="" loading="lazy"></div>
+  <div class="contra" data-ancho><h2>El Toro en<br>tu evento</h2>
+    <p class="tipos">Fiestas, casamientos, peñas y bares, festivales y empresas. Elegí la fecha y contanos dónde es.</p>
+    <button class="b grande" data-contratar>Contratar show</button></div>
+</section>
+</main>
+
+<footer class="pie"><div class="pie-c" data-ancho>
+  <p class="firma">Gabriel Romero</p>
+  <ul><li><a href="#musica">Música</a></li><li><a href="#videos">Videos</a></li><li><a href="#fechas">Fechas</a></li><li><a href="#quien">Quién es</a></li><li><a data-red="youtube" href="https://www.youtube.com/@eltorogabrielromero" target="_blank" rel="noopener">YouTube</a></li><li><a data-red="instagram" href="https://www.instagram.com/eltorogabrielromero" target="_blank" rel="noopener">Instagram</a></li></ul>
+  <div class="pie-b"><p class="n"><svg viewBox="55 50 1255 1225" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 392 63 C 391 64, 391 68, 392 76 C 394 85, 391 100, 387 110 C 385 113, 384 116, 384 117 C 384 122, 364 152, 349 170 C 323 200, 302 218, 254 252 C 243 260, 230 270, 225 274 C 220 277, 214 282, 212 283 C 207 286, 177 309, 157 326 C 137 342, 110 368, 96 384 C 60 426, 48 484, 66 531 C 84 577, 127 618, 187 646 C 205 654, 243 667, 251 667 C 252 667, 258 668, 264 670 C 277 672, 283 673, 295 670 C 299 670, 309 668, 317 667 C 339 664, 345 663, 350 662 C 352 661, 356 661, 359 661 C 362 661, 371 660, 378 659 C 385 658, 397 657, 404 656 L 417 655 432 640 C 451 620, 458 610, 464 590 C 467 577, 468 554, 464 547 C 461 541, 456 535, 450 532 C 444 529, 417 528, 398 532 C 389 533, 382 534, 370 534 C 361 534, 347 535, 336 536 C 306 539, 279 538, 258 532 C 253 530, 248 529, 247 528 C 235 525, 217 514, 208 504 C 184 479, 187 453, 216 402 C 235 368, 244 357, 282 321 C 306 299, 321 283, 338 261 C 344 254, 351 245, 354 243 C 358 237, 386 196, 390 187 C 398 173, 408 147, 412 133 C 414 127, 414 107, 413 99 C 411 85, 396 59, 392 63M 962 63 C 962 63, 958 68, 955 74 C 938 104, 940 130, 965 181 C 967 185, 969 190, 970 191 C 971 192, 974 197, 977 202 C 1006 248, 1037 285, 1086 331 C 1116 360, 1138 389, 1156 427 C 1167 450, 1168 473, 1159 492 C 1152 505, 1133 520, 1114 526 C 1109 528, 1102 530, 1100 532 C 1090 536, 1053 540, 1034 537 C 1024 536, 1008 535, 980 533 C 971 533, 958 531, 952 530 C 918 526, 902 531, 894 548 C 888 561, 891 585, 901 606 C 904 612, 906 618, 907 620 C 914 634, 945 655, 960 656 C 964 657, 971 658, 977 659 C 989 661, 1010 664, 1030 667 C 1039 667, 1049 669, 1053 670 C 1068 674, 1073 674, 1099 670 C 1122 667, 1129 665, 1140 659 C 1141 658, 1144 657, 1146 656 C 1148 656, 1156 653, 1163 650 C 1170 646, 1179 643, 1182 642 C 1185 641, 1190 638, 1194 636 C 1197 633, 1205 628, 1211 623 C 1254 595, 1282 561, 1294 524 C 1300 507, 1302 480, 1300 468 C 1299 465, 1298 459, 1297 457 C 1297 450, 1289 427, 1283 415 C 1270 387, 1236 352, 1180 309 C 1173 304, 1165 297, 1162 295 C 1159 292, 1151 286, 1144 281 C 1136 276, 1125 268, 1119 263 C 1113 258, 1105 252, 1101 250 C 1093 245, 1090 243, 1078 233 C 1072 229, 1066 224, 1064 223 C 1048 210, 1020 184, 1007 167 C 992 149, 982 134, 978 125 C 977 123, 976 120, 975 118 C 967 102, 967 99, 966 82 C 966 73, 966 65, 966 64 C 966 63, 964 62, 962 63M 782 523 C 766 524, 751 526, 749 527 C 748 528, 744 528, 739 529 C 734 530, 728 531, 725 532 C 722 533, 718 534, 716 534 C 713 534, 707 535, 703 535 C 691 537, 671 537, 661 536 C 656 535, 649 534, 646 534 C 642 534, 637 533, 635 532 C 632 532, 628 530, 625 530 C 622 529, 615 528, 610 527 C 592 523, 524 522, 511 525 C 500 527, 494 530, 489 535 C 479 543, 478 549, 481 574 C 485 604, 483 617, 475 633 C 466 648, 449 663, 437 667 C 429 669, 429 670, 427 677 C 426 684, 432 688, 448 693 C 451 694, 450 696, 446 702 C 434 714, 417 716, 372 707 C 348 702, 328 705, 315 714 C 258 754, 223 769, 201 764 C 187 760, 187 764, 201 781 C 218 800, 237 813, 257 820 C 281 827, 278 827, 307 827 L 334 827 347 824 C 380 815, 396 805, 429 774 C 446 758, 450 760, 446 783 C 445 790, 444 803, 443 812 C 442 821, 442 834, 441 842 C 439 866, 440 911, 443 923 C 447 943, 450 950, 458 958 C 469 969, 481 985, 487 996 C 488 998, 490 1002, 492 1005 C 501 1016, 502 1019, 517 1044 C 520 1051, 528 1069, 528 1071 C 528 1072, 529 1075, 531 1079 C 532 1083, 534 1089, 534 1093 C 535 1097, 536 1102, 537 1105 C 538 1108, 539 1115, 540 1120 C 541 1134, 546 1141, 552 1140 C 553 1139, 558 1135, 563 1129 C 582 1108, 595 1107, 623 1121 C 630 1124, 637 1127, 639 1127 C 641 1128, 644 1129, 646 1131 C 653 1136, 701 1136, 711 1131 C 714 1129, 722 1126, 728 1123 C 751 1112, 752 1112, 762 1112 C 776 1112, 788 1118, 798 1132 C 810 1148, 816 1142, 821 1107 C 824 1088, 830 1068, 838 1049 C 845 1033, 881 980, 897 961 C 913 941, 919 918, 919 875 C 919 863, 919 852, 920 850 C 921 848, 921 846, 919 843 C 919 841, 917 833, 917 826 C 915 799, 914 791, 912 783 C 910 771, 909 767, 912 765 C 915 762, 917 763, 929 774 C 960 804, 981 817, 1007 822 C 1010 823, 1015 825, 1018 825 C 1021 826, 1026 827, 1031 827 C 1036 827, 1042 827, 1044 828 C 1059 831, 1101 822, 1124 811 C 1132 807, 1158 783, 1164 772 C 1171 762, 1170 759, 1159 762 C 1142 767, 1112 758, 1081 737 C 1077 735, 1068 730, 1062 726 C 1056 722, 1049 718, 1047 716 C 1031 704, 1010 701, 981 708 C 952 714, 942 714, 924 708 C 910 703, 906 701, 903 698 C 900 692, 905 688, 919 688 C 925 688, 926 688, 928 686 C 932 682, 931 679, 922 671 C 900 654, 886 638, 882 628 C 881 625, 879 620, 878 618 C 874 610, 874 592, 877 576 C 884 546, 872 527, 842 524 C 830 523, 798 522, 782 523M 604 1136 C 591 1140, 581 1150, 569 1174 C 559 1191, 556 1220, 562 1234 C 569 1249, 579 1257, 600 1265 C 609 1268, 634 1268, 643 1265 C 665 1257, 691 1257, 719 1266 C 730 1269, 752 1267, 764 1263 C 793 1251, 803 1231, 798 1198 C 797 1190, 792 1176, 789 1172 C 787 1170, 786 1168, 786 1167 C 782 1157, 769 1143, 761 1139 C 750 1134, 749 1134, 726 1147 C 715 1153, 700 1158, 692 1159 C 672 1162, 646 1157, 636 1149 C 628 1142, 609 1134, 604 1136M 471 834 C 468 837, 468 839, 472 851 C 481 886, 494 901, 518 900 C 535 900, 538 898, 535 886 C 530 868, 513 848, 494 839 C 480 832, 474 831, 471 834M 872 836 C 854 838, 836 855, 825 877 C 821 887, 820 896, 822 899 C 827 904, 844 904, 856 900 C 871 894, 888 865, 888 846 C 888 835, 887 834, 872 836M 596 1187 C 594 1190, 591 1204, 591 1210 C 591 1225, 606 1237, 626 1237 C 638 1237, 640 1237, 641 1233 C 643 1228, 639 1224, 619 1213 C 609 1208, 607 1206, 606 1199 C 605 1194, 601 1186, 598 1185 C 598 1185, 596 1186, 596 1187M 758 1186 C 757 1187, 756 1188, 755 1190 C 754 1199, 747 1211, 744 1211 C 743 1211, 733 1216, 723 1223 C 718 1226, 716 1229, 717 1233 C 719 1236, 722 1237, 733 1237 C 748 1237, 760 1230, 765 1218 C 770 1209, 764 1183, 758 1186"/></svg>El Toro</p><p>¿Estás en un show? <a class="enlace" href="en-vivo.html">Pedí un tema</a></p></div>
+</div></footer>
+
+<script src="src/motor.js"></script>
+<script src="src/guitarra.js"></script>
+<script>
+(()=>{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],raiz=document.documentElement;
+const cab=$('.cab'),alto=()=>cab.classList.toggle('fija',scrollY>innerHeight*.5);addEventListener('scroll',alto,{passive:true});alto();
+const menu=$('.menu');$('.abre-menu').onclick=()=>menu.showModal();
+menu.addEventListener('click',e=>{if(e.target.closest('a,[data-cierra]'))menu.close();if(e.target.closest('[data-menu-contratar]')){menu.close();TORO.contratar()}});
+matchMedia('(min-width:861px) and (min-aspect-ratio:27/20)').addEventListener('change',e=>e.matches&&menu.open&&menu.close());
+$$('[data-red]').forEach(a=>a.href=TORO.redes[a.dataset.red]);
+
+/* cancionero: el título elegido cambia la imagen grande */
+const esc=$('.escena'),tit=$('.titulos');let vid=0;
+const elegir=i=>{const v=TORO.videos();if(!v[i])return;vid=i;[...tit.querySelectorAll(':scope>div')].forEach((d,k)=>d.classList.toggle('ya',k===i));esc.setAttribute('aria-label','Ver '+v[i].titulo);$$('img',esc).forEach((m,k)=>m.classList.toggle('ya',k===i))};
+const montar=()=>{$$('img',esc).forEach(m=>m.remove());TORO.videos().forEach(v=>{const m=new Image;m.alt='';m.decoding='async';m.src=v.img;m.style.objectPosition=v.pos||'';esc.prepend(m)});const ims=$$('img',esc).reverse();ims.forEach(m=>esc.insertBefore(m,$('.play',esc)));elegir(0)};
+tit.addEventListener('toro:lista',montar);
+const cual=e=>{const d=e.target.closest('.titulos>div');if(d)elegir($$('.titulos>div').indexOf(d))};tit.addEventListener('pointerover',cual);tit.addEventListener('focusin',cual);
+esc.onclick=()=>{GUITARRA.apagar();TORO.verVideo(TORO.videos()[vid])};
+
+document.addEventListener('toro:lista',e=>$$('[data-f=dia]',e.target).forEach(d=>d.textContent=+d.textContent));
+/* cuerdas */
+/* Seis cuerdas. Cada una suma cuatro modos de vibración; el movimiento se dibuja con barrido, como lo ve el ojo. */
+const QUIETO=matchMedia('(prefers-reduced-motion:reduce)').matches,TODAS=[];
+const GROSOR=[5,4.2,3.5,3.2,2.7,2.3],HZ=[7.5,8.6,9.8,11,12.4,14],MODOS=4;
+class Encordado{
+  constructor(cv,o){Object.assign(this,{cv,c:cv.getContext('2d'),g:1,fuerza:1,sombra:0,traste:()=>null,acorde:[0,0,2,2,1,0],...o});
+    this.host=o.host||cv.parentElement;this.q=Array.from({length:6},()=>new Float64Array(MODOS*2));this.viva=new Uint8Array(6);this.on=false;this.visto=false;this.t=0;
+    this.armar();TODAS.push(this);
+    new ResizeObserver(()=>{this.armar();this.pintar()}).observe(cv);
+    new IntersectionObserver(([e])=>{this.visto=e.isIntersecting;if(this.visto)this.andar()}).observe(cv);
+    let a=null;const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+    this.host.addEventListener('pointermove',e=>{const b=pos(e);if(a&&(e.pointerType==='mouse'||e.buttons)){const v=Math.hypot(b[0]-a[0],b[1]-a[1]);if(v<320)this.cruzar(a,b,Math.min(1,.38+v/70))}a=b},{passive:true});
+    this.host.addEventListener('pointerleave',()=>a=null);this.host.addEventListener('pointercancel',()=>a=null);
+    this.host.addEventListener('pointerdown',e=>{a=pos(e);if(e.target.closest('a,button'))return;let m=null;
+      this.L.forEach((l,k)=>{const[d,s]=this.lado(l,a);if(s>0&&s<1&&Math.abs(d)<20&&(!m||Math.abs(d)<m[0]))m=[Math.abs(d),k,s]});if(m)this.pulsar(m[1],m[2],.8)},{passive:true});
+  }
+  lado(l,p){const dx=p[0]-l.x,dy=p[1]-l.y;return[dx*l.nx+dy*l.ny,(dx*l.tx+dy*l.ty)/l.len]}
+  cruzar(a,b,f){this.L.forEach((l,k)=>{const[d0,s0]=this.lado(l,a),[d1,s1]=this.lado(l,b);if(d0*d1<0||(d1===0&&d0!==0)){const s=s0+(s1-s0)*d0/(d0-d1);if(s>0&&s<1)this.pulsar(k,s,f*Math.sign(d1-d0))}})}
+  armar(){const cv=this.cv,W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);this.W=W;this.H=H;this.L=[];if(!W||!H)return;
+    if(cv.width!==Math.round(W*dpr))cv.width=Math.round(W*dpr);if(cv.height!==Math.round(H*dpr))cv.height=Math.round(H*dpr);this.dpr=dpr;
+    const r=this.trazar(W,H);this.esc=r.g||1;
+    this.L=r.cuerdas.map(([x,y,X,Y],k)=>{const len=Math.hypot(X-x,Y-y),tx=(X-x)/len,ty=(Y-y)/len,w=GROSOR[k]*this.esc,c=this.c;
+      const gr=(e,m)=>{const g=c.createLinearGradient(x,y,X,Y);(r.luz||[[0,.55],[.5,1],[1,.6]]).forEach(([p,a])=>g.addColorStop(p,`rgba(${e},${(a*m).toFixed(3)})`));return g};
+      const T=k<3?[['26,17,11',1,1,0],['128,104,76',.98,.8,-.02],['206,184,148',.95,.42,-.1],['255,246,226',.95,.15,-.2]]:[['44,27,15',.85,1.12,.04],['196,170,130',.9,.8,-.02],['250,238,214',.95,.34,-.14]];
+      return{x,y,len,tx,ty,nx:-ty,ny:tx,w,capas:T.map(([e,m,a,o])=>({s:gr(e,m),a:w*a,o:w*o})),espira:k<3}})}
+  pulsar(k,s,f,sonar=true){if(!this.L[k])return;s=Math.max(.07,Math.min(.93,s));
+    if(sonar){const t=this.traste(s);GUITARRA.cuerda(k,t==null?this.acorde[k]:t,Math.min(1,Math.abs(f)))}
+    if(QUIETO)return;const h=f*this.fuerza*(8.5-k*.7)*Math.min(1.5,.6+this.L[k].len/1600),q=this.q[k];
+    for(let n=1;n<=MODOS;n++){const i=(n-1)*2;q[i]=q[i]*.35+2*h*Math.sin(n*Math.PI*s)/(n*n*Math.PI*Math.PI*s*(1-s))*.62;q[i+1]*=.35}
+    this.viva[k]=1;this.andar()}
+  rasguear(ac){(GUITARRA.activa?GUITARRA.rasguear(ac):[0,1,2,3,4,5].map(n=>({n,ms:n*26}))).forEach(({n,ms})=>setTimeout(()=>this.pulsar(n,.6,.95,false),ms))}
+  andar(){if(this.on||!this.visto||QUIETO||!this.viva.some(x=>x))return;this.on=true;this.t=performance.now();requestAnimationFrame(t=>this.cuadro(t))}
+  cuadro(t){if(!this.visto){this.on=false;return}const dt=Math.min(.04,Math.max(.001,(t-this.t)/1000));this.t=t;
+    for(let k=0;k<6;k++){if(!this.viva[k])continue;const q=this.q[k];let m=0;
+      for(let n=1;n<=MODOS;n++){const i=(n-1)*2,w=2*Math.PI*HZ[k]*n*dt,d=Math.exp(-(.75+k*.12+1.1*(n*n-1)*.5)*dt),a=q[i],b=q[i+1],c=Math.cos(w),s=Math.sin(w);q[i]=(a*c-b*s)*d;q[i+1]=(a*s+b*c)*d;m+=Math.hypot(q[i],q[i+1])}
+      if(m<.12){this.viva[k]=0;q.fill(0)}}
+    this.pintar(dt);if(this.viva.some(x=>x))requestAnimationFrame(t=>this.cuadro(t));else{this.on=false;this.pintar()}}
+  camino(l,k,atras,o){const c=this.c,q=this.q[k];c.beginPath();
+    if(!this.viva[k]){c.moveTo(l.x+l.nx*o,l.y+l.ny*o);c.lineTo(l.x+l.tx*l.len+l.nx*o,l.y+l.ty*l.len+l.ny*o);return}
+    const A=[];for(let n=1;n<=MODOS;n++){const i=(n-1)*2,w=-2*Math.PI*HZ[k]*n*atras;A.push(q[i]*Math.cos(w)-q[i+1]*Math.sin(w))}
+    const N=44;for(let j=0;j<=N;j++){const s=j/N;let u=o;for(let n=0;n<MODOS;n++)u+=A[n]*SEN[n][j];const x=l.x+l.tx*l.len*s+l.nx*u,y=l.y+l.ty*l.len*s+l.ny*u;j?c.lineTo(x,y):c.moveTo(x,y)}}
+  pintar(dt=.016){const{c,W,H,dpr}=this;if(!W||!H)return;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);c.lineJoin='round';
+    this.L.forEach((l,k)=>{const q=this.q[k];let amp=0;for(let n=0;n<MODOS;n++)amp+=Math.hypot(q[n*2],q[n*2+1]);const mov=amp>1;
+      if(this.sombra){c.save();c.translate(this.sombra*.35,this.sombra);this.camino(l,k,0,0);for(const[m,a]of[[4.2,.05],[2.6,.07],[1.2,.13]]){c.strokeStyle=`rgba(10,5,2,${a*(this.peso||1)})`;c.lineWidth=l.w*m;c.stroke()}c.restore()}
+      const P=mov?[.75,.5,.25,0]:[0];
+      P.forEach((p,i)=>{c.globalAlpha=mov?.3+.16*i:1;for(const e of l.capas){this.camino(l,k,p*Math.min(dt,.02),e.o);c.strokeStyle=e.s;c.lineWidth=Math.max(.6,e.a);c.stroke()}
+        if(l.espira&&i===P.length-1&&amp<4){c.setLineDash([.9,1.25]);this.camino(l,k,0,0);c.strokeStyle='rgba(22,12,6,.36)';c.lineWidth=l.w*.92;c.stroke();c.setLineDash([])}});c.globalAlpha=1})}
+}
+const SEN=Array.from({length:MODOS},(_,n)=>Float64Array.from({length:45},(_,j)=>Math.sin((n+1)*Math.PI*j/44)));
+
+const chico=()=>matchMedia('(max-width:860px),(max-aspect-ratio:27/20)').matches,dentro=(cv,e)=>{const a=cv.getBoundingClientRect(),b=e.getBoundingClientRect();return{x:b.left-a.left,y:b.top-a.top,w:b.width,h:b.height}};
+const banda=(W,y,s,Y,S)=>[0,1,2,3,4,5].map(k=>[-20,y+s*k,W+20,Y+S*k]);
+const cm=$('#c-mastil');const mastil=new Encordado(cm,{sombra:6,trazar(W,H){const p=dentro(cm,$('.palo'));this.vert=chico();
+    if(this.vert){const m=15,s=(p.w-m*2)/5;return{g:.82,cuerdas:[0,1,2,3,4,5].map(k=>[m+s*k,-10,m+s*k,p.h+10]),luz:[[0,.95],[1,.95]]}}
+    const m=p.h*.1,s=(p.h-m*2)/5;return{g:Math.max(1,W/1440),cuerdas:banda(W,m,s,m,s),luz:[[0,.6],[.3,1],[.75,1],[1,.6]]}},
+  traste(s){return this.vert?Math.min(8,5+Math.floor(s*4)):Math.max(4,Math.min(9,5+Math.floor((s-.05)/.9*4)))}});
+
+const estado=()=>{const a=GUITARRA.activa;raiz.classList.toggle('sonando',a);$$('[data-tocar]').forEach(b=>{b.setAttribute('aria-pressed',a);$('span',b).textContent=a?'Apagar el sonido':'Tocar las cuerdas'})};
+addEventListener('guitarra',estado);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tocar]');if(t){if(GUITARRA.activa)GUITARRA.apagar();else{GUITARRA.activar();mastil.rasguear('Am')}}
+  if(e.target.closest('[data-abre],[data-red],[data-contratar]'))GUITARRA.apagar()},true);
+/* el sonido es del diapasón: si deja de verse, se apaga */
+new IntersectionObserver(([e])=>{if(!e.isIntersecting&&GUITARRA.activa)GUITARRA.apagar()}).observe($('#fechas'));
+const reubicar=()=>{mastil.armar();mastil.pintar()};
+TORO.on(()=>{$('.mastil').classList.toggle('sin',!TORO.shows().length);setTimeout(reubicar)});
+document.fonts?.ready.then(reubicar);addEventListener('load',reubicar);
+})();
+</script>
+</body>
+</html>

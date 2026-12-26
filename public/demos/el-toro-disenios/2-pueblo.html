@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Toro Gabriel Romero, folklore argentino</title>
+<meta name="description" content="Gabriel Romero, El Toro. Autor, compositor e intérprete de folklore argentino. Videos, disco Pueblo, próximas fechas y contratación de shows.">
+<meta name="theme-color" content="#1d343d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rosario:wght@400..600&family=Truculenta:opsz,wdth,wght@12..72,75..125,900&display=swap">
+<link rel="stylesheet" href="src/motor.css">
+<style>
+:root{
+ --tinta:#1d343d;--tinta-2:#162a32;--hueso:#ebe6da;--tierra:#b94e2a;--tierra-luz:#e58a5f;
+ --mu:#b3bfbd;--linea:rgb(235 230 218/.2);--linea-p:rgb(22 42 50/.24);--mu-p:#46585c;
+ --display:'Truculenta','League Gothic','Arial Narrow',sans-serif;--texto:'Rosario','Trebuchet MS',sans-serif;
+ --g:max(20px,4.45vw);--alto-nav:72px;--aire:clamp(76px,8.6vw,190px);--c:6;--cf:7;--m:1;
+ --td-bg:#162a32;--td-ink:#ebe6da;--td-mu:#b3bfbd;--td-line:rgb(235 230 218/.24);--td-acc:#b94e2a;--td-acc-ink:#fff;--td-display:var(--display);--td-body:var(--texto);--td-r:0px;
+}
+html{font-size:17px;scroll-behavior:smooth;scroll-padding-top:var(--alto-nav);-webkit-text-size-adjust:100%}
+@media(min-width:1800px){html{font-size:20px}:root{--c:8;--cf:9;--alto-nav:84px}}
+@media(min-width:2400px){html{font-size:25px}:root{--c:10;--cf:12;--alto-nav:104px}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--tinta);color:var(--hueso);font:400 1rem/1.5 var(--texto);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.td button{text-align:center}.td-g{font-variant-numeric:lining-nums tabular-nums!important}
+a{color:inherit}:focus-visible{outline:2px solid var(--tierra-luz);outline-offset:3px}
+[data-ancho]{padding-inline:var(--g)}
+.d,.td-h{font-family:var(--display);font-weight:900;font-stretch:75%;text-transform:uppercase;line-height:.86;font-kerning:normal}
+.td-h{font-size:clamp(34px,4.4vw,50px)!important;line-height:.95!important}
+h2.d{font-size:clamp(60px,6vw,158px)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.5rem;font-weight:600;font-size:1.06rem;line-height:1;white-space:nowrap;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.bt-1{background:var(--tierra);color:#fff}.bt-1:hover{background:#a24121}
+.bt-2{border:1px solid rgb(235 230 218/.45)}.bt-2:hover{background:var(--hueso);color:var(--tinta-2);border-color:var(--hueso)}
+.hero h1,.pq h2,.lineas *{font-variation-settings:'opsz' 72}
+.hero h1,.pq h2{-webkit-text-stroke:1px currentColor}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:20;background:var(--tinta)}
+.nav{height:var(--alto-nav);display:flex;align-items:center;gap:2.1rem}
+.marca{display:flex;align-items:center;gap:.7rem;margin-right:auto;text-decoration:none;min-height:44px;font-size:1.75rem}
+.marca [data-toro] svg{display:block;width:2.3rem;height:auto}
+.nav nav{display:flex;gap:2.1rem}.nav nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;background:linear-gradient(var(--tierra-luz),var(--tierra-luz)) 0 calc(50% + .85em)/0 2px no-repeat;transition:background-size .25s}
+.nav nav a:hover{background-size:100% 2px}
+.nav .bt{min-height:46px;font-size:1rem;padding:0 1.2rem}
+.abre{display:none}
+#menu{display:none}
+
+/* portada: afiche a dos tintas sobre papel */
+.hero{--n:min((100svh - var(--alto-nav) - 58px - 9.9rem)/.95,31vw);background:var(--hueso);color:var(--tinta-2);position:relative;height:calc(var(--n)*.95 + 9.9rem);min-height:500px;display:flex;flex-direction:column;overflow:clip}
+.ficha{display:flex;justify-content:space-between;align-items:center;gap:2rem;min-height:2.9rem;border-bottom:2px solid var(--tinta-2);line-height:1.25}
+.ficha p{font-size:1.06rem}
+.prox button{min-height:44px;display:flex;align-items:center;gap:.5em;line-height:1.25}
+.prox b{font-weight:600;margin-right:.3em}.prox .sem::first-letter{text-transform:uppercase}
+.prox i{font-style:normal;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;margin-left:.4em}
+.prox button:hover i{color:var(--tierra)}
+.hero h1{margin-top:clamp(14px,2.2svh,30px)}
+.hero h1 .a{font-size:var(--n);line-height:.73;display:flex;justify-content:space-between;margin-inline:-.012em -.004em}
+.hero h1 .b{display:block;font-size:calc(var(--n)*.2935);line-height:.73;width:calc(var(--n)*1.305);margin:.16em 0 0 auto;white-space:nowrap}
+.hero .acc{width:calc(var(--n)*1.305);margin:auto 0 clamp(14px,2svh,30px) auto;display:flex;gap:12px;position:relative;z-index:2}
+.hero .bt{flex:1}.hero .bt-2{border-color:var(--tinta-2);background:var(--hueso)}.hero .bt-2:hover{background:var(--tinta-2);color:var(--hueso)}
+.cantor{position:absolute;bottom:0;left:calc(50% - var(--n)*.405);height:min(100% - 3.5rem,(100vw - 2*var(--g))*.77 - var(--n)*1.25);aspect-ratio:1728/1432;transform:translateX(-47.7%);pointer-events:none}
+.cantor img{width:100%;height:100%}
+
+/* mástil: guarda + cuerdas, en vertical y en horizontal */
+.mastil{position:relative}.mastil canvas{display:block;width:100%}
+.mastil .cuerdas{position:absolute;inset:0;height:100%;touch-action:pan-y;cursor:pointer}
+/* la guarda sola, quieta, como orillo impreso del afiche */
+.franja{height:calc(var(--c)*9.5px);background:var(--tinta) 50% 50% repeat-x}
+.son{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;line-height:1.2;font-weight:600}
+.son svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+.son .no{display:block}.son .si{display:none}.son[aria-pressed=true] .no{display:none}.son[aria-pressed=true] .si{display:block}
+
+/* videos */
+.videos{padding-block:clamp(36px,5.2svh,110px) var(--aire)}
+.vg{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:clamp(28px,3.3vw,84px);margin-top:clamp(24px,2vw,52px)}
+.vd button{display:block;width:100%}.vd .f,.vl .f{overflow:hidden;background:#0f1e24}
+.vd .f{aspect-ratio:16/9}.f img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}button:hover .f img{transform:scale(1.025)}
+.vd .p{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:1.1rem;margin-top:1.1rem}
+.play{width:3.7rem;height:3.7rem;background:var(--tierra);display:grid;place-items:center;transition:background .2s}.play svg{width:1.35rem;fill:#fff}
+button:hover .play{background:#a24121}
+.vd h3{font-size:clamp(38px,3.7vw,94px)}.vd .p span{display:block;color:var(--mu);line-height:1.2}
+.vl{display:grid;grid-auto-rows:1fr;border-bottom:1px solid var(--linea)}
+.vl button{width:100%;display:grid;grid-template-columns:clamp(100px,7vw,190px) 1fr;gap:1rem;align-items:center;border-top:1px solid var(--linea);padding-block:.4rem}
+.vl .f{aspect-ratio:16/9}.vl h3{font-size:clamp(24px,1.78vw,44px);line-height:.95;transition:color .2s}.vl span{color:var(--mu);font-size:.94rem;line-height:1.25;display:block;margin-top:.25em}
+.vl button:hover h3{color:var(--tierra-luz)}
+
+@media(min-width:1181px){.vd button{height:100%}.vd .f{aspect-ratio:auto;height:100%;min-height:clamp(380px,100svh - var(--alto-nav) - 192px,34vw)}}
+@media(min-width:821px){
+ .vd button{position:relative}
+ .vd .p{position:absolute;inset:auto 0 0;margin:0;padding:clamp(70px,8vw,190px) clamp(18px,1.7vw,44px) clamp(18px,1.7vw,44px);background:linear-gradient(transparent,rgb(16 31 37/.92) 82%)}
+ .vd .p span{color:var(--hueso)}
+}
+
+/* disco */
+.disco{background:var(--tinta-2);padding-block:clamp(40px,3.2vw,84px) var(--aire)}
+.pq{container-type:inline-size}
+.pq h2{font-size:31.2cqw;font-stretch:125%;line-height:.74;white-space:nowrap;margin-left:-.01em}
+.dg{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:clamp(28px,3.3vw,84px);margin-top:clamp(26px,2.4vw,60px)}
+.dg figure{margin:0;display:flex;flex-direction:column}.dg figure div{flex:1;position:relative;overflow:hidden;min-height:340px}
+.dg figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.dg .med{position:absolute;inset:auto auto 0 0;width:min(23%,260px);height:auto;aspect-ratio:1/1.12;object-position:50% 0;border:solid var(--tinta-2);border-width:.6rem .6rem 0 0}
+.dg figcaption{color:var(--mu);padding-top:.8rem;line-height:1.3}
+.temas button{display:flex;align-items:center;gap:1rem;width:100%;min-height:clamp(56px,3.95vw,104px);border-top:1px solid var(--linea);transition:color .2s}.temas button:last-child{border-bottom:1px solid var(--linea)}
+.temas svg{width:1.05rem;flex:none;fill:var(--tierra-luz)}
+.temas h3{font-size:clamp(28px,2.3vw,58px);line-height:.92}.temas span{color:var(--mu);line-height:1.2;padding-top:.35em}
+.temas button:hover{color:var(--tierra-luz)}
+
+/* fechas */
+.fechas{background:var(--hueso);color:var(--tinta-2);padding-block:clamp(56px,4.6vw,116px) var(--aire)}
+.fc{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(28px,2.6vw,60px)}
+.fechas h2{font-size:clamp(60px,7vw,184px);line-height:.84}
+.tocar{text-align:right}.tocar p{color:var(--mu-p);margin-bottom:.7rem}
+.son.grande{border:2px solid var(--tinta-2);padding:0 1.1rem;min-height:54px;transition:background .2s,color .2s}.son.grande:hover,.son.grande[aria-pressed=true]{background:var(--tinta-2);color:var(--hueso)}
+.afiche{position:relative;--dia:clamp(300px,27vw,700px);--tira:calc(var(--cf)*25px);--fila:calc(var(--cf)*24px*var(--m))}
+.afiche .mastil{position:absolute;z-index:2;top:calc(var(--cf)*-24px);bottom:calc(var(--aire)*-1);left:var(--dia);width:var(--tira)}.afiche .mastil canvas{height:100%}
+.fila{position:relative;display:grid;grid-template-columns:var(--dia) var(--tira) minmax(0,1fr) auto;height:var(--fila);align-items:center}
+.fila::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--tinta-2) calc(var(--dia) - 24px),transparent 0 calc(var(--dia) + var(--tira) + 24px),var(--tinta-2) 0)}
+.fila:last-of-type::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,var(--tinta-2) calc(var(--dia) - 24px),transparent 0 calc(var(--dia) + var(--tira) + 24px),var(--tinta-2) 0)}
+.cuando{display:flex;align-items:center;gap:1rem}
+.cuando time{font-size:calc(var(--cf)*27px);line-height:.72;font-variant-numeric:lining-nums;min-width:.74em}
+.cuando div{font-size:1.1rem;line-height:1.25}.cuando div::first-letter{text-transform:uppercase}.cuando b{display:block;font-size:clamp(28px,2.5vw,62px);line-height:.95}
+.lugar{grid-column:3;padding-left:clamp(24px,2.8vw,70px)}
+.lugar h3{font-size:clamp(28px,3.35vw,86px);line-height:.92;text-wrap:balance}.lugar p{margin-top:.45em;line-height:1.3;color:var(--mu-p)}
+.fila .bt{border:1px solid var(--tinta-2)}.fila .bt::after{content:"";position:absolute;inset:0}
+.fila:hover .bt{background:var(--tierra);border-color:var(--tierra);color:#fff}
+.lugar i{font-style:normal}
+.vacio{border-block:2px solid var(--tinta-2);padding-block:clamp(36px,5vw,110px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.vacio h3{font-size:clamp(44px,6vw,150px);max-width:9em}
+
+/* quien es */
+.quien{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);column-gap:clamp(32px,4.4vw,110px);align-items:center}
+.quien .foto{margin-left:calc(var(--g)*-1);align-self:stretch;min-height:clamp(560px,46vw,1180px);position:relative;overflow:hidden}
+.quien .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% 50%}
+.quien .t{padding-block:clamp(56px,5vw,120px)}
+.quien h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.quien blockquote{margin:0 0 1.7rem;font-size:clamp(50px,5vw,132px);line-height:.86;text-wrap:balance}
+.quien p{color:var(--mu)}.quien p+p{margin-top:.8em}.quien p{max-width:34em}
+
+/* contratar: un afiche de líneas al mismo ancho; el botón cierra la última */
+.contratar{background:var(--tinta-2);--pad:clamp(30px,5svh,90px);padding-block:var(--pad)}
+.cg{display:grid;grid-template-columns:clamp(470px,100svh - var(--alto-nav) - 2*var(--pad),50vw) minmax(0,1fr);column-gap:clamp(32px,4.4vw,110px)}
+.cartel{container-type:inline-size;-webkit-text-stroke:1px currentColor}
+.lineas{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;row-gap:2.7cqw;line-height:.73;white-space:nowrap}
+.lineas h2,.lineas li{line-height:.73}
+.lineas h2{flex:0 0 100%;font-size:14.05cqw;margin-top:2.3cqw;color:var(--mu)}
+.lineas ul{display:contents}
+.lineas li{font-size:17.1cqw}.lineas li:nth-child(-n+2){margin-top:1.3cqw}
+.lineas li:nth-child(3){flex:0 0 100%;font-size:25.5cqw;margin-top:3.4cqw}
+.lineas li:nth-child(4){flex:0 0 100%;font-size:34.3cqw}
+.lineas li:nth-child(5){font-size:21.7cqw}
+.lineas .bt{width:36.5cqw;padding:0;min-height:44px;font:900 6.4cqw/1 var(--display);font-stretch:75%;text-transform:uppercase;-webkit-text-stroke:0}
+.cg .foto{position:relative;overflow:hidden}.cg .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+
+/* pie */
+footer{background:var(--tinta)}
+.pie{display:grid;grid-template-columns:1fr auto auto;column-gap:clamp(36px,5vw,130px);align-items:end;padding-block:clamp(44px,4.4vw,116px) clamp(20px,1.8vw,48px)}
+.firma{display:flex;align-items:center;gap:1.4rem}.firma [data-toro] svg{display:block;width:clamp(72px,9.4vw,250px);height:auto}
+.firma .n{font-size:clamp(46px,6.4vw,170px);line-height:.84}
+.pie a{text-decoration:none;min-height:44px;display:flex;align-items:center}.pie a:hover{color:var(--tierra-luz)}
+.pie nav{display:grid;grid-template-columns:auto auto;column-gap:2.4rem}
+.pie .v{grid-column:1/-1;border-top:1px solid var(--linea);margin-top:clamp(20px,2.4vw,64px);padding-top:.6rem}.pie .v u{text-underline-offset:.25em;text-decoration-thickness:1px}
+
+@media(max-width:1180px) and (min-width:821px){.fila .bt{position:absolute;inset:0;width:100%;height:100%;opacity:0}.fila .bt:focus-visible{opacity:1;background:none;color:transparent;border:0}.vg{grid-template-columns:1fr}.vl{grid-template-columns:1fr 1fr;column-gap:32px}}
+@media(max-width:820px){
+ :root{--alto-nav:64px;--c:5;--cf:3;--m:2}
+ .nav nav,.nav .bt{display:none}
+ .abre{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:600}
+ .abre i{width:22px;height:10px;border-block:2px solid;transition:height .2s}.abre[aria-expanded=true] i{height:2px;border-bottom:0}
+ #menu{position:fixed;inset:var(--alto-nav) 0 0;z-index:19;background:var(--tinta);display:flex;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;overflow:auto}
+ #menu.ab{visibility:visible;opacity:1}
+ #menu .l{flex:1;display:flex;flex-direction:column;padding:14px 20px 26px}
+ #menu .l a{font-size:clamp(52px,17vw,76px);text-decoration:none;padding-block:.16em .1em;line-height:.8}
+ #menu .l .bt{margin-top:auto;justify-content:center;flex:none}
+
+ .hero{display:flex;height:auto;min-height:0;--n:calc((100vw - 2*var(--g))/2.03)}
+ .ficha{display:contents}.ficha p{order:-2;padding:13px 0 11px;border-bottom:2px solid;font-size:1rem;line-height:1.3;text-wrap:balance}
+ .hero h1{order:-1;margin-top:16px}.hero h1 .a{justify-content:flex-start;gap:.165em}.hero h1 .b{width:auto;font-size:calc(var(--n)*.4565);margin:.17em 0 0 -.012em}
+ .cantor{position:relative;left:auto;bottom:auto;transform:none;height:auto;width:101vw;margin:-16px 0 0 calc(var(--g)*-1 - 5vw)}
+ .hero .acc{width:auto;margin:0;padding-block:16px 18px;border-top:2px solid var(--tinta-2);margin-inline:calc(var(--g)*-1);padding-inline:var(--g);background:var(--hueso)}.hero .bt{padding:0 .6rem}
+ .prox{padding-block:8px 10px}
+ .vg{grid-template-columns:minmax(0,1fr);gap:26px}
+ .vd .f{margin-inline:calc(var(--g)*-1)}
+ .dg{grid-template-columns:minmax(0,1fr);row-gap:22px}.dg figure div{flex:none;min-height:0;aspect-ratio:1.42;margin-inline:calc(var(--g)*-1)}
+ .temas span{font-size:.94rem;margin-left:auto;text-align:right;max-width:8em;padding:0}
+ .pq h2{font-size:51.8cqw;font-stretch:75%}
+ .fc{flex-direction:column;align-items:stretch;gap:16px;margin-bottom:104px}.tocar{display:flex;justify-content:space-between;align-items:center;text-align:left}.tocar p{margin:0}.son.grande{padding:0 .9rem;min-height:48px}
+ .lugar p i{display:none}.lugar .h{display:block}
+ .afiche{--dia:94px;--tira:75px}
+ .fila{grid-template-columns:var(--dia) var(--tira) minmax(0,1fr)}
+ .fila::before,.fila:last-of-type::after{background:linear-gradient(90deg,var(--tinta-2) calc(var(--dia) - 10px),transparent 0 calc(var(--dia) + var(--tira) + 10px),var(--tinta-2) 0)}
+ .cuando{flex-direction:column;align-items:flex-start;gap:10px}.cuando time{font-size:106px;margin-left:-3px}
+ .cuando div{font-size:.88rem;display:flex;gap:.3em;align-items:baseline;line-height:1}.cuando b{font-size:21px}
+ .lugar{padding-left:16px}.lugar h3{font-size:28px}.lugar p{font-size:.94rem}
+ .fila .bt{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+ .fila .bt:focus-visible{opacity:1;background:none;color:transparent;border:0}
+ .quien{grid-template-columns:minmax(0,1fr)}
+ .quien .foto{margin-right:calc(var(--g)*-1);min-height:0;aspect-ratio:1/1.06}.quien .foto img{object-position:46% 50%}
+ .quien .t{padding-block:36px var(--aire)}
+ .contratar{--pad:56px}.cg{grid-template-columns:minmax(0,1fr);row-gap:28px}.cg .foto{aspect-ratio:1/1.02}.cg .foto img{object-position:33% 50%}
+ .pie{grid-template-columns:1fr auto;row-gap:22px;align-items:start}.firma{grid-column:1/-1}.pie .v{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav" data-ancho>
+  <a class="marca d" href="#inicio"><span data-toro></span>El Toro</a>
+  <nav aria-label="Principal"><a href="#disco">Música</a><a href="#videos">Videos</a><a href="#fechas">Fechas</a><a href="#quien">Quién es</a></nav>
+  <button class="bt bt-1" data-contratar>Contratar show</button>
+  <button class="abre" aria-expanded="false" aria-controls="menu"><span>Menú</span><i></i></button>
+ </div>
+</header>
+<div id="menu"><div class="l"><a class="d" href="#disco">Música</a><a class="d" href="#videos">Videos</a><a class="d" href="#fechas">Fechas</a><a class="d" href="#quien">Quién es</a><button class="bt bt-1" data-contratar>Contratar show</button></div></div>
+
+<main id="inicio">
+<section class="hero" data-ancho>
+ <div class="ficha"><p>Folklore argentino. Autor, compositor e intérprete.</p>
+  <div class="prox" data-si="shows"><div data-lista="shows" data-max="1"><template><button data-abre="show"><span><b>Próxima fecha</b> <span class="sem" data-f="semanaCorta"></span> <span data-f="dia"></span> <span data-f="mes"></span>, <span data-f="lugar"></span> <i>Ver</i></span></button></template></div></div>
+ </div>
+ <h1 class="d"><span class="a"><span>El</span> <span>Toro</span></span> <span class="b">Gabriel Romero</span></h1>
+ <div class="cantor"><img src="img/c2-escenario.webp" width="1728" height="1432" alt="Gabriel Romero cantando en vivo con su guitarra, impreso a dos tintas" fetchpriority="high"></div>
+ <div class="acc"><button class="bt bt-1" data-contratar>Contratar show</button><a class="bt bt-2" href="#fechas">Próximas fechas</a></div>
+</section>
+<div class="franja" aria-hidden="true"></div>
+
+<section class="videos" id="videos" data-ancho>
+ <h2 class="d">Videos</h2>
+ <div class="vg">
+  <div class="vd" data-lista="videos" data-max="1"><template><button data-abre="video"><div class="f"><img data-f="img" alt="" width="1494" height="837"></div><div class="p"><i class="play"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 0l18 11L1 22z"/></svg></i><div><h3 class="d" data-f="titulo"></h3><span data-f="detalle"></span></div></div></button></template></div>
+  <div class="vl" data-lista="videos" data-desde="1" data-max="6"><template><button data-abre="video"><div class="f"><img data-f="img" alt="" loading="lazy" width="320" height="180"></div><div><h3 class="d" data-f="titulo"></h3><span data-f="detalle"></span></div></button></template></div>
+ </div>
+</section>
+
+<section class="disco" id="disco" data-ancho>
+ <div class="pq"><h2 class="d">Pueblo</h2></div>
+ <div class="dg">
+ <figure><div><img src="img/estudio-abrazo.webp" width="1590" height="888" loading="lazy" alt="Gabriel y Rubén Ehizaguirre riendo frente al micrófono del estudio, con luz roja"><img class="med" src="img/medalla-cerca.webp" width="1344" height="690" loading="lazy" alt="La medalla de metal con el toro"></div><figcaption>Con Rubén Ehizaguirre, grabando “Para enamorar”.</figcaption></figure>
+ <div class="temas" data-lista="temas"><template><button data-abre="video"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 0l18 11L1 22z"/></svg><h3 class="d" data-f="titulo"></h3><span data-f="detalle"></span></button></template></div>
+ </div>
+</section>
+
+<section class="fechas" id="fechas" data-ancho>
+ <div class="fc"><h2 class="d">Próximas<br>fechas</h2><div class="tocar" data-si="shows"><p>Fechas de ejemplo</p><button class="son grande" data-sonido aria-pressed="false" aria-label="Sonido de la guitarra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/><path class="si" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><span data-txt>Tocar con sonido</span></button></div></div>
+ <div class="afiche" data-si="shows">
+  <div class="mastil" data-mastil="v" data-clavijero aria-hidden="true"><canvas></canvas><canvas class="cuerdas"></canvas></div>
+  <div data-lista="shows" data-max="4"><template><article class="fila"><div class="cuando"><time class="d" data-f="dia"></time><div><b class="d" data-f="mes"></b><span data-f="semana"></span></div></div><div class="lugar"><h3 class="d" data-f="lugar"></h3><p><span data-f="ciudad"></span><i>, </i><span class="h"><span data-f="hora"></span>&nbsp;h</span></p></div><button class="bt" data-abre="show">Ver show</button></article></template></div>
+ </div>
+ <div class="vacio" data-no="shows" hidden><h3 class="d">Llevá El Toro a tu evento</h3><button class="bt bt-1" data-contratar>Contratar show</button></div>
+</section>
+
+<section class="quien" id="quien" data-ancho>
+ <div class="foto"><img src="img/patio-retrato.webp" width="1494" height="837" loading="lazy" alt="Gabriel Romero con boina y su poncho de guarda pampa al hombro, en un patio de ladrillo"></div>
+ <div class="t">
+  <h2 class="d">Quién es</h2>
+  <blockquote class="d">“Peleando para que no se pierdan nuestras costumbres”</blockquote>
+  <p>Gabriel Romero es autor, compositor e intérprete de folklore argentino. Viene de las sierras, empuñando la guitarra en defensa de lo nuestro.</p>
+  <p>En su disco Pueblo canta con Rubén Ehizaguirre en “Para enamorar” y con Canto 4 en “Siga siga manyineando”.</p>
+ </div>
+</section>
+
+<section class="contratar" id="contratar" data-ancho>
+ <div class="cg">
+  <div class="cartel"><div class="lineas"><h2 class="d">Llevá El Toro a tu evento</h2>
+   <ul class="d" role="list"><li class="d">Fiestas</li><li class="d">Casamientos</li><li class="d">Peñas y bares</li><li class="d">Festivales</li><li class="d">Empresas</li></ul>
+   <button class="bt bt-1" data-contratar>Contratar show</button></div></div>
+  <div class="foto"><img src="img/canta.webp" width="1590" height="888" loading="lazy" alt="El Toro cantando con los ojos cerrados y la mano en el pecho, con el poncho al hombro"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="pie" data-ancho>
+  <div class="firma"><span data-toro></span><p class="n d">El Toro<br>Gabriel Romero</p></div>
+  <nav aria-label="Pie"><a href="#disco">Música</a><a href="#videos">Videos</a><a href="#fechas">Fechas</a><a href="#quien">Quién es</a></nav>
+  <div class="r"><a data-red="youtube" href="https://www.youtube.com/@eltorogabrielromero" target="_blank" rel="noopener">YouTube</a><a data-red="instagram" href="https://www.instagram.com/eltorogabrielromero" target="_blank" rel="noopener">Instagram</a></div>
+  <p class="v"><a href="en-vivo.html"><span>¿Estás en un show? <u>Pedí un tema</u></span></a></p>
+ </div>
+</footer>
+
+<script src="src/motor.js"></script>
+<script src="src/guitarra.js"></script>
+<script>
+(()=>{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion:reduce)');
+$$('[data-red]').forEach(a=>a.href=TORO.redes[a.dataset.red]);
+
+/* menú */
+const bm=$('.abre'),menu=$('#menu'),ver=v=>{menu.classList.toggle('ab',v);bm.setAttribute('aria-expanded',v);bm.firstElementChild.textContent=v?'Cerrar':'Menú';document.documentElement.style.overflow=v?'hidden':''};
+bm.onclick=()=>ver(!menu.classList.contains('ab'));
+menu.addEventListener('click',e=>{if(e.target.closest('a,button'))ver(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('ab')){ver(false);bm.focus()}});
+matchMedia('(min-width:821px)').addEventListener('change',e=>e.matches&&ver(false));
+
+/* ---- el mástil ----
+   La guarda está leída del poncho: columna de rombos escalonados con centro y, a cada lado, una greca que se abre
+   y se corta a la altura del centro, y se junta entre rombo y rombo. 18 hilos por 24 pasadas.
+   Se teje al bajar, entre las seis cuerdas. Cada 24 pasadas hay un traste. */
+const PX=18,PY=24,ANCHO=25,CUERDAS=[-10,-6,-2,2,6,10],CAB=24;
+const doblar=(n,p)=>{n=((n%p)+p)%p;return Math.min(n,p-n)};
+const enRombo=(u,v)=>u<=(v<2?3:v<4?2:v<7?1:-1),rombo=(u,v)=>u+v>1&&enRombo(u,v);
+const guarda=(x,y)=>{const u=doblar(x,PX),v=doblar(y,PY);
+ if(enRombo(u,v))return rombo(u,v);
+ if(v<2)return false;
+ const k=Math.max(0,(11-v)>>1);return u>=1+k&&u<=3+k};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const HUESO=css('--hueso'),TINTA=css('--tinta-2'),TIERRA=css('--tierra'),TLUZ=css('--tierra-luz'),METAL='#93a5a4';
+const azar=i=>{const s=Math.sin(i*91.7)*4375.5;return s-Math.floor(s)};
+const PROG=['Am','Dm','E7','Am','C','G','F','E7'];
+
+const telas=$$('[data-mastil]').map(el=>{const [g,q]=$$('canvas',el);
+ return{el,cv:g,x:g.getContext('2d'),cu:q,y:q.getContext('2d'),cab:'clavijero' in el.dataset,p:0,meta:0,hechos:0,marca:-1,vib:CUERDAS.map(()=>null)}});
+
+function armar(t){
+ const c=+css('--cf'),dpr=Math.min(devicePixelRatio||1,3),w=t.el.clientWidth,h=t.el.clientHeight;
+ if(!w||!h){t.listo=false;return}
+ for(const e of [t.cv,t.cu]){e.width=Math.round(w*dpr);e.height=Math.round(h*dpr)}
+ const R=i=>Math.round(i*c*dpr),off=t.cab?CAB:0,largo=Math.ceil(h/c)-off;
+ Object.assign(t,{c,dpr,R,off,largo,W:t.cv.width,H:t.cv.height,tramo:PY*+css('--m')});
+ const f=(a,l)=>Math.abs(a-12)<=8&&guarda(a-12,l-12);
+ const o=t.o=document.createElement('canvas');o.width=t.W;o.height=t.H;const x=o.getContext('2d');
+ const caja=(a,l,na,nl)=>x.fillRect(R(a),R(l+off),R(a+na)-R(a),R(l+off+nl)-R(l+off));
+ x.fillStyle=TINTA;caja(0,0,ANCHO,largo);
+ x.fillStyle=HUESO;for(let l=0;l<largo;l++)for(let a=0;a<ANCHO;a++)if(f(a,l))caja(a,l,1,1);
+ if(t.cab)clavijero(t);
+ t.listo=true;pintar(t);cuerdas(t)}
+
+/* clavijero de criolla, en la misma grilla escalonada del tejido */
+function clavijero(t){const o=t.oc=document.createElement('canvas');o.width=t.W;o.height=t.H;const x=o.getContext('2d'),R=t.R;
+ const b=(a,l,na,nl,col)=>{x.fillStyle=col;x.fillRect(R(a),R(l),R(a+na)-R(a),R(l+nl)-R(l))};
+ for(const l of [7,12,17]){b(0,l,3,2,TINTA);b(22,l,3,2,TINTA);b(0,l-1,1.6,4,TIERRA);b(23.4,l-1,1.6,4,TIERRA)}
+ b(3,3,19,19,TINTA);b(4,2,5,1,TINTA);b(16,2,5,1,TINTA);b(6,1,2,1,TINTA);b(17,1,2,1,TINTA);b(10,2,5,1,TINTA);b(11,1,3,1,TINTA);b(12,0,1,1,TINTA);
+ b(2,20,21,1,TINTA);b(1,21,23,1,TINTA);b(0,22,25,1,TINTA);
+ b(5.5,5,4,15,HUESO);b(15.5,5,4,15,HUESO);
+ for(const l of [7,12,17]){b(5.500,l+.4,4,1.2,METAL);b(15.500,l+.4,4,1.2,METAL)}
+ b(0,23,25,1,HUESO)}
+
+function pintar(t){if(!t.listo)return;const {x,o,W,H,R,largo,off}=t;x.clearRect(0,0,W,H);
+ const z0=off?R(off):0;
+ x.fillStyle=TINTA;x.fillRect(0,z0,W,H-z0);
+ if(t.p>=1)x.drawImage(o,0,0);
+ else{const des=9,fr=t.p*(largo+des);
+  for(let k=0;k<ANCHO;k++){const a=R(k),g=R(k+1)-a,q=Math.max(0,Math.min(largo,Math.floor(fr-azar(k)*des))),b=R(q+off);
+   /* urdimbre todavía sin tejer */
+   x.fillStyle='rgba(235,230,218,.2)';const f=Math.max(1,Math.round(g/6)),z=a+((g-f)>>1);
+   x.fillRect(z,b,f,H-b);
+   if(q>0){x.drawImage(o,a,z0,g,b-z0,a,z0,g,b-z0);
+    if(q<largo){x.fillStyle=TLUZ;const e=R(Math.max(0,q-1)+off);x.fillRect(a,e,g,b-e)}}}}
+ if(t.marca>=0){const cy=off+t.marca*t.tramo+t.tramo/2,cen=PY===t.tramo?cy:cy-12;x.fillStyle=TLUZ;
+  for(const y0 of PY===t.tramo?[cy]:[cen,cen+PY])for(let j=-7;j<=7;j++)for(let i=-3;i<=3;i++)if(rombo(Math.abs(i),Math.abs(j)))x.fillRect(R(12+i),R(y0+j),R(13+i)-R(12+i),R(y0+j+1)-R(y0+j))}}
+
+/* cuerdas, trastes y vibración van en su propio lienzo */
+function cuerdas(t){if(!t.listo)return false;const {y,W,H,off,largo,dpr,c}=t,u=c*dpr;let vive=false;y.clearRect(0,0,W,H);
+ if(t.oc)y.drawImage(t.oc,0,0);
+ const ini=off*u,fin=H,gt=Math.max(2,Math.round(u*.42));
+ for(let l=t.tramo;l<largo;l+=t.tramo){const z=Math.round((l+off)*u);
+  y.fillStyle=TINTA;y.fillRect(u,z-gt,W-2*u,gt*3);
+  y.fillStyle=METAL;y.fillRect(u,z,W-2*u,gt)}
+ const ahora=performance.now();
+ CUERDAS.forEach((s,n)=>{const a=(12.5+s)*u,g=Math.max(1,u*[.46,.4,.34,.3,.25,.2][n]);let A=0,cen=.5,v=t.vib[n];
+  if(v){const dt=ahora-v.t0;if(dt<0)vive=true;else if(dt>1500)t.vib[n]=v=null;else{A=v.f*u*1.25*Math.exp(-dt/430)*Math.cos(dt*.075);cen=v.pos;vive=true}}
+  const lin=(amp,col,an,al)=>{y.beginPath();y.globalAlpha=al;y.strokeStyle=col;y.lineWidth=an;
+   if(off){const po=[17,12,7][n<3?n:5-n],px=(n<3?[6.300,7.500,8.700][n]:[16.300,17.500,18.700][n-3]);y.moveTo(px*u,(po+1)*u);y.lineTo(a,(off-.5)*u)}
+   else y.moveTo(a,0);
+   if(!amp)y.lineTo(a,fin);
+   else{const paso=Math.max(4,6*dpr),L=fin-ini;for(let z=ini;z<=fin;z+=paso){const q=(z-ini)/L,e=q<cen?q/cen:(1-q)/(1-cen),d=amp*Math.sin(e*Math.PI/2);y.lineTo(a+d,z)}}
+   y.stroke();y.globalAlpha=1};
+  lin(A,TINTA,g+Math.max(1.5,u*.24),1);
+  if(v&&A)lin(-A*.8,TLUZ,g,.4);
+  lin(A,v&&ahora>=v.t0&&ahora-v.t0<420?TLUZ:n<3?'#d3cbb6':HUESO,g,1);
+  if(n<3&&!A&&u>5){y.setLineDash([Math.max(1,dpr),Math.max(2,2*dpr)]);lin(0,'rgba(22,42,50,.42)',g,1);y.setLineDash([])}
+ });
+ return vive}
+
+/* pulsar: vibra siempre; suena solo si se prendió el sonido */
+function pulsar(t,n,pos,f=.8,en=0){const seg=Math.floor(pos*t.largo/t.tramo),tr=GUITARRA.ACORDES[PROG[((seg%8)+8)%8]][n]||0;
+ GUITARRA.cuerda(n,tr,f,en);if(!quieto.matches){t.vib[n]={t0:performance.now()+en,f,pos:Math.min(.92,Math.max(.08,pos))};mover()}}
+const rasgueo=t=>CUERDAS.forEach((_,n)=>pulsar(t,n,.5,.6,n*55));
+for(const t of telas){let pa=null;
+ const lee=e=>{const b=t.cu.getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top;return{a:X/t.c-12.5,l:(Y/t.c-t.off)/t.largo}};
+ t.cu.addEventListener('pointermove',e=>{const q=lee(e);if(pa!==null&&q.l>=0)CUERDAS.forEach((s,n)=>{if((pa-s)*(q.a-s)<0)pulsar(t,n,q.l,Math.min(1,.45+Math.abs(q.a-pa)*.09))});pa=q.a});
+ t.cu.addEventListener('pointerdown',e=>{const q=lee(e);pa=q.a;if(q.l<0)return rasgueo(t);let m=0;CUERDAS.forEach((s,n)=>{if(Math.abs(s-q.a)<Math.abs(CUERDAS[m]-q.a))m=n});pulsar(t,m,q.l,.85)});
+ for(const ev of ['pointerleave','pointercancel','pointerup'])t.cu.addEventListener(ev,()=>pa=null)}
+
+function medir(){let sigue=false;
+ for(const t of telas){if(!t.listo)continue;
+  const r=t.el.getBoundingClientRect(),H=innerHeight,ve=r.top<H&&r.bottom>0;
+  if(t.p<1){
+   if(quieto.matches){t.p=1;t.hechos=1e9;pintar(t);continue}
+   const alto=t.largo*t.c,arriba=r.top+t.off*t.c;
+   const q=(H*.86-arriba)/(alto*.72);
+   t.meta=Math.max(t.meta,Math.min(1,q));
+   if(t.meta>t.p){t.p+=Math.max(.0025,(t.meta-t.p)*.085);if(t.p>=t.meta)t.p=t.meta;if(t.p>.999)t.p=1;if(ve||t.p===1)pintar(t);if(t.p<t.meta)sigue=true;
+    /* cada tramo terminado hace vibrar su cuerda; al cerrar, todas */
+    const h=t.p===1?1e9:Math.floor((t.p*(t.largo+9)-9)/t.tramo);
+    if(h>t.hechos){const n=t.hechos%6;if(ve&&t.p<1)pulsar(t,n,(h-.5)*t.tramo/t.largo,.7);t.hechos=h;if(t.p===1&&ve)rasgueo(t)}}}
+  if(t.vib.some(Boolean)){if(cuerdas(t))sigue=true}}
+ return sigue}
+let rq=0;const andar=()=>{rq=0;if(medir())mover()},mover=()=>{if(!rq)rq=requestAnimationFrame(andar)};
+/* orillo del afiche: el mismo dibujo, acostado y chico, sin movimiento */
+const fr=$('.franja'),orillo=()=>{const c=+css('--c')/2,d=Math.min(devicePixelRatio||1,3),k=Math.max(1,Math.round(c*d)),o=document.createElement('canvas');o.width=PY*k;o.height=17*k;const x=o.getContext('2d');x.fillStyle=HUESO;
+ for(let a=0;a<17;a++)for(let l=0;l<PY;l++)if(guarda(a-8,l-12))x.fillRect(l*k,a*k,k,k);fr.style.backgroundImage=`url(${o.toDataURL()})`;fr.style.backgroundSize=`${PY*k/d}px ${17*k/d}px`};
+const todo=()=>{telas.forEach(armar);if(fr)orillo();mover()};
+todo();addEventListener('scroll',mover,{passive:true});quieto.addEventListener('change',mover);
+let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(todo,80)}).observe(document.body);
+
+/* sonido: arranca apagado; se prende solo con el botón y se corta al abrir un video */
+const bs=$$('[data-sonido]'),estado=()=>bs.forEach(b=>{const v=GUITARRA.activa;b.setAttribute('aria-pressed',v);const x=$('[data-txt]',b);if(x)x.textContent=v?'Apagar el sonido':'Tocar con sonido'});
+bs.forEach(b=>b.addEventListener('click',()=>{if(GUITARRA.activa)return GUITARRA.apagar();GUITARRA.activar();rasgueo(telas[0])}));
+addEventListener('guitarra',estado);
+document.addEventListener('click',e=>{if(e.target.closest('[data-abre=video]')&&GUITARRA.activa)GUITARRA.apagar()},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&GUITARRA.activa)GUITARRA.apagar()});
+
+/* el rombo de cada fecha se enciende */
+const af=$('.afiche'),ta=telas.find(t=>t.cab),marcar=i=>{if(i!==ta.marca){ta.marca=i;pintar(ta)}};
+af.addEventListener('pointermove',e=>{const f=$$('.fila',af);marcar(e.pointerType==='touch'?-1:f.findIndex(x=>{const r=x.getBoundingClientRect();return e.clientY>=r.top&&e.clientY<r.bottom}))});
+af.addEventListener('pointerleave',()=>marcar(-1));af.addEventListener('focusin',e=>marcar($$('.fila',af).indexOf(e.target.closest('.fila'))));af.addEventListener('focusout',()=>marcar(-1));
+})();
+</script>
+</body>
+</html>

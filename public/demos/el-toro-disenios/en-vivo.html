@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15100d">
+<meta name="robots" content="noindex">
+<title>Pedí un tema | El Toro Gabriel Romero</title>
+<meta name="description" content="Pedile un tema a El Toro Gabriel Romero durante el show.">
+<link rel="icon" href="img/toro.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/motor.css">
+<style>
+@font-face{font-family:Asap;src:url(img/p-asap.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Unna;src:url(img/p-unna-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Unna;src:url(img/p-unna-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#15100d;--sup:#1f1814;--linea:rgb(238 229 214/.15);--hueso:#eee5d6;--mudo:#ab9e8c;--plata:#c5c0b4;--acc:#b94f2e;--pl:clamp(20px,5vw,96px);
+--td-bg:#1f1814;--td-ink:var(--hueso);--td-mu:var(--mudo);--td-line:var(--linea);--td-acc:var(--acc);--td-acc-ink:#fff;--td-display:Unna,serif;--td-body:Asap,sans-serif;--td-r:6px;--td-err:#f0a78c;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--bg);font-size:clamp(16px,.5vw + 9px,21px);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--hueso);font:400 1rem/1.45 Asap,sans-serif}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--hueso);outline-offset:3px}
+.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mu{color:var(--mudo)}h2{font:400 1.9rem/1.1 Unna,serif}
+.foto{position:relative;height:min(58dvh,520px);overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pl)}
+.foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% 0}.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(21 16 13/.72),transparent 26%,transparent 45%,rgb(21 16 13/.86) 82%,var(--bg))}
+.quien{position:absolute;z-index:1;top:18px;left:var(--pl);display:flex;align-items:center;gap:10px;font-weight:500}.quien span{width:38px}.quien svg{display:block;width:100%;height:auto}
+.foto h1{position:relative;z-index:1;font:700 clamp(4rem,19.5vw,5.6rem)/.86 Unna,serif;letter-spacing:-.025em;margin-left:-.03em}
+.cont{padding:14px var(--pl) 0}.cont>section{padding-top:52px}.cont>section:first-child{padding-top:0}
+.temas{margin-top:20px}.temas button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:10px 0;border-top:1px solid var(--linea);text-align:left;font:400 1.5rem/1.1 Unna,serif;transition:color .2s,padding .2s}.temas li:last-child button{border-bottom:1px solid var(--linea)}
+.temas .i{color:var(--mudo)}.temas span{font:500 .95rem Asap;color:var(--plata);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.op{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 10px}.op label{position:relative;cursor:pointer}.op input{position:absolute;inset:0;opacity:0;margin:0}.op span{display:grid;place-items:center;min-height:58px;border:1px solid var(--linea);border-radius:6px;font-size:1.15rem;font-weight:500;font-variant-numeric:lining-nums}.op :checked+span{background:var(--hueso);color:var(--bg);border-color:var(--hueso)}.op :focus-visible+span{outline:2px solid var(--hueso);outline-offset:2px}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:0 20px;border-radius:6px;border:1px solid var(--linea);font-weight:500;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}.b:hover{border-color:var(--mudo)}.b.p{background:var(--acc);border-color:var(--acc);color:#fff}.b.p:hover{background:#a64424}
+.redes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.prox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:end;width:100%;text-align:left;margin-top:20px;padding-bottom:4px}.prox time{font:700 7rem/.7 Unna,serif;letter-spacing:-.04em;font-variant-numeric:lining-nums}.prox strong{display:block;font:400 1.55rem/1.1 Unna,serif;margin-bottom:4px}.ej{font-size:.88rem;color:var(--mudo);margin-top:14px}
+.fin{padding-bottom:calc(48px + env(safe-area-inset-bottom))!important}.fin p{margin:8px 0 18px}
+.td .l{display:block;color:var(--mudo);font-size:.9rem;margin-bottom:14px}.td .l input{display:block;width:100%;min-height:50px;margin-top:6px;padding:0 13px;font:400 max(16px,1.05rem) Asap;color:var(--hueso);background:var(--bg);border:1px solid var(--linea);border-radius:6px}.td .l input:focus{outline:0;border-color:var(--hueso)}
+@media(min-width:900px){body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.foto{position:sticky;top:0;height:100dvh;padding-bottom:6vh}.foto h1{font-size:clamp(5rem,8.4vw,12rem)}.cont{padding:44px var(--pl) 0}.temas button:hover{padding-left:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="foto"><img src="img/canta.webp" alt="Gabriel Romero cantando frente a un micrófono clásico" fetchpriority="high"><p class="quien"><span data-toro></span>El Toro Gabriel Romero</p><h1>Pedí<br>un tema</h1></header>
+<main class="cont">
+<section><p class="mu" id="baj">Elegí uno del repertorio y le llega al escenario.</p><ul class="temas"></ul></section>
+<section><h2>Dejá una propina</h2><form id="prop"><div class="op"><label><input type="radio" name="m" value="1000"><span>$1.000</span></label><label><input type="radio" name="m" value="3000" checked><span>$3.000</span></label><label><input type="radio" name="m" value="5000"><span>$5.000</span></label></div><button class="b">Pagar con Mercado Pago</button></form></section>
+<section><h2>Seguí a El Toro</h2><div class="redes"><a class="b" data-red="instagram" target="_blank" rel="noopener"><svg class="i" data-i="instagram"></svg>Instagram</a><a class="b" data-red="youtube" target="_blank" rel="noopener"><svg class="i" data-i="youtube"></svg>YouTube</a></div></section>
+<section data-si="shows"><h2>Próxima fecha</h2><div data-lista="shows" data-max="1"><template><button class="prox" data-abre="show"><time data-f="dia"></time><span><strong data-f="lugar"></strong><span data-largo></span><br><span data-f="ciudad"></span></span></button></template></div><p class="ej">Fecha de ejemplo</p></section>
+<section class="fin"><h2>Llevá El Toro a tu evento</h2><p class="mu">Fiestas, casamientos, peñas, festivales y empresas.</p><button class="b p" data-contratar>Contratar show</button></section>
+</main>
+<script src="src/motor.js"></script>
+<script>
+const IC={"mas":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","ok":"<path d=\"M20 6 9 17l-5-5\"/>","instagram":"<rect width=\"20\" height=\"20\" x=\"2\" y=\"2\" rx=\"5\" ry=\"5\"/><path d=\"M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z\"/><line x1=\"17.5\" x2=\"17.51\" y1=\"6.5\" y2=\"6.5\"/>","youtube":"<path d=\"M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17\"/><path d=\"m10 15 5-3-5-3z\"/>"};
+const T=TORO,e=T.esc,$=(s,r=document)=>r.querySelector(s),ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+document.querySelectorAll('[data-i]').forEach(x=>x.outerHTML=ic(x.dataset.i));
+document.querySelectorAll('[data-red]').forEach(a=>a.href=T.redes[a.dataset.red]);
+const mios=new Set;
+const pinta=()=>{const R=T.datos.repertorio;$('#baj').textContent=R.length?'Elegí uno del repertorio y le llega al escenario.':'El repertorio de esta noche se está armando. Volvé a mirar en un rato.';$('.temas').innerHTML=R.map((t,i)=>`<li><button data-n="${i}">${e(t)}${mios.has(t)?`<span>${ic('ok')}Pedido</span>`:ic('mas')}</button></li>`).join('')};
+T.on(()=>{pinta();const s=T.shows()[0],l=$('[data-largo]');if(s&&l)l.textContent=`${s.semana} ${+s.dia} de ${s.mesLargo}, ${s.hora} h`});
+$('.temas').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const tema=T.datos.repertorio[b.dataset.n];
+ const d=T.abrir(`<h2 class="td-h">${e(tema)}</h2><form><label class="l">Tu nombre (opcional)<input name="nombre" maxlength="40" autocomplete="given-name"></label><label class="l">Dedicatoria (opcional)<input name="dedicatoria" maxlength="90"></label><button class="b p">Pedir este tema</button></form>`);
+ $('form',d).onsubmit=ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target));mios.add(tema);T.sumar('temas',{tema,nombre:f.nombre.trim(),dedicatoria:f.dedicatoria.trim(),tocado:false,creado:Date.now()});
+  T.abrir(`<h2 class="td-h">Tu pedido ya está en el escenario</h2><p>${e(tema)}${f.nombre.trim()?', de parte de '+e(f.nombre.trim()):''}.</p><div class="td-b"><button class="td-1" data-cerrar>Listo</button></div>`)}};
+$('#prop').onsubmit=ev=>{ev.preventDefault();const m=+new FormData(ev.target).get('m');T.abrir(`<h2 class="td-h">Esto es una demostración</h2><p>No se cobró nada. En la versión final, acá se abre Mercado Pago con $${m.toLocaleString('es-AR')} para confirmar la propina.</p><div class="td-b"><button class="td-1" data-cerrar>Entendido</button></div>`)};
+</script>
+</body>
+</html>
