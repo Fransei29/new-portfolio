@@ -53,6 +53,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
  .fi{flex-direction:column;align-items:stretch;gap:14px;padding:14px}.f2{padding-top:12px}.quien,.tr,.f2 .der{display:none!important}.gr{flex-direction:column;align-items:flex-start;gap:8px}.gr+.gr{padding:0;border:0}.ops{flex-wrap:wrap}.ops button{height:44px;padding:0 15px;font-size:15px}.der{margin:0}.der>button{height:44px;flex:1;justify-content:center}.der>.rs{flex:none;width:44px}
  .tip{top:12px;padding:20px;max-height:calc(100% - 24px)}.tip h2{font-size:21px}.tip p,.tip span{font-size:14.5px;line-height:1.4}.tip ol{gap:10px;margin:14px 0}.tip .ap{padding-top:12px}.tb{flex-direction:column;gap:8px;margin-top:14px}.tb button{flex:none}
 }
+/* aviso mientras carga el recorrido */
+.app::after{content:'Preparando el recorrido…';position:fixed;z-index:60;left:50%;bottom:28px;translate:-50% 8px;padding:12px 20px;border-radius:99px;background:#fff;color:#171513;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 10px 40px rgb(0 0 0/.4);opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+[data-espera] .app::after{opacity:1;translate:-50% 0;transition-delay:.7s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -85,13 +88,15 @@ const url=id=>{const q=new URLSearchParams;C.opciones.forEach(o=>{if(vale(o,id)&
 const cel=id=>innerWidth>860&&(pag(id).celu||E.cel);
 /* el marco toma el color de la página y le saca la barra de desplazamiento, como un teléfono */
 const vestir=id=>{try{const d=fr(id).contentDocument;if(!d?.body)return;let e=d.getElementById('visor-celu');if(!e){e=d.createElement('style');e.id='visor-celu';d.head.append(e)}e.textContent=cel(id)?'html,*{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}':'';const g=fr(id).contentWindow.getComputedStyle(d.body).backgroundColor,n=(g.match(/[\d.]+/g)||[]).map(Number);if(n.length<3||n[3]===0)return;const s=vista(id).style;s.setProperty('--b',g);s.setProperty('--c',(n[0]*3+n[1]*6+n[2])/10>140?'#111':'#fff')}catch{}};
-const carga=(id,fuerza)=>{const f=fr(id),u=url(id);if(f.dataset.u===u&&!fuerza)return;listo[id]=false;f.dataset.u=u;f.onload=()=>{listo[id]=true;vestir(id)};f.src=u};
+const carga=(id,fuerza)=>{const f=fr(id),u=url(id);if(f.dataset.u===u&&!fuerza)return;listo[id]=false;prep[id]=0;f.dataset.u=u;f.onload=()=>{listo[id]=true;vestir(id)};f.src=u};
 const ver=()=>{const id=E.cur;carga(id);$$('.vw').forEach(v=>v.classList.toggle('on',v.dataset.w===id));$$('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===id));$$('[data-o]').forEach(b=>b.setAttribute('aria-pressed',E.op[b.dataset.o]===b.dataset.v));C.opciones.forEach(o=>$(`[data-g="${o.id}"]`).hidden=!(o.solo||C.disenos.map(d=>d.id)).includes(id));
  const c=cel(id);html.classList.toggle('cel',!!c);$$('[data-c]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.c==='1')===!!c));$('.f2').hidden=innerWidth<=860&&$$('[data-g]').every(g=>g.hidden);
  const o=C.opciones.find(o=>!$(`[data-g="${o.id}"]`).hidden);$('.mb span').textContent=pag(id).n+(o?', '+o.vals.find(v=>v.v===E.op[o.id]).n.toLowerCase():'');vestir(id);guarda();history.replaceState(null,'','#'+id)};
 const corta=()=>$$('.vw iframe').forEach(f=>f.src&&f.contentWindow.postMessage({visor:'corta'},'*'));
 const abre=v=>{$('.app').classList.toggle('abre',v);$('[data-mb]').setAttribute('aria-expanded',v)},ayuda=v=>{$('.tip').classList.toggle('on',v);if(!v){E.visto=1;guarda()}};
-const tour=id=>{corta();ayuda(false);abre(false);E.cur=id;ver();let n=0;const t=setInterval(()=>{if(listo[id]||++n>60){clearInterval(t);setTimeout(()=>E.cur===id&&fr(id).contentWindow.postMessage({visor:'recorrido'},'*'),450)}},120)};
+/* el recorrido arranca cuando la página avisa que está lista; si demora, se ve el aviso */
+let turno=0;const prep={},espera=x=>html.toggleAttribute('data-espera',x);
+const tour=id=>{const yo=++turno,t0=Date.now();corta();ayuda(false);abre(false);E.cur=id;ver();espera(true);const t=setInterval(()=>{if(yo!==turno)return clearInterval(t);const d=Date.now();if(E.cur!==id||d-t0>60000){clearInterval(t);return espera(false)}if(prep[id]&&d-prep[id]>450&&(listo[id]||d-prep[id]>2500)){clearInterval(t);fr(id).contentWindow.postMessage({visor:'recorrido'},'*');espera(false)}},120)};
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b){return}const d=b.dataset;
  if(d.p){corta();E.cur=d.p;abre(false);ver()}else if(d.o){E.op[d.o]=d.v;abre(false);ver()}else if(d.c){E.cel=d.c==='1';if(!E.cel&&pag(E.cur).celu)pag(E.cur).celu=0;ver()}
  else if('tour' in d)tour(C.recorrido);else if('ayuda' in d){abre(false);ayuda(!$('.tip').classList.contains('on'))}else if('ok' in d){ayuda(false);if(innerWidth<=860)abre(true)}else if('mb' in d)abre(!$('.app').classList.contains('abre'))
@@ -99,7 +104,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
 document.addEventListener('pointerdown',ev=>{if($('.tip').classList.contains('on')&&!ev.target.closest('.tip,[data-ayuda],[data-tour],[data-mb]'))ayuda(false)},true);
 addEventListener('blur',()=>abre(false));addEventListener('keydown',ev=>{if(ev.key==='Escape'){ayuda(false);abre(false)}});
 /* una página del recorrido pide pasar a otra */
-addEventListener('message',ev=>{const d=ev.data;if(d?.visor!=='ver'||!pag(d.id)||!$$('.vw iframe').some(f=>f.contentWindow===ev.source))return;d.tour?tour(d.id):(E.cur=d.id,ver())});
+addEventListener('message',ev=>{const d=ev.data;if(d?.visor==='lista'){const p=[...C.disenos,...C.aparte].find(p=>fr(p.id)?.contentWindow===ev.source);if(p)prep[p.id]=Date.now();return}if(d?.visor!=='ver'||!pag(d.id)||!$$('.vw iframe').some(f=>f.contentWindow===ev.source))return;d.tour?tour(d.id):(E.cur=d.id,ver())});
 const mide=()=>{html.style.setProperty('--e',Math.min(1,(st.clientHeight-28)/868,(st.clientWidth-28)/426))};new ResizeObserver(mide).observe(st);
 let an=innerWidth>860;addEventListener('resize',()=>{const x=innerWidth>860;if(x!==an){an=x;ver()}});
 const h=()=>{const id=location.hash.slice(1),p=pags.find(p=>p.id===id||p.f===id+'.html');if(p)E.cur=p.id};h();addEventListener('hashchange',()=>{h();ver()});

@@ -69,7 +69,7 @@
     e.preventDefault(); e.stopPropagation();
   }, true);
   window.TOUR = { activo: false, toca, teclea, cerrar,
-    registrar(pasos, o = {}) { op = o; const va = () => { cerrar(); op.antes?.(); empezar(pasos()); }; TOUR.empezar = va; addEventListener('message', (e) => { if (e.source === parent && e.data?.visor === 'recorrido') va(); if (e.source === parent && e.data?.visor === 'corta') cerrar(); }); if (new URLSearchParams(location.search).has('recorrido')) setTimeout(va, 700); },
+    registrar(pasos, o = {}) { op = o; const va = () => { cerrar(); op.antes?.(); empezar(pasos()); }; TOUR.empezar = va; addEventListener('message', (e) => { if (e.source === parent && e.data?.visor === 'recorrido') va(); if (e.source === parent && e.data?.visor === 'corta') cerrar(); }); if (new URLSearchParams(location.search).has('recorrido')) setTimeout(va, 700); if (parent !== window) parent.postMessage({ visor: 'lista' }, '*'); },
     ir(id, url, tour = true) { if (parent !== window) parent.postMessage({ visor: 'ver', id, tour }, '*'); else location.href = url + (tour ? (url.includes('?') ? '&' : '?') + 'recorrido' : ''); } };
   const empezar = (pasos) => {
     if (T) cerrar(); T = { pasos, i: 0, el: null }; TOUR.activo = true; HTMLDialogElement.prototype.showModal = function () { this.setAttribute('data-tr-d', ''); if (!this.open) this.show(); }; document.documentElement.classList.add('tr-on'); const nodo = (id, h = '') => { const d = document.createElement('div'); d.id = id; d.innerHTML = h; document.body.append(d); return d; };
