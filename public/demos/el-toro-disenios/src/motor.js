@@ -18,14 +18,13 @@ const base=()=>({
   {id:'v5',titulo:'Zamba de arribeño',detalle:'Disco Pueblo',img:'img/c1-estudio.webp',pos:'50% 14%',yt:'https://youtu.be/VIsxNlwMkiE',destacado:false,visible:true},
   {id:'v6',titulo:'El llanto de las vidalas',detalle:'Disco Pueblo',img:'img/guitarra-cuerdas.webp',pos:'50% 50%',yt:'https://youtu.be/zwkyom7Z4J4',destacado:false,visible:true},
   {id:'v7',titulo:'Flor de espinillo',detalle:'Disco Pueblo',img:'img/poncho.webp',pos:'50% 30%',yt:'https://youtu.be/129Kdh9F-ms',destacado:false,visible:true}],
- pedidos:[{id:'p1',tipo:'Casamiento',fecha:finde(5,6),ciudad:'Ciudad de ejemplo',nombre:'Pedido de ejemplo',tel:'',mensaje:'Queremos una hora de show después de la cena.',estado:'pendiente',creado:Date.now()-36e5*5}],
- temas:[],repertorio:['La Fortuna','Para enamorar','Siga siga manyineando','Zamba de arribeño','Flor de espinillo','Conjunto Pena y Olvido','El llanto de las vidalas','Volver en vino','Grito, eterno amor'],propinas:[]
+ pedidos:[{id:'p1',tipo:'Casamiento',fecha:finde(5,6),ciudad:'Ciudad de ejemplo',nombre:'Pedido de ejemplo',tel:'',mensaje:'Queremos una hora de show después de la cena.',estado:'pendiente',creado:Date.now()-36e5*5}]
 });
 let D; const leer=()=>{try{D=JSON.parse(localStorage.getItem(K))}catch{} if(!D||!D.shows)D=base();
  // datos guardados antes del cambio de miniaturas
  const nuevas={v5:['img/medalla-cerca.webp','img/c1-estudio.webp','50% 14%'],v7:['img/poncho-foto.webp','img/poncho.webp','50% 30%']};
  D.videos.forEach(v=>{const n=nuevas[v.id];if(n&&v.img===n[0]){v.img=n[1];v.pos=n[2]}})}; // si cerraron la página en medio del recorrido, vuelven los datos que había
-const antes=sessionStorage.getItem('toro:antes');if(antes){sessionStorage.removeItem('toro:antes');localStorage.setItem(K,antes)}
+const antes=sessionStorage.getItem('toro:antes');if(antes&&!/[?&]vista/.test(location.search)){sessionStorage.removeItem('toro:antes');localStorage.setItem(K,antes)}
 leer();
 const subs=[]; const avisar=()=>subs.forEach(f=>f(D));
 const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch{} avisar()};
@@ -60,6 +59,15 @@ function pintar(){
   c.dispatchEvent(new CustomEvent('toro:lista',{bubbles:true}))});
  for(const k of ['shows','videos','pasados']){const h=T[k]().length>0;document.querySelectorAll(`[data-si=${k}]`).forEach(e=>e.hidden=!h);document.querySelectorAll(`[data-no=${k}]`).forEach(e=>e.hidden=h)}
 }
+/* ---- línea de fechas: <div data-cinta></div>. Pasa las próximas fechas en bucle; se frena con el mouse, el foco o el dedo ---- */
+function cintas(){const l=T.shows();document.querySelectorAll('[data-cinta]').forEach(c=>{c.hidden=!l.length;if(!l.length)return;
+  const firma=JSON.stringify(l.map(s=>[s.id,s.fecha,s.hora,s.lugar,s.ciudad]));if(c._f===firma)return;c._f=firma;
+  const it=l.map(s=>`<li><button type="button" data-cs="${esc(s.id)}"><b>${esc(s.semanaCorta)} ${+s.dia} ${esc(s.mes)}</b><span>${esc(s.lugar)}</span><i>${esc(s.ciudad)}, ${esc(s.hora)} h</i></button></li>`).join('');
+  c.classList.add('ci');c.innerHTML=`<p>Próximas fechas</p><div class="ci-v"><div class="ci-p"><ul>${it}</ul></div></div>`;
+  const p=c.querySelector('.ci-p'),u=p.firstChild,arma=()=>{const w=u.offsetWidth,v=p.parentNode.clientWidth;if(!w)return;while(p.children.length>1)p.lastChild.remove();for(let n=Math.ceil(v/w);n--;){const k=u.cloneNode(true);k.inert=true;k.setAttribute('aria-hidden','true');p.append(k)}p.style.setProperty('--w',w+'px');p.style.setProperty('--s',w/38+'s')};
+  arma();document.fonts?.ready.then(arma);c._o?.disconnect();(c._o=new ResizeObserver(arma)).observe(p.parentNode);
+  // las copias son inertes para el teclado; un toque sobre ellas abre igual la fecha que se ve
+  c.onclick=e=>{const b=e.target.closest('[data-cs]')||[...p.querySelectorAll('[data-cs]')].find(b=>{const r=b.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});const s=b&&T.datos.shows.find(s=>s.id===b.dataset.cs);if(s)verShow(s)}})}
 /* ---- ventana ---- */
 let dlg;
 function abrir(html,cls=''){ if(!dlg){dlg=document.createElement('dialog');dlg.className='td';document.body.append(dlg);
@@ -85,6 +93,6 @@ function contratar(fecha){let m=new Date(fecha?fecha+'T12:00':hoy);m.setDate(1);
   const t=`Hola Gabriel, soy ${p.nombre}. Quiero consultarte por un show: ${p.tipo.toLowerCase()} el ${partes({fecha:p.fecha}).largo}, en ${p.ciudad}.${p.mensaje?' '+p.mensaje:''}`;
   abrir(`<h2 class="td-h">Tu consulta está lista</h2><p class="td-msj">${esc(t)}</p><div class="td-b"><a class="td-1" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Abrir WhatsApp</a><button class="td-2" data-cerrar>Listo</button></div><p class="td-p">En la demo elegís vos a quién mandarla. El pedido ya aparece en el panel.</p>`)}}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-contratar]');if(c){e.preventDefault();contratar()}});
-const listo=()=>{document.querySelectorAll('[data-toro]').forEach(e=>{e.innerHTML=TORO_SVG;e.firstChild.setAttribute('aria-hidden','true')});T.on(pintar);document.documentElement.classList.add('js')};
+const listo=()=>{document.querySelectorAll('[data-toro]').forEach(e=>{e.innerHTML=TORO_SVG;e.firstChild.setAttribute('aria-hidden','true')});T.on(pintar);T.on(cintas);document.documentElement.classList.add('js')};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',listo):listo();
 })();

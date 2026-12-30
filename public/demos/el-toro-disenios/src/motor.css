@@ -29,3 +29,15 @@
 .td-show .td-b{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}.td-show .td-1{grid-column:1/-1;min-height:54px}.td-show .td-1,.td-show .td-2{gap:9px;padding:0 12px}
 @media(max-width:700px){.td-show .td-c{grid-template-columns:minmax(0,1fr);min-height:0}.td-foto{height:clamp(150px,30dvh,280px)}.td-foto img{object-position:50% 21%}.td-show .td-x{background:rgb(0 0 0/.5);color:#fff;border-radius:50%}.td-info{padding:24px 20px max(20px,env(safe-area-inset-bottom))}.td-fecha{padding:0}.td-fecha time{font-size:88px}.td-show .td-h{margin-top:22px}}
 @media(max-width:520px){.td-show{width:100vw}}
+
+/* línea de fechas: color y letra los pone cada diseño con --ci-* */
+.ci{display:flex;align-items:center;gap:clamp(16px,2vw,34px);min-width:0;min-height:50px;font:400 1rem/1.2 var(--td-body,sans-serif);color:var(--ci-c,inherit)}.ci[hidden]{display:none}
+.ci p{flex:none;margin:0;color:var(--ci-a,inherit);white-space:nowrap}
+.ci-v{flex:1;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 26px calc(100% - 40px),transparent);mask:linear-gradient(90deg,transparent,#000 26px calc(100% - 40px),transparent)}
+.ci-p{display:flex;width:max-content;animation:cinta var(--s,40s) 2.2s linear infinite}@media(hover:hover){.ci-v:hover .ci-p{animation-play-state:paused}}.ci-v:focus-within .ci-p,.ci-v:active .ci-p{animation-play-state:paused}
+@keyframes cinta{to{transform:translateX(calc(-1*var(--w,50%)))}}
+.ci ul{display:flex;flex:none;list-style:none;margin:0;padding:0}.ci li{flex:none}
+.ci button{display:flex;align-items:baseline;gap:.6em;min-height:50px;align-items:center;padding:0 clamp(18px,2vw,32px);font:inherit;color:inherit;background:none;border:0;cursor:pointer;white-space:nowrap}
+.ci b{font-weight:500;color:var(--ci-a,inherit)}.ci b::first-letter{text-transform:uppercase}.ci i{font-style:normal;color:var(--ci-m,inherit)}
+.ci button span{text-decoration:underline transparent;text-underline-offset:.3em;text-decoration-thickness:1px;transition:text-decoration-color .2s}.ci button:hover span{text-decoration-color:currentColor}
+@media(prefers-reduced-motion:reduce){.ci-p{animation:none}.ci-v{overflow-x:auto}.ci-p ul+ul{display:none}}

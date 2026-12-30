@@ -109,6 +109,7 @@ h1{font:400 clamp(3.4rem,5.6vw,8rem)/.95 var(--serif);margin-left:-.03em}
 @media(max-width:560px){.resto{grid-template-columns:minmax(0,1fr)}.primero button{margin-inline:calc(var(--pad)*-1);width:auto}.primero .txt{padding:22px var(--pad) 26px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="src/scroll.css">
 </head>
 <body>
 <a class="salto" href="#todos">Ir a los videos</a>
@@ -139,7 +140,7 @@ h1{font:400 clamp(3.4rem,5.6vw,8rem)/.95 var(--serif);margin-left:-.03em}
   <div class="testuz" aria-hidden="true"></div>
   <ul><li><a href="4-sierras-video.html#musica" data-casa>Música</a></li><li><a href="videos.html">Videos</a></li><li><a href="4-sierras-video.html#quien" data-casa>Quién es</a></li><li><a href="4-sierras-video.html#fechas" data-casa>Fechas</a></li></ul>
   <ul><li><a href="https://www.youtube.com/@eltorogabrielromero" data-red="youtube" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/eltorogabrielromero" data-red="instagram" target="_blank" rel="noopener">Instagram</a></li></ul>
-  <div class="pedir"><a class="b1" href="https://www.instagram.com/eltorogabrielromero" data-contratar>Contratar show</a><a class="show" href="en-vivo.html"><span>¿Estás en un show?</span> <u>Pedí un tema</u></a></div>
+  <div class="pedir"><a class="b1" href="https://www.instagram.com/eltorogabrielromero" data-contratar>Contratar show</a></div>
   <p class="fin"><span>El Toro</span> <span>Gabriel Romero</span></p>
  </div>
 </footer>
@@ -151,7 +152,6 @@ const $=s=>document.querySelector(s),raiz=document.documentElement,menu=$('.menu
 raiz.style.setProperty('--toro',`url("data:image/svg+xml,${encodeURIComponent(TORO.svg)}")`);
 document.querySelectorAll('[data-red]').forEach(a=>a.href=TORO.redes[a.dataset.red]);
 // la demo tiene dos versiones de Sierras: se vuelve a la misma de la que se vino
-if(new URLSearchParams(location.search).get('de')==='3')document.querySelectorAll('[data-casa]').forEach(a=>a.href='3-sierras.html'+a.hash);
 const abrir=v=>{menu.classList.toggle('abierto',v);bm.setAttribute('aria-expanded',v);bm.firstElementChild.textContent=v?'Cerrar':'Menú';resto.forEach(e=>e.inert=v);raiz.style.overflow=v?'hidden':''};
 bm.addEventListener('click',e=>{e.preventDefault();abrir(!menu.classList.contains('abierto'))});
 bm.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();bm.click()}});

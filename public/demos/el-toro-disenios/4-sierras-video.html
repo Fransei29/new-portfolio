@@ -66,10 +66,11 @@ h2{font:400 clamp(2.75rem,1.8rem + 2.9vw,4.75rem)/1.02 var(--serif);letter-spaci
 .cuadro img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:51% 25%}
 .cuadro::after,.pantalla::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")}
 .velo{position:absolute;inset:0 0 auto;height:100svh;pointer-events:none;background:linear-gradient(transparent 38%,rgb(var(--mr)/.5) 66%,rgb(var(--mr)/.94) 100%),radial-gradient(90% 90% at 0 100%,rgb(var(--mr)/.72),transparent 62%)}
-.titulo{position:relative;height:100svh;min-height:540px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px 40px;padding-bottom:clamp(28px,5.4svh,64px)}
+.titulo{position:relative;height:100svh;min-height:540px;display:grid;grid-template-columns:1fr auto;align-items:end;grid-template-rows:minmax(0,1fr) auto;gap:clamp(16px,3.4svh,34px) 40px;padding-bottom:0}
 .titulo h1{font:400 clamp(4.6rem,min(10vw,20svh),15rem)/.8 var(--serif);letter-spacing:.005em;text-transform:uppercase;margin-left:-.045em}
 .titulo h1 small{display:block;font-size:max(1.65rem,.25em);line-height:1.1;letter-spacing:.01em;text-transform:none;margin:.3em 0 0 .18em}
 .titulo .que{margin-top:.55rem;text-wrap:balance}
+.titulo .ci{grid-column:1/-1;margin:clamp(4px,1.2svh,14px) calc(-1*var(--pad)) 0;padding-left:var(--pad);border-top:1px solid rgb(236 228 211/.2);background:rgb(var(--mr)/.5);--ci-a:var(--oro);--ci-m:var(--apagado)}
 .accion{display:grid;gap:14px;justify-items:end}
 .accion .botones{display:flex;gap:12px}
 .prox{min-height:44px;line-height:1.35}
@@ -90,7 +91,7 @@ h2{font:400 clamp(2.75rem,1.8rem + 2.9vw,4.75rem)/1.02 var(--serif);letter-spaci
 .enfoca .cine{height:calc(100svh + var(--rec,90svh));margin-bottom:calc(var(--sube,0px)*-1)}
 .enfoca .toma{position:sticky;top:0;height:100svh;overflow:hidden}
 .enfoca .cuadro{height:100%;background:none;clip-path:inset(var(--ct,0px) var(--cr,0px) var(--cb,0px) var(--cl,0px));will-change:clip-path}
-.enfoca .cuadro img{position:absolute;left:0;top:0;width:1492px;height:730px;object-fit:fill;transform-origin:0 0;transform:var(--mt);will-change:transform}
+.enfoca .cuadro img{position:absolute;left:0;top:0;width:1492px;height:var(--ih,730px);object-fit:fill;transform-origin:0 0;transform:var(--mt);will-change:transform}
 .enfoca .velo{height:100%}
 .enfoca .titulo{height:100%;min-height:0}
 .enfoca .destacado{position:absolute;inset:var(--et,0px) 0 auto;padding-top:0}
@@ -246,7 +247,7 @@ html:not(.js) .contratar{background:#b97a45;min-height:0;padding-block:72px}
 @media(max-aspect-ratio:1/1){
  .cuadro{height:66svh}.cuadro img{object-position:52% 40%}
  .velo{background:linear-gradient(transparent 30%,rgb(var(--mr)/.55) 49%,var(--monte) 66%)}
- .titulo{grid-template-columns:1fr;align-content:end;gap:18px;padding-bottom:max(18px,2.4svh)}
+ .titulo{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto auto;gap:16px;padding-bottom:0}.titulo .ci{margin-top:2px}
  .accion{justify-items:stretch;gap:8px}.accion .botones>*{flex:1}.accion .prox{text-align:left;padding:4px 0}
  .titulo h1{font-size:clamp(4.4rem,min(22.6vw,13.5svh),12rem)}
  .pantalla{aspect-ratio:1.6}
@@ -265,6 +266,7 @@ html:not(.js) .contratar{background:#b97a45;min-height:0;padding-block:72px}
 /* durante el recorrido, en el celu la portada entra entera arriba del cartel */
 @media(max-width:699px){html.tr-on{--alto-p:calc(100svh - var(--tr-h,0px))}html.tr-on .toma,html.tr-on .cuadro,html.tr-on .velo{height:var(--alto-p)!important}}
 </style>
+<link rel="stylesheet" href="src/scroll.css">
 </head>
 <body>
 <a class="salto" href="#mas">Ir al contenido</a>
@@ -289,14 +291,15 @@ html:not(.js) .contratar{background:#b97a45;min-height:0;padding-block:72px}
  <i class="ancla" id="videos"></i>
  <div class="toma">
   <div class="cuadro"><img src="img/c4-patio.webp" width="1492" height="730" fetchpriority="high" alt="El Toro toca la guitarra en un patio de ladrillo y plantas, con tres músicos en bombo, bandoneón y guitarra"><div class="lamina" aria-hidden="true" inert><video id="fondo" src="video/la-fortuna.mp4" muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"></video></div></div>
+  <script>if(document.documentElement.dataset.portada==='foto'){const c=document.querySelector('.cuadro'),i=c.querySelector('img'),v=c.querySelector('video');v.removeAttribute('src');v.load();i.src='img/patio-banda.webp';i.width=1494;i.height=837}</script>
   <div class="velo"></div>
   <button class="pausa" type="button" aria-label="Pausar el video de fondo" hidden><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="p1" d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z"/><path class="p2" d="M3 1l9.5 6L3 13z"/></svg></button>
   <div class="titulo" data-ancho>
    <div><h1>El Toro <small>Gabriel Romero</small></h1><p class="que">Folklore argentino. Autor, compositor e intérprete.</p></div>
    <div class="accion">
-    <div data-lista="shows" data-max="1" data-si="shows"><template><button class="prox" data-abre="show">Próxima fecha: <b data-f="largo"></b><br><span data-f="lugar"></span></button></template></div>
     <div class="botones"><a class="b1" href="https://www.instagram.com/eltorogabrielromero" data-contratar>Contratar show</a><a class="b2" href="#fechas">Próximas fechas</a></div>
    </div>
+   <div data-cinta hidden></div>
   </div>
   <div class="destacado" data-ancho data-lista="videos" data-max="1">
    <template><div><button class="pantalla" data-abre="video" aria-label="Reproducir el video"><img data-f="img" alt=""><span class="play"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7L0 14z"/></svg></span></button><div class="rotulo"><h2 data-f="titulo"></h2><p class="suave" data-f="detalle"></p></div></div></template>
@@ -355,7 +358,7 @@ html:not(.js) .contratar{background:#b97a45;min-height:0;padding-block:72px}
   <div class="testuz" aria-hidden="true"></div>
   <ul><li><a href="#musica">Música</a></li><li><a href="videos.html">Videos</a></li><li><a href="#quien">Quién es</a></li><li><a href="#fechas">Fechas</a></li></ul>
   <ul><li><a href="https://www.youtube.com/@eltorogabrielromero" data-red="youtube" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/eltorogabrielromero" data-red="instagram" target="_blank" rel="noopener">Instagram</a></li></ul>
-  <div class="pedir"><a class="b1" href="https://www.instagram.com/eltorogabrielromero" data-contratar>Contratar show</a><a class="show" href="en-vivo.html"><span>¿Estás en un show?</span> <u>Pedí un tema</u></a></div>
+  <div class="pedir"><a class="b1" href="https://www.instagram.com/eltorogabrielromero" data-contratar>Contratar show</a></div>
   <p class="fin"><span>El Toro</span> <span>Gabriel Romero</span></p>
  </div>
 </footer>
@@ -366,7 +369,8 @@ html:not(.js) .contratar{background:#b97a45;min-height:0;padding-block:72px}
 (() => {
 const $=s=>document.querySelector(s), raiz=document.documentElement, st=raiz.style;
 const cine=$('.cine'),toma=$('.toma'),tit=$('.titulo'),velo=$('.velo'),dest=$('.destacado'),nav=$('.nav'),menu=$('.menu'),bm=$('.boton-menu');
-const quieto=matchMedia('(prefers-reduced-motion:reduce)'), IW=1492, IH=730;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)'), FOTO=raiz.dataset.portada==='foto', IW=1492, IH=FOTO?836:730;
+if(FOTO)st.setProperty('--ih','836px');
 st.setProperty('--toro',`url("data:image/svg+xml,${encodeURIComponent(TORO.svg)}")`);
 document.querySelectorAll('[data-red]').forEach(a=>a.href=TORO.redes[a.dataset.red]);
 
@@ -416,6 +420,7 @@ dest.addEventListener('focusin',()=>activo&&scrollY<rec*.9&&scrollTo(0,rec));
 const pausa=$('.pausa'),fondo=$('#fondo');fondo.muted=true;
 let frenado=false,aLaVista=true,ventana=false;
 function ordenar(){
+ if(FOTO)return;
  pausa.hidden=!activo;
  if(activo&&!frenado&&aLaVista&&!ventana&&!document.hidden)fondo.play().catch(()=>{});else fondo.pause();
 }

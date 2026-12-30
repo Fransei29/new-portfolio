@@ -3,6 +3,7 @@
 TOUR.registrar(()=>[
  {pre(){cierra();REC.datos()},t:'Conocé tu web',x:'Así es como te ven quienes quieren escuchar tu música, conocer tus próximas fechas o contratarte para un show.',why:'Recorré la demo paso a paso con el botón «Siguiente».'},
  {arriba:true,el:()=>q('.titulo .accion'),t:'Tu música, en primera plana',x:'Quienes entran encuentran una imagen de la banda en acción, tu próxima fecha y una forma directa de contactarte para contratar un show.'},
+ {arriba:true,el:()=>q('.titulo .ci'),t:'Tus shows, siempre a la vista',x:'Esta línea va pasando tus próximas fechas y se actualiza sola cuando cargás un show. Al tocar una, se abre con todos los datos.'},
  {el:()=>q('.tira .ficha'),t:'Tus videos, en un solo lugar',x:'Compartí tus videos y dejá que cada uno se reproduzca directamente en tu web. Todos quedan reunidos en la sección Videos.'},
  {el:()=>q('.disco .creditos'),t:'Tu disco, para escuchar online',x:'Cada tema de Pueblo está disponible para reproducir directamente desde tu web. Quien te visita puede escuchar el disco sin salir de la página.'},
  {pre:cierra,el:()=>q('.fila'),t:'Todas tus próximas fechas',x:'Tu agenda de shows, ordenada cronológicamente y con toda la información: lugar, horario y tipo de entrada.'},

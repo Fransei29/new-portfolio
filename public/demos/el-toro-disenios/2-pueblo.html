@@ -50,7 +50,7 @@ header{position:sticky;top:0;z-index:20;background:var(--tinta)}
 /* portada: afiche a dos tintas sobre papel */
 .hero{--n:min((100svh - var(--alto-nav) - 58px - 9.9rem)/.95,31vw);background:var(--hueso);color:var(--tinta-2);position:relative;height:calc(var(--n)*.95 + 9.9rem);min-height:500px;display:flex;flex-direction:column;overflow:clip}
 .ficha{display:flex;justify-content:space-between;align-items:center;gap:2rem;min-height:2.9rem;border-bottom:2px solid var(--tinta-2);line-height:1.25}
-.ficha p{font-size:1.06rem}
+.ficha>p{font-size:1.06rem;flex:none}.ficha .ci{flex:0 1 58%;min-height:2.9rem;--ci-a:#a14322;--ci-m:var(--mu-p)}.ficha .ci button{min-height:2.9rem}.ficha .ci p,.ficha .ci b{font-weight:600}
 .prox button{min-height:44px;display:flex;align-items:center;gap:.5em;line-height:1.25}
 .prox b{font-weight:600;margin-right:.3em}.prox .sem::first-letter{text-transform:uppercase}
 .prox i{font-style:normal;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;margin-left:.4em}
@@ -175,7 +175,7 @@ footer{background:var(--tinta)}
  #menu .l .bt{margin-top:auto;justify-content:center;flex:none}
 
  .hero{display:flex;height:auto;min-height:0;--n:calc((100vw - 2*var(--g))/2.03)}
- .ficha{display:contents}.ficha p{order:-2;padding:13px 0 11px;border-bottom:2px solid;font-size:1rem;line-height:1.3;text-wrap:balance}
+ .ficha{display:contents}.ficha .ci{min-height:46px;margin-top:10px;margin-right:calc(var(--g)*-1)}.ficha .ci button{min-height:46px}.ficha>p{order:-2;padding:13px 0 11px;border-bottom:2px solid;font-size:1rem;line-height:1.3;text-wrap:balance}
  .hero h1{order:-1;margin-top:16px}.hero h1 .a{justify-content:flex-start;gap:.165em}.hero h1 .b{width:auto;font-size:calc(var(--n)*.4565);margin:.17em 0 0 -.012em}
  .cantor{position:relative;left:auto;bottom:auto;transform:none;height:auto;width:101vw;margin:-16px 0 0 calc(var(--g)*-1 - 5vw)}
  .hero .acc{width:auto;margin:0;padding-block:16px 18px;border-top:2px solid var(--tinta-2);margin-inline:calc(var(--g)*-1);padding-inline:var(--g);background:var(--hueso)}.hero .bt{padding:0 .6rem}
@@ -202,7 +202,9 @@ footer{background:var(--tinta)}
  .pie{grid-template-columns:1fr auto;row-gap:22px;align-items:start}.firma{grid-column:1/-1}.pie .v{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media(min-width:821px){footer{min-height:max(38svh,300px);display:grid;align-content:center}}
 </style>
+<link rel="stylesheet" href="src/scroll.css">
 </head>
 <body>
 <header>
@@ -218,7 +220,7 @@ footer{background:var(--tinta)}
 <main id="inicio">
 <section class="hero" data-ancho>
  <div class="ficha"><p>Folklore argentino. Autor, compositor e intérprete.</p>
-  <div class="prox" data-si="shows"><div data-lista="shows" data-max="1"><template><button data-abre="show"><span><b>Próxima fecha</b> <span class="sem" data-f="semanaCorta"></span> <span data-f="dia"></span> <span data-f="mes"></span>, <span data-f="lugar"></span> <i>Ver</i></span></button></template></div></div>
+  <div data-cinta hidden></div>
  </div>
  <h1 class="d"><span class="a"><span>El</span> <span>Toro</span></span> <span class="b">Gabriel Romero</span></h1>
  <div class="cantor"><img src="img/c2-escenario.webp" width="1728" height="1432" alt="Gabriel Romero cantando en vivo con su guitarra, impreso a dos tintas" fetchpriority="high"></div>
@@ -276,7 +278,6 @@ footer{background:var(--tinta)}
   <div class="firma"><span data-toro></span><p class="n d">El Toro<br>Gabriel Romero</p></div>
   <nav aria-label="Pie"><a href="#disco">Música</a><a href="#videos">Videos</a><a href="#fechas">Fechas</a><a href="#quien">Quién es</a></nav>
   <div class="r"><a data-red="youtube" href="https://www.youtube.com/@eltorogabrielromero" target="_blank" rel="noopener">YouTube</a><a data-red="instagram" href="https://www.instagram.com/eltorogabrielromero" target="_blank" rel="noopener">Instagram</a></div>
-  <p class="v"><a href="en-vivo.html"><span>¿Estás en un show? <u>Pedí un tema</u></span></a></p>
  </div>
 </footer>
 

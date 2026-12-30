@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Propuesta de diseño</title>
+<title>El Toro Gabriel Romero | Propuesta de web</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Franco Seiler Studio"><meta property="og:title" content="El Toro Gabriel Romero: propuesta de web"><meta property="og:description" content="Tu web, tu agenda de shows y las solicitudes para contratarte, en una demo para recorrer."><meta property="og:url" content="https://www.francoseiler.com/demos/el-toro"><meta property="og:image" content="https://www.francoseiler.com/demos/el-toro-disenios/img/vista-previa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/toro.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
 <!-- Visor del estudio (kit de /propuesta). Se copia como index.html y se cambia solo este bloque.
@@ -13,12 +15,12 @@
 <script>
 window.VISOR={
  cliente:'El Toro',logo:'img/toro-crema.svg',acento:'#cfa963',
- titulo:'Cómo elegir tu web',intro:'Elegí el diseño y el color de fondo. Podés probar las combinaciones y ver los cambios en el momento.',
- disenos:[{id:'sierras-video',f:'4-sierras-video.html',n:'Sierras en video',rec:1},{id:'pueblo',f:'2-pueblo.html',n:'Pueblo'},{id:'cuerdas',f:'1-cuerdas.html',n:'Cuerdas'},{id:'sierras',f:'3-sierras.html',n:'Sierras'}],
+ titulo:'Cómo elegir tu web',intro:'Elegí el diseño, el color de fondo y la portada. Podés probar las combinaciones y ver los cambios en el momento.',
+ disenos:[{id:'sierras-video',f:'4-sierras-video.html',n:'Sierras',rec:1},{id:'pueblo',f:'2-pueblo.html',n:'Pueblo'},{id:'cuerdas',f:'1-cuerdas.html',n:'Cuerdas'}],
  disenoTxt:'El estilo y la estructura de toda la web.',
- opciones:[{id:'fondo',n:'Fondo',solo:['sierras-video','panel'],txt:'El color de base de Sierras en video. Cambia en toda la web y en el panel de administración.',vals:[{v:'cuerdas',n:'Marrón',c:'#4a2417',rec:1},{v:'',n:'Verde',c:'#24382d'}]}],
- aparte:[{id:'panel',f:'panel.html',n:'Panel de administración'},{id:'en-vivo',f:'en-vivo.html',n:'En el show',celu:1}],
- aparteTxt:'El panel de administración, desde donde manejás tus fechas, solicitudes y videos. Y lo que abre el público cuando te pide un tema en un show.',
+ opciones:[{id:'fondo',n:'Fondo',solo:['sierras-video','panel'],txt:'El color de base de Sierras. Cambia en toda la web y en el panel de administración.',vals:[{v:'cuerdas',n:'Marrón',c:'#4a2417',rec:1},{v:'',n:'Verde',c:'#24382d'}]},{id:'portada',n:'Portada',solo:['sierras-video'],txt:'Lo primero que se ve al entrar a Sierras: el videoclip en movimiento o una foto de la banda.',vals:[{v:'',n:'Video',rec:1},{v:'foto',n:'Foto'}]}],
+ aparte:[{id:'panel',f:'panel.html',n:'Panel de administración'}],
+ aparteTxt:'El panel de administración, desde donde manejás tus fechas, solicitudes y videos.',
  recorrido:'sierras-video'
 };
 </script>
@@ -53,6 +55,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
  .fi{flex-direction:column;align-items:stretch;gap:14px;padding:14px}.f2{padding-top:12px}.quien,.tr,.f2 .der{display:none!important}.gr{flex-direction:column;align-items:flex-start;gap:8px}.gr+.gr{padding:0;border:0}.ops{flex-wrap:wrap}.ops button{height:44px;padding:0 15px;font-size:15px}.der{margin:0}.der>button{height:44px;flex:1;justify-content:center}.der>.rs{flex:none;width:44px}
  .tip{top:12px;padding:20px;max-height:calc(100% - 24px)}.tip h2{font-size:21px}.tip p,.tip span{font-size:14.5px;line-height:1.4}.tip ol{gap:10px;margin:14px 0}.tip .ap{padding-top:12px}.tb{flex-direction:column;gap:8px;margin-top:14px}.tb button{flex:none}
 }
+/* la barra se acomoda sola: primero salen los rótulos, después los textos de Desktop y Phone, y si no alcanza usa dos renglones */
+@media(min-width:861px){.j1 .ap-l,.j1 .quien{display:none}.j1.fi{gap:12px;padding-inline:12px}.j1 .gr+.gr{padding-left:12px}.j1 .ops button{padding-inline:10px}.j2 .dev button{font-size:0;gap:0}.j2 .der>button{padding-inline:11px}.j2 .cq{display:none!important}.j3.fi{flex-wrap:wrap;row-gap:6px}}
 /* aviso mientras carga el recorrido */
 .app::after{content:'Preparando el recorrido…';position:fixed;z-index:60;left:50%;bottom:28px;translate:-50% 8px;padding:12px 20px;border-radius:99px;background:#fff;color:#171513;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 10px 40px rgb(0 0 0/.4);opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
 [data-espera] .app::after{opacity:1;translate:-50% 0;transition-delay:.7s}
@@ -106,6 +110,7 @@ addEventListener('blur',()=>abre(false));addEventListener('keydown',ev=>{if(ev.k
 /* una página del recorrido pide pasar a otra */
 addEventListener('message',ev=>{const d=ev.data;if(d?.visor==='lista'){const p=[...C.disenos,...C.aparte].find(p=>fr(p.id)?.contentWindow===ev.source);if(p)prep[p.id]=Date.now();return}if(d?.visor!=='ver'||!pag(d.id)||!$$('.vw iframe').some(f=>f.contentWindow===ev.source))return;d.tour?tour(d.id):(E.cur=d.id,ver())});
 const mide=()=>{html.style.setProperty('--e',Math.min(1,(st.clientHeight-28)/868,(st.clientWidth-28)/426))};new ResizeObserver(mide).observe(st);
+/* barra */const cabe=()=>{const f=$('.f1');f.classList.remove('j1','j2','j3');if(innerWidth>860)for(const c of['j1','j2','j3']){if(f.scrollWidth<=f.clientWidth+1)break;f.classList.add(c)}};new ResizeObserver(cabe).observe($('.st'));document.fonts?.ready.then(cabe);
 let an=innerWidth>860;addEventListener('resize',()=>{const x=innerWidth>860;if(x!==an){an=x;ver()}});
 const h=()=>{const id=location.hash.slice(1),p=pags.find(p=>p.id===id||p.f===id+'.html');if(p)E.cur=p.id};h();addEventListener('hashchange',()=>{h();ver()});
 ver();if(!E.visto)setTimeout(()=>ayuda(true),600)})();
